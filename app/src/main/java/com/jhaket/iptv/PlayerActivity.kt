@@ -112,7 +112,10 @@ class PlayerActivity : Activity() {
                             val original: String = url, val pagina: Boolean = false,
                             var cabeceras: Map<String, String> = emptyMap(), var resuelto: Boolean = !pagina,
                             /* Calidades sueltas del mismo canal (enlaces separados) y las de la lista maestra */
-                            var variantes: List<Detector.Variante> = emptyList(), var alturasMaestra: List<Int> = emptyList())
+                            var variantes: List<Detector.Variante> = emptyList(), var alturasMaestra: List<Int> = emptyList(),
+                            /* Señales del mismo canal en la lista M3U (enlace, nombre): la primera es la que arranca */
+                            var senales: List<Pair<String, String>> = emptyList(), var senal: Int = 0,
+                            var senalesProbadas: MutableSet<Int> = mutableSetOf())
 
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var raiz: FrameLayout
@@ -144,6 +147,7 @@ class PlayerActivity : Activity() {
     private lateinit var bVivo: TextView
     private lateinit var bPistas: ImageButton
     private lateinit var bCalidad: ImageButton
+    private lateinit var bSenales: ImageButton
     private lateinit var bAspecto: ImageButton
     private lateinit var bBloquear: ImageButton
     private lateinit var candado: ImageView       // el que aparece con la pantalla bloqueada
@@ -267,9 +271,13 @@ class PlayerActivity : Activity() {
                     val cab = LinkedHashMap<String, String>()
                     o.optJSONObject("h")?.let { hj -> hj.keys().forEach { k -> cab[k] = hj.optString(k) } }
                     val esPagina = o.optInt("pg", 0) == 1 || o.optBoolean("pg", false)
+                    // alt: todas las señales del mismo canal [{u, n}] (la app agrupa los canales repetidos)
+                    val sen = mutableListOf<Pair<String, String>>()
+                    o.optJSONArray("alt")?.let { a -> for (k in 0 until a.length()) { val x = a.optJSONObject(k) ?: continue; val su = x.optString("u"); if (su.isNotEmpty()) sen.add(Pair(su, x.optString("n", ""))) } }
                     lista.add(Item(u, o.optString("n", ""), o.optBoolean("live", false), o.optString("l", ""), progs,
                         o.optString("gid", ""), o.optString("gn", ""), o.optString("gp", ""),
-                        original = u, pagina = esPagina, cabeceras = cab))
+                        original = u, pagina = esPagina, cabeceras = cab,
+                        senales = sen, senal = maxOf(0, sen.indexOfFirst { it.first == u })))
                 }
             }
             items = lista
@@ -425,6 +433,8 @@ class PlayerActivity : Activity() {
         if (esTv) bEnviar.visibility = View.GONE
         fila.addView(bEnviar)
         bPistas = boton(R.drawable.ic_rep_pistas, "Audio y subtítulos", 44) { elegirPistas() }
+        bSenales = boton(R.drawable.ic_rep_senales, "Otras señales de este canal", 44) { elegirSenal() }
+        fila.addView(bSenales)
         bCalidad = boton(R.drawable.ic_rep_calidad, "Calidad de imagen", 44) { elegirCalidad() }
         bAspecto = boton(R.drawable.ic_rep_aspecto, "Formato de imagen", 44) { cambiarAspecto() }
         bBloquear = boton(R.drawable.ic_candado_abierto, "Bloquear la pantalla", 44) { alternarBloqueo() }
@@ -492,6 +502,7 @@ class PlayerActivity : Activity() {
         tMotor.text = if (vlc != null) (if (porSoftware) "VLC · SW" else "VLC") else "EXO"
         tCalidad.visibility = View.GONE
         actualizarBotonCalidad()
+        bSenales.visibility = if (itemActual.senales.size > 1) View.VISIBLE else View.GONE
         bVerificar.visibility = if (esAdmin && vivo && itemActual.guia.isNotEmpty()) View.VISIBLE else View.GONE
         // Cambió el canal o el episodio mientras se envía a la tele: se manda el nuevo.
         if (destinoNombre != null && itemActual.url != ultimoEnviado) handler.post { reenviar() }
@@ -1309,6 +1320,8 @@ class PlayerActivity : Activity() {
                     org.videolan.libvlc.MediaPlayer.Event.EncounteredError -> {
                         cargando.visibility = View.GONE
                         if (itemActual.pagina && !rebuscado) { handler.post { rebuscarSiPagina() }; return@setEventListener }
+                        // Canal con varias señales: si ésta no anda, se prueba sola la siguiente.
+                        if (probarOtraSenal()) return@setEventListener
                         mostrarAviso("No se pudo reproducir este enlace. Probá otro servidor o canal.", 0)
                     }
                     org.videolan.libvlc.MediaPlayer.Event.EndReached ->
@@ -1320,6 +1333,51 @@ class PlayerActivity : Activity() {
         } catch (e: Throwable) {
             mostrarAviso("No se pudo abrir VLC.", 0)
         }
+    }
+
+    // ============================================================
+    // Señales del mismo canal (la app junta los canales repetidos de la lista en uno)
+    // ============================================================
+
+    private fun elegirSenal() {
+        val it0 = itemActual
+        if (it0.senales.size < 2) return
+        val textos = it0.senales.mapIndexed { i, (_, n) ->
+            "Señal ${i + 1}" + (if (n.isNotBlank()) " · $n" else "") + (if (i == it0.senal) "  ✓" else "")
+        }
+        handler.removeCallbacks(ocultarControlesR)
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Señales de ${it0.nombre}")
+            .setItems(textos.toTypedArray()) { _, i -> it0.senalesProbadas.clear(); cambiarSenal(i); mostrarControles() }
+            .setOnDismissListener { pantallaCompleta(); mostrarControles() }
+            .show()
+    }
+
+    private fun cambiarSenal(i: Int) {
+        val it0 = itemActual
+        val s = it0.senales.getOrNull(i) ?: return
+        if (s.first == it0.url && i == it0.senal) return
+        it0.senal = i
+        it0.url = s.first
+        mostrarIndicador("Señal ${i + 1} de ${it0.senales.size}", 1500)
+        inicioMs = if (it0.vivo) 0 else posicion()
+        if (vlc != null) { liberarVlc(); arrancar() } else reiniciarExo(false)
+    }
+
+    /** Si la señal actual no anda y el canal tiene otras sin probar, pasa a la siguiente. */
+    private fun probarOtraSenal(): Boolean {
+        val it0 = itemActual
+        if (it0.senales.size < 2) return false
+        it0.senalesProbadas.add(it0.senal)
+        for (k in 1 until it0.senales.size) {
+            val i = (it0.senal + k) % it0.senales.size
+            if (i !in it0.senalesProbadas) {
+                mostrarAviso("La señal ${it0.senal + 1} no anda: probando la ${i + 1}…", 3000)
+                handler.post { cambiarSenal(i) }
+                return true
+            }
+        }
+        return false
     }
 
     // ============================================================

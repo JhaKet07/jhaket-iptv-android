@@ -63,6 +63,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v${{ github.run_number }}" salida/JhaKet-IPTV.apk \
+          # Se publica como versión de PRUEBA: la app de los usuarios no la ofrece hasta que el
+          # administrador la libera (se le saca la marca de prueba en GitHub).
+          gh release create "v${{ github.run_number }}" salida/JhaKet-IPTV.apk --prerelease \
             --title "JhaKet IPTV v${{ github.run_number }}" \
             --notes "APK para teléfono Android, Android TV y Google TV. Se instala habilitando orígenes desconocidos."

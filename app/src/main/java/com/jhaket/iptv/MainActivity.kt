@@ -394,6 +394,10 @@ class MainActivity : Activity() {
         }
 
         /** Si la app corre en un televisor (Android TV / Google TV). */
+        /** La app sabe juntar las señales repetidas de un canal (reproductor con "Señales"). */
+        @JavascriptInterface
+        fun agrupar(): Boolean = true
+
         @JavascriptInterface
         fun esTv(): Boolean = try {
             (getSystemService(UI_MODE_SERVICE) as android.app.UiModeManager).currentModeType ==
