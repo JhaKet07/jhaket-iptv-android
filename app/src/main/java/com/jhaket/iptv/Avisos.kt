@@ -54,16 +54,26 @@ object Avisos {
         // La primera vez se arranca desde ahora: no se muestran avisos viejos de golpe.
         if (p.getString("since", null) == null) ed.putString("since", ahoraIso())
         ed.apply()
-        if (token.isNotEmpty()) revisarYa(ctx)
+        if (token.isNotEmpty()) {
+            revisarYa(ctx)
+            // Código de Firebase para los avisos al instante (con la sesión nueva).
+            val fcm = p.getString("fcm", null)
+            if (fcm.isNullOrEmpty()) Push.iniciar(ctx) else Push.registrar(ctx, fcm)
+        }
     }
 
-    /** Revisión cada 15 minutos (lo mínimo que permite Android), sólo con internet. */
+    /** Revisión periódica, sólo con internet: cada 15 minutos (lo mínimo que permite
+     *  Android) o, si Firebase ya avisa al instante, cada 3 horas como respaldo. */
     fun programar(ctx: Context) {
         val conInternet = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-        val periodico = PeriodicWorkRequestBuilder<RevisarAvisos>(15, TimeUnit.MINUTES)
+        val conPush = Push.activo(ctx)
+        val periodico = PeriodicWorkRequestBuilder<RevisarAvisos>(if (conPush) 180L else 15L, TimeUnit.MINUTES)
             .setConstraints(conInternet)
             .build()
-        WorkManager.getInstance(ctx).enqueueUniquePeriodicWork("avisos", ExistingPeriodicWorkPolicy.KEEP, periodico)
+        val nombre = if (conPush) "avisos-respaldo" else "avisos"
+        val wm = WorkManager.getInstance(ctx)
+        wm.cancelUniqueWork(if (conPush) "avisos" else "avisos-respaldo")
+        wm.enqueueUniquePeriodicWork(nombre, ExistingPeriodicWorkPolicy.KEEP, periodico)
     }
 
     /** Una revisión ahora mismo (al abrir la app). */

@@ -68,6 +68,8 @@ dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
     // Revisión de avisos en segundo plano cada 15 minutos
     implementation("androidx.work:work-runtime-ktx:2.9.1")
+    // Avisos al instante (Firebase Cloud Messaging)
+    implementation("com.google.firebase:firebase-messaging:24.1.0")
 
     // ===== Reproductor nativo =====
     // ExoPlayer (Media3): HLS, DASH, MPEG-TS, MP4/MKV, RTSP, RTMP y la interfaz del reproductor

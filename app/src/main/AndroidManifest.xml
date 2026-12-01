@@ -30,6 +30,15 @@
         android:usesCleartextTraffic="true"
         android:theme="@style/Theme.JhaKet">
 
+        <!-- Avisos al instante: el servidor "despierta" la app con Firebase -->
+        <service
+            android:name=".ServicioPush"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
         <!-- Google Cast (Chromecast, Android TV, Google TV) -->
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"

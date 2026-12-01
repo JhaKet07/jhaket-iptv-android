@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Datos del proyecto de Firebase "jhaket-7fc36" (los mismos de google-services.json).
+     Con estos valores Firebase arranca solo al abrir la app, sin el plugin de Gradle.
+     No son secretos: identifican la app ante Firebase, no dan acceso a nada. -->
+<resources>
+    <string name="google_app_id" translatable="false">1:1037507215077:android:a8711a27bde26edf2fde0c</string>
+    <string name="google_api_key" translatable="false">AIzaSyBrO9gWTRCqrKsYyIM6TQf2hXgMNkLeWoY</string>
+    <string name="gcm_defaultSenderId" translatable="false">1037507215077</string>
+    <string name="project_id" translatable="false">jhaket-7fc36</string>
+    <string name="google_storage_bucket" translatable="false">jhaket-7fc36.firebasestorage.app</string>
+</resources>

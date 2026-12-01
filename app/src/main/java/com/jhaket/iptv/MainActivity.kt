@@ -275,6 +275,7 @@ class MainActivity : Activity() {
         // Notificaciones del administrador: canal, permiso (Android 13+) y revisión periódica.
         Avisos.crearCanal(this)
         Avisos.programar(this)
+        Push.iniciar(this)
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
