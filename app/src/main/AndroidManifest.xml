@@ -64,17 +64,8 @@
             android:supportsPictureInPicture="true"
             android:resizeableActivity="true">
 
-            <!-- Menú de aplicaciones del teléfono -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-            <!-- Menú del televisor -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
+            <!-- El ícono del menú (teléfono y tele) lo ponen los alias de abajo: así cada
+                 persona puede elegir el ícono en Personalizar JhaKet. -->
 
             <!-- Abrir un contenido desde la fila "Continuar viendo" del inicio de la tele -->
             <intent-filter>
@@ -83,6 +74,87 @@
                 <data android:scheme="jhaket" android:host="abrir" />
             </intent-filter>
         </activity>
+
+        <!-- Ícono clásico (el de siempre) -->
+        <activity-alias
+            android:name=".IconoClasico"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:enabled="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher"
+            android:banner="@drawable/banner"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Ícono degradado rojo/naranja -->
+        <activity-alias
+            android:name=".IconoDegradado"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_jk_degradado"
+            android:roundIcon="@mipmap/ic_jk_degradado"
+            android:banner="@drawable/banner"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Ícono oscuro -->
+        <activity-alias
+            android:name=".IconoOscuro"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_jk_oscuro"
+            android:roundIcon="@mipmap/ic_jk_oscuro"
+            android:banner="@drawable/banner"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Ícono claro -->
+        <activity-alias
+            android:name=".IconoClaro"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_jk_claro"
+            android:roundIcon="@mipmap/ic_jk_claro"
+            android:banner="@drawable/banner"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <!-- Reproductor nativo (ExoPlayer + VLC), siempre acostado y a pantalla completa -->
         <activity
             android:name=".PlayerActivity"

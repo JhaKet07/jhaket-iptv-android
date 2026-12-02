@@ -164,6 +164,8 @@ class MainActivity : Activity() {
             // Las ventanas nuevas pasan por onCreateWindow, donde se descartan los anuncios.
             setSupportMultipleWindows(true)
             javaScriptCanOpenWindowsAutomatically = true
+            // Tamaño de letra elegido en Personalizar JhaKet.
+            textZoom = Personalizar.letra(this@MainActivity)
         }
         WebView.setWebContentsDebuggingEnabled(false)
 
@@ -399,6 +401,22 @@ class MainActivity : Activity() {
         /** La app sabe juntar las señales repetidas de un canal (reproductor con "Señales"). */
         @JavascriptInterface
         fun agrupar(): Boolean = true
+
+        /** Personalizar JhaKet: ícono de la app y tamaño de letra. */
+        @JavascriptInterface
+        fun getIcono(): String = Personalizar.iconoActual(applicationContext)
+
+        @JavascriptInterface
+        fun setIcono(n: String?) { Personalizar.elegirIcono(applicationContext, n ?: "clasico") }
+
+        @JavascriptInterface
+        fun getLetra(): Int = Personalizar.letra(applicationContext)
+
+        @JavascriptInterface
+        fun setLetra(pct: Int) {
+            val v = Personalizar.guardarLetra(applicationContext, pct)
+            runOnUiThread { web.settings.textZoom = v }
+        }
 
         /** DNS seguro del reproductor: "" (normal), "cloudflare" o "quad9". */
         @JavascriptInterface
