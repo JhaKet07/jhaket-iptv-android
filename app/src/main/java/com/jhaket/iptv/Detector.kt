@@ -91,6 +91,33 @@ object Detector {
             u.contains("/manifest(format=m3u8")
     }
 
+    /**
+     * Navegador privado: qué tipo de video es un enlace (más amplio que [esStream]).
+     * Devuelve "HLS", "DASH", "TS", "Video" o "Lista", o null si no es un video.
+     */
+    fun tipoMedio(url: String): String? {
+        val u = url.lowercase().substringBefore('#')
+        if (!u.startsWith("http")) return null
+        val ruta = u.substringBefore('?')
+        val ext = ruta.substringAfterLast('/').substringAfterLast('.', "")
+        return when {
+            ext == "m3u8" || u.contains(".m3u8?") || u.contains("type=m3u8") || u.contains("format=m3u8") ||
+                u.contains("/manifest(format=m3u8") || ruta.contains("/chunklist") -> "HLS"
+            ext == "mpd" || u.contains(".mpd?") || u.contains("format=mpd") -> "DASH"
+            ext == "ts" || u.contains(".ts?") -> "TS"
+            ext in setOf("mp4", "mkv", "webm", "flv", "mov", "avi", "m4v") -> "Video"
+            ext == "m3u" -> "Lista"
+            else -> null
+        }
+    }
+
+    /** Un .ts que es un pedacito de un HLS (segmento) y no una transmisión entera. */
+    fun esSegmento(url: String): Boolean {
+        val nombre = url.lowercase().substringBefore('?').substringAfterLast('/')
+        return Regex("""(seg|segment|chunk|frag|fragment|media|part|sample)[-_]?\d+.*\.ts$""").containsMatchIn(nombre) ||
+            Regex("""[-_]\d+\.ts$""").containsMatchIn(nombre)
+    }
+
     fun limpiar(u: String): String = u.replace("\\/", "/").replace("\\u0026", "&").replace("&amp;", "&").trim()
 
     fun origen(url: String): String = try {

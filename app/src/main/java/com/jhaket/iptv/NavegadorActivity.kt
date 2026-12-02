@@ -35,6 +35,11 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.webkit.ScriptHandler
+import androidx.webkit.UserAgentMetadata
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
 
@@ -45,16 +50,22 @@ import java.io.ByteArrayInputStream
  *    que se visitaron (sin tocar la sesión de JhaKet).
  *  - Bloquea anuncios conocidos, ventanas emergentes y las redirecciones a otros sitios que
  *    no pidió el usuario.
- *  - Mientras se navega, va juntando los streams (.m3u8 / .mpd) que cargan las páginas.
- *    Cada uno se puede "Probar" en el reproductor de JhaKet o "Agregar" a la lista.
+ *  - Mientras se navega, va juntando los videos que cargan las páginas: HLS (.m3u8), DASH
+ *    (.mpd), transmisiones .ts enteras, videos (.mp4, .mkv…) y listas .m3u. Cada uno se puede
+ *    "Probar" en el reproductor de JhaKet o "Agregar" a la lista.
+ *  - Si no aparece ningún enlace, junta los reproductores de la página (código iframe) para
+ *    agregarlos como "reproductor de una página web".
+ *  - Modo escritorio: la página ve una computadora con Windows (agente, pantalla, sin táctil),
+ *    no un teléfono con "ver como escritorio".
  *  - "Guardar página como canal": agrega la página como canal de página (la app busca el
  *    stream sola cada vez que se abre, porque estos enlaces suelen vencer).
  *
- * Devuelve a la app (extra "resultado"): {tipo: "stream"|"pagina", url, titulo, h}
+ * Devuelve a la app (extra "resultado"): {tipo: "stream"|"pagina"|"embed", url, titulo, h}
  */
 class NavegadorActivity : Activity() {
 
-    private data class Hallado(val url: String, val cabeceras: Map<String, String>, val pagina: String)
+    private data class Hallado(val url: String, val cabeceras: Map<String, String>, val pagina: String, val tipo: String)
+    private data class Marco(val url: String, val ancho: Int, val alto: Int)
 
     private lateinit var web: WebView
     private lateinit var barraUrl: EditText
@@ -64,6 +75,14 @@ class NavegadorActivity : Activity() {
     private lateinit var listaPanel: LinearLayout
     private val manejador = Handler(Looper.getMainLooper())
     private val hallados = LinkedHashMap<String, Hallado>()
+    private val marcos = LinkedHashMap<String, Marco>()          // reproductores (iframe) de la página
+    private val carpetasTs = HashSet<String>()                    // un solo .ts por carpeta (no cada pedacito)
+    private val hostsHls = HashSet<String>()                      // si un sitio ya dio un .m3u8, sus .ts son pedacitos
+    private var escritorio = false
+    private var uaMovil = ""
+    private var metadataMovil: UserAgentMetadata? = null
+    private var scriptPc: ScriptHandler? = null
+    private lateinit var bModo: TextView
     private val visitados = LinkedHashSet<String>()     // orígenes visitados, para borrarlos al salir
     private var esTv = false
 
@@ -135,6 +154,8 @@ class NavegadorActivity : Activity() {
             }
         }
         arriba.addView(barraUrl, LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(8); rightMargin = dp(8) })
+        bModo = boton("📱") { alternarEscritorio() }
+        arriba.addView(bModo, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dp(6) })
         arriba.addView(boton("↻") { web.reload() })
         raiz.addView(arriba, LinearLayout.LayoutParams(-1, -2))
 
@@ -156,11 +177,11 @@ class NavegadorActivity : Activity() {
             visibility = View.GONE
         }
         panel.addView(TextView(this).apply {
-            text = "Streams encontrados en esta navegación"
+            text = "Videos encontrados en esta navegación"
             setTextColor(Color.WHITE); setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f); typeface = Typeface.DEFAULT_BOLD
         })
         panel.addView(TextView(this).apply {
-            text = "Dale play al video en la página y van a aparecer acá. Estos enlaces suelen vencer: para un canal fijo conviene «Guardar página como canal»."
+            text = "Dale play al video en la página y van a aparecer acá (HLS, DASH, .ts, .mp4…). Si no aparece ningún enlace, abajo están los reproductores de la página para agregarlos con su código iframe. Los enlaces suelen vencer: para un canal fijo conviene «Guardar página como canal»."
             setTextColor(0xAAFFFFFF.toInt()); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             setPadding(0, dp(4), 0, dp(10))
         })
@@ -177,7 +198,7 @@ class NavegadorActivity : Activity() {
             setBackgroundColor(PANEL)
         }
         abajo.addView(boton("‹") { if (web.canGoBack()) web.goBack() })
-        bStreams = boton("Streams (0)") { alternarPanel() }
+        bStreams = boton("Videos (0)") { alternarPanel() }
         abajo.addView(bStreams, LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(8); rightMargin = dp(8) })
         abajo.addView(boton("Guardar página como canal", primario = true) { guardarPagina() })
         raiz.addView(abajo, LinearLayout.LayoutParams(-1, -2))
@@ -211,12 +232,24 @@ class NavegadorActivity : Activity() {
             javaScriptCanOpenWindowsAutomatically = false
         }
         try { CookieManager.getInstance().setAcceptThirdPartyCookies(web, true) } catch (e: Throwable) { }
+        // Privado: no se avisa a las páginas el nombre de la app (cabecera X-Requested-With).
+        try {
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.REQUESTED_WITH_HEADER_ALLOW_LIST))
+                WebSettingsCompat.setRequestedWithHeaderOriginAllowList(web.settings, emptySet())
+        } catch (e: Throwable) { }
+        uaMovil = web.settings.userAgentString ?: ""
+        try {
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.USER_AGENT_METADATA))
+                metadataMovil = WebSettingsCompat.getUserAgentMetadata(web.settings)
+        } catch (e: Throwable) { }
+        escritorio = getSharedPreferences("jhaket", MODE_PRIVATE).getBoolean("navEscritorio", false)
+        aplicarModo()
 
         web.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 val u = request.url.toString()
                 if (Detector.esPublicidad(u)) return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
-                if (Detector.esStream(u)) {
+                if (Detector.tipoMedio(u) != null) {
                     val ref = request.requestHeaders?.entries?.firstOrNull { it.key.equals("Referer", true) }?.value
                     manejador.post { agregarHallado(u, ref) }
                 }
@@ -241,7 +274,8 @@ class NavegadorActivity : Activity() {
                 if (url != null && url.startsWith("http")) {
                     if (!barraUrl.hasFocus()) barraUrl.setText(url)
                     Detector.origen(url).takeIf { it.isNotEmpty() }?.let { visitados.add(it) }
-                    if (Detector.esStream(url)) agregarHallado(url, null)
+                    if (marcos.isNotEmpty()) { marcos.clear(); actualizarContador() }
+                    if (Detector.tipoMedio(url) != null) agregarHallado(url, null)
                 }
             }
 
@@ -265,9 +299,23 @@ class NavegadorActivity : Activity() {
     private val leerVideos = object : Runnable {
         override fun run() {
             if (isFinishing) return
-            web.evaluateJavascript(JS_VIDEOS) { r ->
-                val texto = try { org.json.JSONArray("[$r]").optString(0, "") } catch (e: Throwable) { "" }
-                texto.split('\n').map { Detector.limpiar(it) }.filter { Detector.esStream(it) }.forEach { agregarHallado(it, null) }
+            web.evaluateJavascript(JS_PAGINA) { r ->
+                try {
+                    val texto = org.json.JSONArray("[$r]").optString(0, "")
+                    if (texto.isNotEmpty()) {
+                        val j = JSONObject(texto)
+                        val m = j.optJSONArray("m")
+                        if (m != null) for (i in 0 until m.length()) {
+                            val u = Detector.limpiar(m.optString(i))
+                            if (Detector.tipoMedio(u) != null) agregarHallado(u, null)
+                        }
+                        val f = j.optJSONArray("f")
+                        if (f != null) for (i in 0 until f.length()) {
+                            val o = f.optJSONObject(i) ?: continue
+                            agregarMarco(Detector.limpiar(o.optString("u")), o.optInt("w"), o.optInt("h"))
+                        }
+                    }
+                } catch (e: Throwable) { }
             }
             manejador.postDelayed(this, 3000)
         }
@@ -296,11 +344,79 @@ class NavegadorActivity : Activity() {
     private fun agregarHallado(url: String, referer: String?) {
         val u = Detector.limpiar(url)
         if (hallados.containsKey(u)) return
+        val tipo = Detector.tipoMedio(u) ?: return
+        val host = Uri.parse(u).host ?: ""
+        if (tipo == "HLS") hostsHls.add(host)
+        if (tipo == "TS") {
+            // Los pedacitos de un HLS no son una transmisión: se descartan.
+            if (host in hostsHls || Detector.esSegmento(u)) return
+            val carpeta = u.substringBefore('?').substringBeforeLast('/')
+            if (!carpetasTs.add(carpeta)) return
+        }
+        if (Detector.esPublicidad(u)) return
         val pagina = web.url ?: ""
-        hallados[u] = Hallado(u, Detector.cabecerasPara(u, pagina, referer), pagina)
-        bStreams.text = "Streams (${hallados.size})"
-        (bStreams.background as? GradientDrawable)?.setColor(0x55FF7A45)
+        hallados[u] = Hallado(u, Detector.cabecerasPara(u, pagina, referer), pagina, tipo)
+        actualizarContador()
         pintarLista()
+    }
+
+    /** Reproductores de la página (código iframe): el plan B cuando no aparece ningún enlace. */
+    private fun agregarMarco(url: String, ancho: Int, alto: Int) {
+        if (!url.startsWith("http") || marcos.containsKey(url) || Detector.esPublicidad(url)) return
+        if (ancho in 1..119 || alto in 1..79) return          // los chiquitos son publicidad o rastreo
+        if (url.substringBefore('?').substringBefore('#') == (web.url ?: "").substringBefore('?').substringBefore('#')) return
+        marcos[url] = Marco(url, ancho, alto)
+        actualizarContador()
+        if (panel.visibility == View.VISIBLE) pintarLista()
+    }
+
+    private fun actualizarContador() {
+        bStreams.text = if (marcos.isEmpty()) "Videos (${hallados.size})" else "Videos (${hallados.size}) · Iframes (${marcos.size})"
+        if (hallados.isNotEmpty() || marcos.isNotEmpty()) (bStreams.background as? GradientDrawable)?.setColor(0x55FF7A45)
+    }
+
+    // ===== Modo escritorio =====
+    private fun alternarEscritorio() {
+        escritorio = !escritorio
+        getSharedPreferences("jhaket", MODE_PRIVATE).edit().putBoolean("navEscritorio", escritorio).apply()
+        aplicarModo()
+        android.widget.Toast.makeText(this, if (escritorio) "Modo escritorio: la página ve una computadora" else "Modo teléfono", android.widget.Toast.LENGTH_SHORT).show()
+        if ((web.url ?: "").startsWith("http")) web.reload()
+    }
+
+    private fun aplicarModo() {
+        val st = web.settings
+        st.userAgentString = if (escritorio) UA_PC else uaMovil
+        st.useWideViewPort = true
+        st.loadWithOverviewMode = true
+        try {
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.USER_AGENT_METADATA)) {
+                if (escritorio) {
+                    val marcas = listOf(
+                        UserAgentMetadata.BrandVersion.Builder().setBrand("Google Chrome").setMajorVersion("131").setFullVersion("131.0.6778.86").build(),
+                        UserAgentMetadata.BrandVersion.Builder().setBrand("Chromium").setMajorVersion("131").setFullVersion("131.0.6778.86").build(),
+                        UserAgentMetadata.BrandVersion.Builder().setBrand("Not_A Brand").setMajorVersion("24").setFullVersion("24.0.0.0").build(),
+                    )
+                    WebSettingsCompat.setUserAgentMetadata(st, UserAgentMetadata.Builder()
+                        .setBrandVersionList(marcas)
+                        .setFullVersion("131.0.6778.86")
+                        .setPlatform("Windows")
+                        .setPlatformVersion("10.0.0")
+                        .setArchitecture("x86")
+                        .setModel("")
+                        .setMobile(false)
+                        .setBitness(64)
+                        .setWow64(false)
+                        .build())
+                } else metadataMovil?.let { WebSettingsCompat.setUserAgentMetadata(st, it) }
+            }
+        } catch (e: Throwable) { }
+        try {
+            scriptPc?.remove(); scriptPc = null
+            if (escritorio && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT))
+                scriptPc = WebViewCompat.addDocumentStartJavaScript(web, JS_PC, setOf("*"))
+        } catch (e: Throwable) { }
+        bModo.text = if (escritorio) "🖥" else "📱"
     }
 
     private fun alternarPanel() {
@@ -312,10 +428,9 @@ class NavegadorActivity : Activity() {
         listaPanel.removeAllViews()
         if (hallados.isEmpty()) {
             listaPanel.addView(TextView(this).apply {
-                text = "Todavía no apareció ningún stream."
-                setTextColor(0x88FFFFFF.toInt()); setPadding(0, dp(12), 0, 0)
+                text = if (marcos.isEmpty()) "Todavía no apareció ningún video." else "No apareció ningún enlace directo. Probá con un reproductor de la página (abajo)."
+                setTextColor(0x88FFFFFF.toInt()); setPadding(0, dp(12), 0, dp(8))
             })
-            return
         }
         for (h in hallados.values.reversed()) {
             val fila = LinearLayout(this).apply {
@@ -323,6 +438,12 @@ class NavegadorActivity : Activity() {
                 setPadding(dp(10), dp(10), dp(10), dp(10))
                 background = GradientDrawable().apply { cornerRadius = dp(12).toFloat(); setColor(0x12FFFFFF) }
             }
+            fila.addView(TextView(this).apply {
+                text = h.tipo
+                setTextColor(Color.WHITE); setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f); typeface = Typeface.DEFAULT_BOLD
+                setPadding(dp(8), dp(2), dp(8), dp(2))
+                background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(ROJO, NARANJA)).apply { cornerRadius = dp(20).toFloat() }
+            }, LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(6) })
             fila.addView(TextView(this).apply {
                 text = h.url
                 setTextColor(Color.WHITE); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
@@ -334,6 +455,44 @@ class NavegadorActivity : Activity() {
                 LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(8) })
             fila.addView(acciones)
             listaPanel.addView(fila, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+        }
+        pintarMarcos()
+    }
+
+    /** Plan B: los reproductores de la página, para agregarlos con su código iframe. */
+    private fun pintarMarcos() {
+        listaPanel.addView(TextView(this).apply {
+            text = "Reproductores de la página (código iframe)"
+            setTextColor(Color.WHITE); setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f); typeface = Typeface.DEFAULT_BOLD
+            setPadding(0, dp(14), 0, dp(4))
+        })
+        listaPanel.addView(TextView(this).apply {
+            text = "Se agregan como «reproductor de una página web»: la transmisión se ve con el reproductor de esa página. «Abrir» entra al reproductor para buscar el enlace directo adentro."
+            setTextColor(0xAAFFFFFF.toInt()); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            setPadding(0, 0, 0, dp(8))
+        })
+        for (m in marcos.values.reversed()) {
+            val fila = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(10), dp(10), dp(10), dp(10))
+                background = GradientDrawable().apply { cornerRadius = dp(12).toFloat(); setColor(0x12FFFFFF) }
+            }
+            fila.addView(TextView(this).apply {
+                text = (if (m.ancho > 0) "${m.ancho}×${m.alto} · " else "") + m.url
+                setTextColor(Color.WHITE); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                maxLines = 2; ellipsize = TextUtils.TruncateAt.MIDDLE
+            })
+            val acciones = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(8), 0, 0) }
+            acciones.addView(boton("Abrir") { panel.visibility = View.GONE; ir(m.url) })
+            acciones.addView(boton("＋ Agregar como reproductor web", primario = true) { devolver("embed", m.url, emptyMap()) },
+                LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(8) })
+            fila.addView(acciones)
+            listaPanel.addView(fila, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+        }
+        val actual = web.url ?: ""
+        if (actual.startsWith("http")) {
+            listaPanel.addView(boton("＋ Agregar esta página como reproductor web") { devolver("embed", actual, emptyMap()) },
+                LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
         }
     }
 
@@ -399,12 +558,45 @@ class NavegadorActivity : Activity() {
 
     override fun onDestroy() {
         manejador.removeCallbacksAndMessages(null)
+        try { scriptPc?.remove() } catch (e: Throwable) { }
         borrarRastros()
         try { web.stopLoading(); web.destroy() } catch (e: Throwable) { }
         super.onDestroy()
     }
 
     companion object {
+        const val UA_PC = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+        /** Lo que hay en la página: enlaces de video (en etiquetas y en el código) y reproductores (iframe). */
+        const val JS_PAGINA = """(function(){try{var o={m:[],f:[]},v={};
+var add=function(s){if(s&&!v[s]){v[s]=1;o.m.push(s);}};
+document.querySelectorAll('video,source,audio').forEach(function(e){var s=e.currentSrc||e.src;if(s&&/^https?:/i.test(s))add(s);});
+var re=/https?:\\?\/\\?\/[^"'\s<>()\[\]{}|^`]+?\.(?:m3u8|mpd|ts|mp4|mkv|webm|flv|m3u)(?:\?[^"'\s<>()\[\]{}|^`]*)?/gi;
+var h=document.documentElement?document.documentElement.outerHTML:'',x,n=0;while((x=re.exec(h))&&n<150){add(x[0]);n++;}
+document.querySelectorAll('iframe,embed[src],object[data]').forEach(function(f){var s=f.src||f.getAttribute('data')||'';if(!/^https?:/i.test(s))return;var r=f.getBoundingClientRect();o.f.push({u:s,w:Math.round(r.width),h:Math.round(r.height)});});
+return JSON.stringify(o);}catch(e){return '{"m":[],"f":[]}';}})()"""
+
+        /** Modo escritorio: lo que una página mira para saber si es un teléfono. */
+        const val JS_PC = """(function(){try{
+var d=function(o,k,v){try{Object.defineProperty(o,k,{get:function(){return v},configurable:true});}catch(e){}};
+d(Navigator.prototype,'platform','Win32');d(Navigator.prototype,'maxTouchPoints',0);d(Navigator.prototype,'vendor','Google Inc.');
+var marcas=[{brand:'Google Chrome',version:'131'},{brand:'Chromium',version:'131'},{brand:'Not_A Brand',version:'24'}];
+d(Navigator.prototype,'userAgentData',{brands:marcas,mobile:false,platform:'Windows',
+ getHighEntropyValues:function(){return Promise.resolve({brands:marcas,mobile:false,platform:'Windows',platformVersion:'10.0.0',architecture:'x86',bitness:'64',model:'',uaFullVersion:'131.0.6778.86',fullVersionList:marcas});},
+ toJSON:function(){return {brands:marcas,mobile:false,platform:'Windows'};}});
+d(Screen.prototype,'width',1920);d(Screen.prototype,'height',1080);d(Screen.prototype,'availWidth',1920);d(Screen.prototype,'availHeight',1040);
+d(Screen.prototype,'colorDepth',24);d(window,'devicePixelRatio',1);d(window,'orientation',undefined);
+try{delete Window.prototype.ontouchstart;}catch(e){}try{delete window.ontouchstart;}catch(e){}
+try{delete Document.prototype.ontouchstart;}catch(e){}try{window.TouchEvent=undefined;}catch(e){}
+var mm=window.matchMedia.bind(window);
+window.matchMedia=function(q){var t=String(q);var falso=/(pointer\s*:\s*coarse|hover\s*:\s*none|any-pointer\s*:\s*coarse|any-hover\s*:\s*none|orientation\s*:\s*portrait)/i.test(t);
+ var cierto=/(pointer\s*:\s*fine|hover\s*:\s*hover|any-pointer\s*:\s*fine|any-hover\s*:\s*hover|orientation\s*:\s*landscape)/i.test(t);
+ if(!falso&&!cierto)return mm(q);
+ return {matches:cierto,media:t,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false;}};};
+var vp=function(){try{var m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute('content','width=1280');else if(document.head){m=document.createElement('meta');m.name='viewport';m.content='width=1280';document.head.appendChild(m);}}catch(e){}};
+vp();document.addEventListener('DOMContentLoaded',vp);
+}catch(e){}})();"""
+
         const val JS_VIDEOS = "(function(){try{var out=[];document.querySelectorAll('video,source').forEach(function(v){var s=v.currentSrc||v.src;if(s&&/^https?:/i.test(s))out.push(s);});return out.join('\\n');}catch(e){return '';}})()"
     }
 }
