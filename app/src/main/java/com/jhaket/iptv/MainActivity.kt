@@ -71,6 +71,7 @@ class MainActivity : Activity() {
     private var control: ControlMedia? = null
     private var webMedia = false          // hay un reproductor web abierto
     private var webPausado = false
+    private var receptorAcompanante: android.content.BroadcastReceiver? = null
     private var webTitulo = ""
     private var enPip = false
     private var entrandoPip = false
@@ -150,6 +151,23 @@ class MainActivity : Activity() {
             override fun cerrar() { cerrarReproductorWeb() }
         })
         manejador.post(revisarWeb)
+        // Modo acompañante: órdenes del celular vinculado cuando no hay reproductor nativo
+        // abierto (el reproductor web o la pantalla principal).
+        receptorAcompanante = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: android.content.Context, i: Intent) {
+                when (i.getStringExtra("cmd")) {
+                    "play" -> if (webMedia) { medioWeb("play"); webPausado = false }
+                    "pausa" -> if (webMedia) { medioWeb("pause"); webPausado = true }
+                    "alternar" -> if (webMedia) { medioWeb(if (webPausado) "play" else "pause"); webPausado = !webPausado }
+                    "cerrar", "atras" -> web.evaluateJavascript("window.jhaketBack && window.jhaketBack()", null)
+                }
+            }
+        }
+        try {
+            val f = android.content.IntentFilter(Acompanante.ACCION)
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(receptorAcompanante, f, android.content.Context.RECEIVER_NOT_EXPORTED)
+            else registerReceiver(receptorAcompanante, f)
+        } catch (e: Throwable) { receptorAcompanante = null }
 
         web.settings.apply {
             javaScriptEnabled = true
@@ -633,6 +651,7 @@ class MainActivity : Activity() {
     override fun onStart() { super.onStart(); detenido = false }
     override fun onStop() { super.onStop(); detenido = true }
     override fun onDestroy() {
+        receptorAcompanante?.let { try { unregisterReceiver(it) } catch (e: Throwable) {} }
         manejador.removeCallbacksAndMessages(null)
         control?.liberar(); control = null
         web.destroy(); super.onDestroy()

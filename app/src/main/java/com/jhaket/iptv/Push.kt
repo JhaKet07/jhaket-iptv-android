@@ -80,6 +80,11 @@ class ServicioPush : FirebaseMessagingService() {
 
     /** Llega en un hilo aparte: se buscan los avisos nuevos y se muestran. */
     override fun onMessageReceived(message: RemoteMessage) {
+        // Modo acompañante: una orden del celular vinculado.
+        if (message.data["tipo"] == "control") {
+            Acompanante.ejecutar(applicationContext, message.data["cmd"].orEmpty(), message.data["arg"].orEmpty(), message.data["titulo"].orEmpty())
+            return
+        }
         // Partidos de la campanita que están por empezar: "id|fecha|tz", separados por ";".
         val partidos = message.data["partidos"].orEmpty()
         for (p in partidos.split(";")) {

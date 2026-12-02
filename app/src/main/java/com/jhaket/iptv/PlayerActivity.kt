@@ -247,10 +247,37 @@ class PlayerActivity : Activity() {
             override fun siguiente() = cambiarA(indice + 1)
             override fun cerrar() { finish() }
         })
+        registrarAcompanante()
         pantallaCompleta()
         arrancar()
         handler.postDelayed(vigia, 2000)
         handler.post(actualizar)
+    }
+
+    /** Órdenes del celular vinculado (modo acompañante). */
+    private var receptorAcompanante: android.content.BroadcastReceiver? = null
+
+    private fun registrarAcompanante() {
+        val r = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: android.content.Context, i: Intent) {
+                when (i.getStringExtra("cmd")) {
+                    "play" -> { exo?.play() ?: vlc?.play() }
+                    "pausa" -> { exo?.pause() ?: vlc?.pause() }
+                    "alternar" -> {
+                        val andando = exo?.isPlaying ?: (vlc?.isPlaying ?: false)
+                        if (andando) { exo?.pause() ?: vlc?.pause() } else { exo?.play() ?: vlc?.play() }
+                    }
+                    "ant" -> cambiarA(indice - 1)
+                    "sig" -> cambiarA(indice + 1)
+                    "cerrar", "atras" -> finish()
+                }
+            }
+        }
+        try {
+            val f = android.content.IntentFilter(Acompanante.ACCION)
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(r, f, android.content.Context.RECEIVER_NOT_EXPORTED) else registerReceiver(r, f)
+            receptorAcompanante = r
+        } catch (e: Throwable) { }
     }
 
     private fun leerDatos() {
@@ -1860,6 +1887,8 @@ class PlayerActivity : Activity() {
     }
 
     override fun onDestroy() {
+        receptorAcompanante?.let { try { unregisterReceiver(it) } catch (e: Throwable) {} }
+        receptorAcompanante = null
         handler.removeCallbacksAndMessages(null)
         busqueda?.cancelar(); busqueda = null
         control?.liberar(); control = null
