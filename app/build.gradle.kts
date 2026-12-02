@@ -70,6 +70,11 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.9.1")
     // Avisos al instante (Firebase Cloud Messaging)
     implementation("com.google.firebase:firebase-messaging:24.1.0")
+    // Fila "Continuar viendo" en la pantalla de inicio de Android TV
+    implementation("androidx.tvprovider:tvprovider:1.0.0")
+    // DNS seguro (DNS sobre HTTPS) para ExoPlayer
+    implementation("androidx.media3:media3-datasource-okhttp:1.5.0")
+    implementation("com.squareup.okhttp3:okhttp-dnsoverhttps:4.12.0")
 
     // ===== Reproductor nativo =====
     // ExoPlayer (Media3): HLS, DASH, MPEG-TS, MP4/MKV, RTSP, RTMP y la interfaz del reproductor

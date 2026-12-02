@@ -13,6 +13,11 @@
     <!-- Mientras el celular le pasa el video a la tele: que Android no congele la app -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Tarjeta del partido en vivo: consulta el resultado cada minuto mientras dura -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Fila "Continuar viendo" en el inicio de Android TV -->
+    <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA" />
+    <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
     <!-- Para que la app aparezca también en Android TV y Google TV -->
@@ -29,6 +34,12 @@
         android:hardwareAccelerated="true"
         android:usesCleartextTraffic="true"
         android:theme="@style/Theme.JhaKet">
+
+        <!-- Tarjeta del partido en vivo en la barra de notificaciones -->
+        <service
+            android:name=".PartidoEnVivo"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
         <!-- Avisos al instante: el servidor "despierta" la app con Firebase -->
         <service
@@ -63,6 +74,13 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+
+            <!-- Abrir un contenido desde la fila "Continuar viendo" del inicio de la tele -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="jhaket" android:host="abrir" />
             </intent-filter>
         </activity>
         <!-- Reproductor nativo (ExoPlayer + VLC), siempre acostado y a pantalla completa -->

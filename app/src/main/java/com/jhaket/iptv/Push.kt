@@ -80,6 +80,12 @@ class ServicioPush : FirebaseMessagingService() {
 
     /** Llega en un hilo aparte: se buscan los avisos nuevos y se muestran. */
     override fun onMessageReceived(message: RemoteMessage) {
+        // Partidos de la campanita que están por empezar: "id|fecha|tz", separados por ";".
+        val partidos = message.data["partidos"].orEmpty()
+        for (p in partidos.split(";")) {
+            val x = p.split("|")
+            if (x.size >= 3 && x[0].isNotEmpty()) PartidoEnVivo.seguir(applicationContext, x[0], x[1], x[2])
+        }
         try {
             Avisos.revisar(applicationContext)
         } catch (e: Exception) {

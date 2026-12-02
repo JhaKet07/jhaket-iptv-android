@@ -49,6 +49,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.datasource.HttpDataSource
+import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
@@ -990,7 +991,11 @@ class PlayerActivity : Activity() {
 
     private fun arrancarExo(forzarHls: Boolean?) {
         cargandoDesde = 0L
-        val http = DefaultHttpDataSource.Factory()
+        // Con "DNS seguro" activado, las conexiones van por OkHttp con DNS sobre HTTPS.
+        val seguro = DnsSeguro.cliente(this)
+        val http: HttpDataSource.Factory = if (seguro != null)
+            OkHttpDataSource.Factory(seguro).setUserAgent(userAgent)
+        else DefaultHttpDataSource.Factory()
             .setUserAgent(userAgent)
             .setAllowCrossProtocolRedirects(true)
             .setConnectTimeoutMs(15000)

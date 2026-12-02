@@ -267,6 +267,7 @@ class MainActivity : Activity() {
             }
         }
 
+        abrirPendiente = urlDeInicio(intent)
         web.addJavascriptInterface(Bridge(), "AndroidApp")
         web.loadUrl(APP_URL)
 
@@ -398,6 +399,34 @@ class MainActivity : Activity() {
         /** La app sabe juntar las señales repetidas de un canal (reproductor con "Señales"). */
         @JavascriptInterface
         fun agrupar(): Boolean = true
+
+        /** DNS seguro del reproductor: "" (normal), "cloudflare" o "quad9". */
+        @JavascriptInterface
+        fun getDns(): String = DnsSeguro.elegido(applicationContext)
+
+        @JavascriptInterface
+        fun setDns(v: String?) { DnsSeguro.elegir(applicationContext, v ?: "") }
+
+        /** Lista de "Continuar viendo" para la fila del inicio de Android TV. */
+        @JavascriptInterface
+        fun inicioTv(json: String?) {
+            if (!json.isNullOrEmpty()) InicioTv.publicar(applicationContext, json)
+        }
+
+        /** Contenido elegido desde el inicio de la tele al abrir la app ("" si no hay). */
+        @JavascriptInterface
+        fun pendienteInicio(): String {
+            val u = abrirPendiente ?: ""
+            abrirPendiente = null
+            return u
+        }
+
+        /** "Seguir en la barra": tarjeta del partido en vivo en las notificaciones. */
+        @JavascriptInterface
+        fun seguirPartido(id: String?, fecha: String?, tz: String?) {
+            if (id.isNullOrEmpty()) return
+            PartidoEnVivo.seguir(applicationContext, id, fecha ?: "", tz ?: "")
+        }
 
         @JavascriptInterface
         fun esTv(): Boolean = try {
@@ -563,6 +592,25 @@ class MainActivity : Activity() {
         val flotante = enPip || entrandoPip || (Build.VERSION.SDK_INT >= 24 && isInPictureInPictureMode)
         if (!flotante) web.onPause()
     }
+    /** Contenido pedido desde la fila del inicio de Android TV (jhaket://abrir?u=…). */
+    @Volatile private var abrirPendiente: String? = null
+
+    private fun urlDeInicio(i: Intent?): String? {
+        val d = i?.data ?: return null
+        if (d.scheme != "jhaket" || d.host != "abrir") return null
+        return d.getQueryParameter("u")?.takeIf { it.isNotEmpty() }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val u = urlDeInicio(intent) ?: return
+        abrirPendiente = u
+        val js = org.json.JSONObject.quote(u)
+        web.evaluateJavascript("(window.jkAbrirDesdeInicio && window.jkAbrirDesdeInicio($js)) ? 1 : 0") { r ->
+            if (r?.trim() == "1") abrirPendiente = null
+        }
+    }
+
     override fun onResume() { super.onResume(); web.onResume(); hideSystemBars(); Avisos.revisarYa(this) }
     override fun onStart() { super.onStart(); detenido = false }
     override fun onStop() { super.onStop(); detenido = true }
