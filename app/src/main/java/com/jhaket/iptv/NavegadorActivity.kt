@@ -290,8 +290,12 @@ class NavegadorActivity : Activity() {
                 progreso.progress = p
                 progreso.visibility = if (p >= 100) View.INVISIBLE else View.VISIBLE
             }
-            // Ventanas emergentes: bloqueadas.
-            override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean = false
+            // Ventanas emergentes: bloqueadas, salvo las que abre el usuario para iniciar sesión
+            // ("Iniciar con Facebook / Google…") o del mismo sitio. Se muestran encima.
+            override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean {
+                if (!isUserGesture || ventana != null) return false
+                return abrirVentana(resultMsg)
+            }
         }
     }
 
@@ -319,6 +323,105 @@ class NavegadorActivity : Activity() {
             }
             manejador.postDelayed(this, 3000)
         }
+    }
+
+    /* ===== Ventanas de inicio de sesión =====
+       Muchos sitios (Stremio, por ejemplo) abren "Iniciar con Facebook" en una ventana
+       nueva y esperan a que se cierre sola. Esa ventana se muestra encima de la página,
+       comparte las cookies y, al terminar, se cierra y la página queda con la sesión. */
+    private var ventana: WebView? = null
+    private var capaVentana: FrameLayout? = null
+
+    private fun ventanaPermitida(u: Uri, origen: String): Boolean {
+        val h = (u.host ?: "").lowercase()
+        if (h.isEmpty()) return false
+        if (Detector.esPublicidad(u.toString())) return false
+        if (origen.isNotEmpty() && dominio(h) == dominio(origen)) return true
+        return DOMINIOS_LOGIN.any { h == it || h.endsWith(".$it") }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun abrirVentana(resultMsg: Message): Boolean {
+        val origen = Uri.parse(web.url ?: "").host ?: ""
+        val hijo = WebView(this)
+        hijo.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+            useWideViewPort = true
+            loadWithOverviewMode = true
+            userAgentString = web.settings.userAgentString
+            @Suppress("DEPRECATION")
+            saveFormData = false
+            setSupportMultipleWindows(false)
+            javaScriptCanOpenWindowsAutomatically = false
+        }
+        try { CookieManager.getInstance().setAcceptThirdPartyCookies(hijo, true) } catch (e: Throwable) { }
+        try {
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.REQUESTED_WITH_HEADER_ALLOW_LIST))
+                WebSettingsCompat.setRequestedWithHeaderOriginAllowList(hijo.settings, emptySet())
+        } catch (e: Throwable) { }
+        var revisada = false
+        val revisar: (String?) -> Boolean = revisar@{ url ->
+            if (revisada || url == null || !url.startsWith("http")) return@revisar true
+            revisada = true
+            val u = Uri.parse(url)
+            if (!ventanaPermitida(u, origen)) {
+                manejador.post { cerrarVentana(hijo) }
+                return@revisar false
+            }
+            Detector.origen(url).takeIf { it.isNotEmpty() }?.let { visitados.add(it) }
+            manejador.post { mostrarVentana(hijo) }
+            true
+        }
+        hijo.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                val esquema = request.url.scheme?.lowercase() ?: ""
+                if (esquema != "http" && esquema != "https") return true
+                return !revisar(request.url.toString())
+            }
+            override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
+                revisar(url)
+                if (url != null && url.startsWith("http")) Detector.origen(url).takeIf { it.isNotEmpty() }?.let { visitados.add(it) }
+            }
+        }
+        hijo.webChromeClient = object : WebChromeClient() {
+            override fun onCloseWindow(window: WebView) { cerrarVentana(hijo) }
+        }
+        ventana = hijo
+        (resultMsg.obj as WebView.WebViewTransport).webView = hijo
+        resultMsg.sendToTarget()
+        // Si en unos segundos no cargó nada permitido, se descarta en silencio.
+        manejador.postDelayed({ if (ventana === hijo && capaVentana == null && !revisada) cerrarVentana(hijo) }, 15000)
+        return true
+    }
+
+    private fun mostrarVentana(hijo: WebView) {
+        if (ventana !== hijo || capaVentana != null) return
+        val capa = FrameLayout(this).apply { setBackgroundColor(Color.parseColor("#CC000000")); isClickable = true }
+        val caja = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(FONDO) }
+        val barra = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(dp(10), dp(8), dp(10), dp(8)) }
+        barra.addView(TextView(this).apply {
+            text = "Iniciar sesión"; setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+        }, LinearLayout.LayoutParams(0, -2, 1f))
+        barra.addView(boton("✕") { cerrarVentana(hijo) })
+        caja.addView(barra, LinearLayout.LayoutParams(-1, -2))
+        (hijo.parent as? android.view.ViewGroup)?.removeView(hijo)
+        caja.addView(hijo, LinearLayout.LayoutParams(-1, 0, 1f))
+        capa.addView(caja, FrameLayout.LayoutParams(-1, -1).apply { setMargins(dp(8), dp(28), dp(8), dp(16)) })
+        addContentView(capa, android.view.ViewGroup.LayoutParams(-1, -1))
+        capaVentana = capa
+        hijo.requestFocus()
+    }
+
+    private fun cerrarVentana(hijo: WebView) {
+        if (ventana !== hijo) return
+        ventana = null
+        try { (capaVentana?.parent as? android.view.ViewGroup)?.removeView(capaVentana) } catch (e: Throwable) { }
+        capaVentana = null
+        try { hijo.stopLoading(); hijo.destroy() } catch (e: Throwable) { }
+        web.requestFocus()
     }
 
     private fun dominio(host: String): String {
@@ -526,7 +629,10 @@ class NavegadorActivity : Activity() {
 
     @Deprecated("Se mantiene por compatibilidad")
     override fun onBackPressed() {
+        val v = ventana
         when {
+            v != null && capaVentana != null && v.canGoBack() -> v.goBack()
+            v != null -> cerrarVentana(v)
             panel.visibility == View.VISIBLE -> panel.visibility = View.GONE
             web.canGoBack() -> web.goBack()
             else -> @Suppress("DEPRECATION") super.onBackPressed()
@@ -558,6 +664,7 @@ class NavegadorActivity : Activity() {
 
     override fun onDestroy() {
         manejador.removeCallbacksAndMessages(null)
+        ventana?.let { cerrarVentana(it) }
         try { scriptPc?.remove() } catch (e: Throwable) { }
         borrarRastros()
         try { web.stopLoading(); web.destroy() } catch (e: Throwable) { }
@@ -565,6 +672,12 @@ class NavegadorActivity : Activity() {
     }
 
     companion object {
+        /** Dónde se inicia sesión con otra cuenta: sus ventanas sí se abren. */
+        val DOMINIOS_LOGIN = listOf(
+            "facebook.com", "fb.com", "messenger.com", "accounts.google.com", "google.com",
+            "appleid.apple.com", "apple.com", "login.live.com", "login.microsoftonline.com", "microsoft.com",
+            "x.com", "twitter.com", "discord.com", "github.com", "trakt.tv", "instagram.com",
+        )
         const val UA_PC = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
         /** Lo que hay en la página: enlaces de video (en etiquetas y en el código) y reproductores (iframe). */
