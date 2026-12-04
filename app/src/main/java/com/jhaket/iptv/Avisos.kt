@@ -63,16 +63,19 @@ object Avisos {
     }
 
     /** Revisión periódica, sólo con internet: cada 15 minutos (lo mínimo que permite
-     *  Android) o, si Firebase ya avisa al instante, cada 3 horas como respaldo. */
+     *  Android) o, si Firebase ya avisa al instante, cada 12 horas como respaldo. */
     fun programar(ctx: Context) {
         val conInternet = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
         val conPush = Push.activo(ctx)
-        val periodico = PeriodicWorkRequestBuilder<RevisarAvisos>(if (conPush) 180L else 15L, TimeUnit.MINUTES)
+        // Con Firebase, el respaldo es cada 12 horas (ahorro de servidor: cada revisión
+        // despierta la base de datos). Sin Firebase sigue cada 15 minutos.
+        val periodico = PeriodicWorkRequestBuilder<RevisarAvisos>(if (conPush) 720L else 15L, TimeUnit.MINUTES)
             .setConstraints(conInternet)
             .build()
-        val nombre = if (conPush) "avisos-respaldo" else "avisos"
+        val nombre = if (conPush) "avisos-respaldo-12h" else "avisos"
         val wm = WorkManager.getInstance(ctx)
-        wm.cancelUniqueWork(if (conPush) "avisos" else "avisos-respaldo")
+        wm.cancelUniqueWork("avisos-respaldo")
+        wm.cancelUniqueWork(if (conPush) "avisos" else "avisos-respaldo-12h")
         wm.enqueueUniquePeriodicWork(nombre, ExistingPeriodicWorkPolicy.KEEP, periodico)
     }
 
