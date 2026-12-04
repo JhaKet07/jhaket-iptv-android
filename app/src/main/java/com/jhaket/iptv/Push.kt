@@ -85,6 +85,12 @@ class ServicioPush : FirebaseMessagingService() {
             Acompanante.ejecutar(applicationContext, message.data["cmd"].orEmpty(), message.data["arg"].orEmpty(), message.data["titulo"].orEmpty())
             return
         }
+        // Dispositivo nuevo esperando aprobación (al administrador): botones Aprobar / Rechazar.
+        if (message.data["tipo"] == "dispositivo") {
+            AvisoDispositivo.mostrar(applicationContext, message.data["deviceId"].orEmpty(), message.data["usuario"].orEmpty(),
+                message.data["equipo"].orEmpty(), message.data["aprobados"].orEmpty(), message.data["limite"].orEmpty())
+            return
+        }
         // Partidos de la campanita que están por empezar: "id|fecha|tz", separados por ";".
         val partidos = message.data["partidos"].orEmpty()
         for (p in partidos.split(";")) {

@@ -42,6 +42,7 @@
             android:foregroundServiceType="dataSync" />
 
         <!-- Avisos al instante: el servidor "despierta" la app con Firebase -->
+        <receiver android:name=".AccionDispositivo" android:exported="false" />
         <service
             android:name=".ServicioPush"
             android:exported="false">
