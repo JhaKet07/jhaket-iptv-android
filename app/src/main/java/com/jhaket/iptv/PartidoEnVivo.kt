@@ -39,7 +39,6 @@ class PartidoEnVivo : Service() {
 
     companion object {
         private const val CANAL = "partidos"
-        private const val URL_PARTIDOS = "https://jhaketiptv.floot.app/_api/ext/matches"
         private const val ACCION_SEGUIR = "com.jhaket.iptv.SEGUIR_PARTIDO"
         private const val ACCION_DEJAR = "com.jhaket.iptv.DEJAR_PARTIDO"
         private const val MAX_MS = 5L * 3600_000   // nunca más de 5 horas por partido
@@ -126,11 +125,11 @@ class PartidoEnVivo : Service() {
     private fun bucle() {
         while (corriendo && seguidos.isNotEmpty()) {
             var hayEnJuego = false
-            // Una consulta por día pedido (casi siempre es uno solo).
-            for ((_, grupo) in seguidos.values.groupBy { it.fecha + "|" + it.tz }) {
-                val lista = try { pedir(grupo[0].fecha, grupo[0].tz) } catch (e: Exception) { null } ?: continue
+            // Cada partido se consulta directo a ESPN (sin gastar el servidor de JhaKet).
+            for (grupo in listOf(seguidos.values.toList())) {
                 for (s in grupo) {
-                    val m = lista[s.id] ?: continue
+                    val m = try { pedirEspn(s.id) } catch (e: Exception) { null } ?: continue
+                    try { avisarCambios(s.id, ultimo[s.id], m) } catch (e: Exception) {}
                     ultimo[s.id] = m
                     val st = m.optString("status")
                     val terminado = st in setOf("FT", "AET", "PEN", "CANC", "ABD", "AWD", "PST") ||
@@ -157,21 +156,80 @@ class PartidoEnVivo : Service() {
         corriendo = false
     }
 
-    private fun pedir(fecha: String, tz: String): Map<String, JSONObject>? {
-        val token = getSharedPreferences("jhaket", Context.MODE_PRIVATE).getString("token", "") ?: ""
-        if (token.isEmpty()) return null
-        val u = URL_PARTIDOS + "?t=" + URLEncoder.encode(token, "UTF-8") + "&tz=" + URLEncoder.encode(tz, "UTF-8") +
-            (if (fecha.isNotEmpty()) "&date=" + URLEncoder.encode(fecha, "UTF-8") else "")
-        val c = URL(u).openConnection() as HttpURLConnection
+    /** Datos del partido directo de ESPN (no pasa por el servidor de JhaKet: no gasta). */
+    private fun pedirEspn(id: String): JSONObject? {
+        if (!id.all { it.isDigit() }) return null   // eventos propios del admin: no están en ESPN
+        val c = URL("https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=" + URLEncoder.encode(id, "UTF-8")).openConnection() as HttpURLConnection
         c.connectTimeout = 15000; c.readTimeout = 20000
+        c.setRequestProperty("User-Agent", "Mozilla/5.0 JhaKet")
         try {
             if (c.responseCode != 200) return null
             val j = JSONObject(c.inputStream.bufferedReader().use { it.readText() })
-            val arr = j.optJSONArray("matches") ?: return emptyMap()
-            val out = HashMap<String, JSONObject>()
-            for (i in 0 until arr.length()) { val m = arr.getJSONObject(i); out[m.optString("id")] = m }
-            return out
+            val h = j.optJSONObject("header") ?: return null
+            val comp = h.optJSONArray("competitions")?.optJSONObject(0) ?: return null
+            val cs = comp.optJSONArray("competitors") ?: return null
+            var loc: JSONObject? = null; var vis: JSONObject? = null
+            for (k in 0 until cs.length()) { val t = cs.getJSONObject(k); if (t.optString("homeAway") == "home") loc = t else vis = t }
+            if (loc == null || vis == null) return null
+            val tipo = comp.optJSONObject("status")?.optJSONObject("type")
+            val nombre = tipo?.optString("name").orEmpty().uppercase()
+            val estado = when (tipo?.optString("state")) {
+                "pre" -> if (nombre.contains("POSTPONED")) "PST" else if (nombre.contains("CANCEL")) "CANC" else "NS"
+                "in" -> when {
+                    nombre.contains("HALFTIME") -> "HT"
+                    nombre.contains("SHOOTOUT") || nombre.contains("PENALT") -> "P"
+                    nombre.contains("EXTRA") || nombre.contains("OVERTIME") -> "ET"
+                    nombre.contains("SECOND") -> "2H"
+                    else -> "1H"
+                }
+                "post" -> when {
+                    nombre.contains("PEN") || nombre.contains("SHOOTOUT") -> "PEN"
+                    nombre.contains("AET") || nombre.contains("EXTRA") -> "AET"
+                    nombre.contains("CANCEL") -> "CANC"
+                    nombre.contains("POSTPONED") -> "PST"
+                    else -> "FT"
+                }
+                else -> "NS"
+            }
+            val reloj = comp.optJSONObject("status")?.optString("displayClock").orEmpty()
+            val minuto = reloj.takeWhile { it.isDigit() }.toIntOrNull()
+            fun logo(t: JSONObject): String { val l = t.optJSONObject("team")?.optJSONArray("logos"); return l?.optJSONObject(0)?.optString("href").orEmpty().ifEmpty { t.optJSONObject("team")?.optString("logo").orEmpty() } }
+            val jugado = estado != "NS" && estado != "PST" && estado != "CANC"
+            return JSONObject()
+                .put("id", id)
+                .put("home", loc.optJSONObject("team")?.optString("displayName").orEmpty())
+                .put("away", vis.optJSONObject("team")?.optString("displayName").orEmpty())
+                .put("homeGoals", if (jugado) loc.optString("score").toIntOrNull() ?: 0 else JSONObject.NULL)
+                .put("awayGoals", if (jugado) vis.optString("score").toIntOrNull() ?: 0 else JSONObject.NULL)
+                .put("status", estado)
+                .put("elapsed", if (minuto != null && minuto > 0 && (estado == "1H" || estado == "2H" || estado == "ET")) minuto else JSONObject.NULL)
+                .put("start", comp.optString("date").ifEmpty { h.optString("date") })
+                .put("competition", h.optJSONObject("league")?.optString("name").orEmpty())
+                .put("phase", "")
+                .put("homeBadge", logo(loc))
+                .put("awayBadge", logo(vis))
         } finally { c.disconnect() }
+    }
+
+    /** Aviso aparte (con sonido) al empezar, en cada gol y al final. */
+    private fun avisarCambios(id: String, antes: JSONObject?, ahora: JSONObject) {
+        val st = ahora.optString("status")
+        val loc = ahora.optString("home"); val vis = ahora.optString("away")
+        val gl = if (ahora.isNull("homeGoals")) 0 else ahora.optInt("homeGoals")
+        val gv = if (ahora.isNull("awayGoals")) 0 else ahora.optInt("awayGoals")
+        val marcador = "$loc $gl - $gv $vis"
+        val min = if (ahora.isNull("elapsed")) "" else " · " + ahora.optInt("elapsed") + "'"
+        val base = 60_000 + (id.hashCode() and 0x3fff) * 4
+        if (antes == null) return
+        val stA = antes.optString("status")
+        val enJuego = setOf("1H", "2H", "HT", "ET", "P")
+        val fin = setOf("FT", "AET", "PEN")
+        if (stA == "NS" && (st in enJuego)) Avisos.mostrar(this, base, "⚽ Empezó $loc vs $vis", ahora.optString("competition"))
+        val glA = if (antes.isNull("homeGoals")) 0 else antes.optInt("homeGoals")
+        val gvA = if (antes.isNull("awayGoals")) 0 else antes.optInt("awayGoals")
+        if (gl > glA) Avisos.mostrar(this, base + 1, "⚽ ¡Gol de $loc!", marcador + min)
+        if (gv > gvA) Avisos.mostrar(this, base + 2, "⚽ ¡Gol de $vis!", marcador + min)
+        if (stA !in fin && st in fin) Avisos.mostrar(this, base + 3, "🏁 Final: $marcador", ahora.optString("competition"))
     }
 
     private fun escudo(url: String): Bitmap? {
