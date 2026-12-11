@@ -4,6 +4,8 @@ name: Compilar APK
 on:
   push:
     branches: [ main, master ]
+    paths-ignore:
+      - 'programas/**'     # las imágenes de los programas destacados no necesitan una APK nueva
   workflow_dispatch:
 
 permissions:
