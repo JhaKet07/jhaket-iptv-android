@@ -1,0 +1,2037 @@
+<?xml version="1.0" encoding="utf-8"?>
+<tv generator-info-name="EPG-XMLTV-Builder" source-info-name="JK.m3u">
+<channel id="A24.ar (src09)">
+<display-name lang="es">A24</display-name>
+<icon src="https://images.open-epg.com/x927.png"/>
+</channel>
+<channel id="a24.custom">
+<display-name lang="es">A24</display-name>
+<icon src="https://www.reportv.com.ar/buscador/img/Logos/48806494.jpg"/>
+</channel>
+<channel id="Canal.America.TV.(Argentina).ar (src05)">
+<display-name lang="es">AMÉRICATV</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/america_tv_argentina-mediano.png"/>
+</channel>
+<channel id="america.ar">
+<display-name lang="es">AMÉRICATV</display-name>
+<icon src="https://images.open-epg.com/x932.png"/>
+</channel>
+<channel id="ArgentinisimaSatelital.ar (src09)">
+<display-name lang="es">ARGENTINISIMA SATELITAL</display-name>
+<icon src="https://images.open-epg.com/16782263.png"/>
+</channel>
+<channel id="C5N.ar (src09)">
+<display-name lang="es">C5N</display-name>
+<icon src="https://images.open-epg.com/16782268.png"/>
+</channel>
+<channel id="c5n.ar">
+<display-name lang="es">C5N</display-name>
+<icon src="https://images.open-epg.com/16782268.png"/>
+</channel>
+<channel id="Canal26.ar (src09)">
+<display-name lang="es">CANAL26</display-name>
+<icon src="https://images.open-epg.com/x933.png"/>
+</channel>
+<channel id="Canal26.ar">
+<display-name lang="es">CANAL26</display-name>
+<icon src="https://images.open-epg.com/x933.png"/>
+</channel>
+<channel id="CineAr.ar (src09)">
+<display-name lang="es">CINE.AR</display-name>
+<icon src="https://images.open-epg.com/16782276.png"/>
+</channel>
+
+
+<channel id="cine.ar.custom">
+<display-name lang="es">CINE.AR</display-name>
+<icon src="https://images.open-epg.com/16782276.png"/>
+</channel>
+<channel id="CiudadMagazine.ar (src09)">
+<display-name lang="es">CIUDAD MAGAZINE</display-name>
+<icon src="https://images.open-epg.com/16782281.png"/>
+</channel>
+<channel id="CronicaTV.ar (src09)">
+<display-name lang="es">CRÓNICATV</display-name>
+<icon src="https://images.open-epg.com/16782288.png"/>
+</channel>
+<channel id="cronica.ar">
+<display-name lang="es">CRÓNICATV</display-name>
+<icon src="https://images.open-epg.com/16782288.png"/>
+</channel>
+<channel id="deportv.ar">
+<display-name lang="es">DEPORTV</display-name>
+<icon src="https://images.open-epg.com/35620.png"/>
+</channel>
+<channel id="ElGarage.ar (src09)">
+<display-name lang="es">EL GARAGE</display-name>
+<icon src="https://images.open-epg.com/35621.png"/>
+</channel>
+<channel id="el.garage.ar">
+<display-name lang="es">EL GARAGE</display-name>
+<icon src="https://images.open-epg.com/35621.png"/>
+</channel>
+<channel id="ElNueve.ar (src09)">
+<display-name lang="es">EL NUEVE</display-name>
+<icon src="https://images.open-epg.com/16782301.png"/>
+</channel>
+<channel id="el.nueve.custom">
+<display-name lang="es">EL NUEVE</display-name>
+<icon src="https://images.open-epg.com/16782301.png"/>
+</channel>
+<channel id="ElTrece.ar (src09)">
+<display-name lang="es">EL TRECE</display-name>
+<icon src="https://images.open-epg.com/16782302.png"/>
+</channel>
+<channel id="el.trece.custom">
+<display-name lang="es">EL TRECE</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s16044_dark_360w_270h.png?v=4e38 200a6eb7653fac13"/>
+</channel>
+<channel id="el.trece.ar">
+<display-name lang="es">EL TRECE</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s16044_dark_360w_270h.png?v=4e38 200a6eb7653fac13"/>
+</channel>
+<channel id="Lifetime.ar (src09)">
+<display-name lang="es">LIFETIME</display-name>
+<icon src="https://images.open-epg.com/x980.png"/>
+</channel>
+<channel id="LaNacion+.ar (src09)">
+<display-name lang="es">LN+</display-name>
+<icon src="https://images.open-epg.com/x979.png"/>
+</channel>
+<channel id="NetTV.ar (src09)">
+<display-name lang="es">NETTV</display-name>
+<icon src="https://images.open-epg.com/16782362.png"/>
+</channel>
+<channel id="net.ar">
+<display-name lang="es">NETTV</display-name>
+<icon src="https://images.open-epg.com/16782362.png"/>
+</channel>
+<channel id="pakapaka.ar">
+<display-name lang="es">PAKA PAKA</display-name>
+<icon src="https://images.open-epg.com/16782366.png"/>
+</channel>
+<channel id="Telefe.ar">
+<display-name lang="es">TELEFE</display-name>
+<icon src="https://images.open-epg.com/x1002.png"/>
+</channel>
+<channel id="telefe.ar">
+<display-name lang="es">TELEFE</display-name>
+<icon src="https://images.open-epg.com/x1002.png"/>
+</channel>
+<channel id="telemax.ar">
+<display-name lang="es">TELEMAX</display-name>
+<icon src="https://images.open-epg.com/x1006.png"/>
+</channel>
+<channel id="TODONHD.ar (m3u4u)">
+<display-name lang="es">TN</display-name>
+
+
+<icon src="http://resources.nuevosiglo.com.uy/reportv/img/senales/1847.svg"/>
+</channel>
+<channel id="TVPublica.ar (src09)">
+<display-name lang="es">TV PÚBLICA</display-name>
+<icon src="https://images.open-epg.com/x1012.png"/>
+</channel>
+<channel id="tv.publica.ar">
+<display-name lang="es">TV PÚBLICA</display-name>
+<icon src="https://images.open-epg.com/x1012.png"/>
+</channel>
+<channel id="TVPublica.ar">
+<display-name lang="es">TV PÚBLICA</display-name>
+<icon src="https://images.open-epg.com/x1012.png"/>
+</channel>
+<channel id="volver.ar">
+<display-name lang="es">VOLVER</display-name>
+<icon src="https://images.open-epg.com/16782430.png"/>
+</channel>
+<channel id="[SPOARHD].DSports.Argentina.HD.uy (src05)">
+<display-name lang="es">DSPORTS</display-name>
+<icon src="http://dtil.tmsimg.com/assets/s109752_ll_h15_ab.png?w=360&amp;h=270"/>
+</channel>
+<channel id="DSports2.uy (src09)">
+<display-name lang="es">DSPORTS</display-name>
+<display-name lang="es">DSPORTS 2</display-name>
+<icon src="http://dtil.tmsimg.com/assets/s109752_ll_h15_ab.png?w=360&amp;h=270"/>
+</channel>
+<channel id="dsports.fight.custom">
+<display-name lang="es">DSPORTS FIGHT</display-name>
+<icon src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVScGAwG7XB8Viilf3ImFJ3wuy x8MSdZllrH0b0fBQq9c50boGywFxdeIH&amp;s=10"/>
+</channel>
+<channel id="[SPOPLH].DSports.+.HD.uy (src05)">
+<display-name lang="es">DSPORTS+</display-name>
+<display-name lang="es">DSPORTS+ (2)</display-name>
+<display-name lang="es">DSPORTS+ (3)</display-name>
+<display-name lang="es">DSPORTS+ (4)</display-name>
+<display-name lang="es">DSPORTS+ (5)</display-name>
+<icon src="http://dtil.tmsimg.com/assets/s107455_ll_h15_ad.png?w=360&amp;h=270"/>
+</channel>
+<channel id="Canal.ESPN.(Argentina).ar (src05)">
+<display-name lang="es">ESPN</display-name>
+
+
+<display-name lang="es">ESPN (2)</display-name>
+<display-name lang="es">ESPN (3)</display-name>
+<display-name lang="es">ESPN (4)</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/espn_norte-mediano.png"/>
+</channel>
+<channel id="Canal.ESPN.(Chile).cl (src05)">
+<display-name lang="es">ESPN (10)</display-name>
+<display-name lang="es">ESPN (11)</display-name>
+<display-name lang="es">ESPN (5)</display-name>
+<display-name lang="es">ESPN (6)</display-name>
+<display-name lang="es">ESPN (7)</display-name>
+<display-name lang="es">ESPN (8)</display-name>
+<display-name lang="es">ESPN (9)</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/espn_norte-mediano.png"/>
+</channel>
+<channel id="espn.custom">
+<display-name lang="es">ESPN (12)</display-name>
+<display-name lang="es">ESPN (13)</display-name>
+<display-name lang="es">ESPN (14)</display-name>
+<display-name lang="es">ESPN (15)</display-name>
+<display-name lang="es">ESPN (16)</display-name>
+<display-name lang="es">ESPN</display-name>
+<icon src="https://i.pinimg.com/originals/94/07/fa/9407fa33a1873b022ed3169d51ea6aff.png"/>
+</channel>
+<channel id="ESP2LS.ar (m3u4u)">
+<display-name lang="es">ESPN 2</display-name>
+<display-name lang="es">ESPN 2 (2)</display-name>
+<display-name lang="es">ESPN 2 (3)</display-name>
+<icon src="https://i.postimg.cc/LXsTfXrz/2.png"/>
+</channel>
+<channel id="espn.2.custom">
+<display-name lang="es">ESPN 2 (10)</display-name>
+<display-name lang="es">ESPN 2 (11)</display-name>
+<display-name lang="es">ESPN 2 (12)</display-name>
+<display-name lang="es">ESPN 2 (13)</display-name>
+<display-name lang="es">ESPN 2 (14)</display-name>
+<display-name lang="es">ESPN 2 (15)</display-name>
+<display-name lang="es">ESPN 2 (4)</display-name>
+<display-name lang="es">ESPN 2 (8)</display-name>
+<display-name lang="es">ESPN 2 (9)</display-name>
+<display-name lang="es">ESPN 2</display-name>
+<icon src="https://i.postimg.cc/LXsTfXrz/2.png"/>
+
+
+</channel>
+<channel id="espn2.mx">
+<display-name lang="es">ESPN 2 (5)</display-name>
+<display-name lang="es">ESPN 2 (7)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/1280px-ESP N2_logo.svg.png"/>
+</channel>
+<channel id="espn.2.mx">
+<display-name lang="es">ESPN 2 (6)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/1280px-ESP N2_logo.svg.png"/>
+</channel>
+<channel id="Canal.ESPN.3.(Argentina).ar (src05)">
+<display-name lang="es">ESPN 3</display-name>
+<display-name lang="es">ESPN 3 (2)</display-name>
+<display-name lang="es">ESPN 3 (3)</display-name>
+<display-name lang="es">ESPN 3 (4)</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/espn_3_norte-mediano.png"/>
+</channel>
+<channel id="espn3.mx">
+<display-name lang="es">ESPN 3 (10)</display-name>
+<display-name lang="es">ESPN 3 (8)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/5/51/ESPN3_Logo.png"/>
+</channel>
+<channel id="espn.3.custom">
+<display-name lang="es">ESPN 3 (11)</display-name>
+<display-name lang="es">ESPN 3 (12)</display-name>
+<display-name lang="es">ESPN 3 (13)</display-name>
+<display-name lang="es">ESPN 3 (14)</display-name>
+<display-name lang="es">ESPN 3 (15)</display-name>
+<display-name lang="es">ESPN 3 (16)</display-name>
+<display-name lang="es">ESPN 3 (5)</display-name>
+<display-name lang="es">ESPN 3 (7)</display-name>
+<display-name lang="es">ESPN 3</display-name>
+<icon src="https://i.postimg.cc/dQkfSHxG/3.png"/>
+</channel>
+<channel id="espn.3.argentina.ar">
+<display-name lang="es">ESPN 3 (6)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/5/51/ESPN3_Logo.png"/>
+</channel>
+<channel id="espn.3.mexico.mx">
+
+
+<display-name lang="es">ESPN 3 (9)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/5/51/ESPN3_Logo.png"/>
+</channel>
+<channel id="ESPN4SH.ar (m3u4u)">
+<display-name lang="es">ESPN 4</display-name>
+<display-name lang="es">ESPN 4 (2)</display-name>
+<icon src="https://foros.forounivers.com/uploads/monthly_2024_02/large.ESPN4.png.eb49e6eecab0c 1a9e2c758279e2a6784.png"/>
+</channel>
+<channel id="espn.4.custom">
+<display-name lang="es">ESPN 4 (10)</display-name>
+<display-name lang="es">ESPN 4 (5)</display-name>
+<display-name lang="es">ESPN 4 (6)</display-name>
+<display-name lang="es">ESPN 4 (7)</display-name>
+<display-name lang="es">ESPN 4 (8)</display-name>
+<display-name lang="es">ESPN 4 (9)</display-name>
+<display-name lang="es">ESPN 4</display-name>
+<icon src="https://i.postimg.cc/66vHh780/4.png"/>
+</channel>
+<channel id="espn.4.latin.america.mx">
+<display-name lang="es">ESPN 4 (3)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/1200px-ES PN_4_logo.svg.png"/>
+</channel>
+<channel id="espn.extra.co">
+<display-name lang="es">ESPN 4 (4)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/1200px-ES PN_4_logo.svg.png"/>
+</channel>
+<channel id="[ESPN5SH].ESPN.5.uy (src05)">
+<display-name lang="es">ESPN 5</display-name>
+<icon src="https://foros.forounivers.com/uploads/monthly_2024_02/large.ESPN5.png.ea2cd93464664 aceb6401ba5dcbf1f3a.png"/>
+</channel>
+<channel id="espn.5.custom">
+<display-name lang="es">ESPN 5 (2)</display-name>
+<display-name lang="es">ESPN 5 (3)</display-name>
+<display-name lang="es">ESPN 5 (4)</display-name>
+<display-name lang="es">ESPN 5 (5)</display-name>
+
+
+<display-name lang="es">ESPN 5</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/ESPN_5_logo.svg/1024px-ES PN_5_logo.svg.png"/>
+</channel>
+<channel id="Espn6.pe (src09)">
+<display-name lang="es">ESPN 6</display-name>
+<icon src="https://foros.forounivers.com/uploads/monthly_2024_02/large.ESPN6.png.5952c88e89550 d75dce469022802382d.png"/>
+</channel>
+<channel id="espn.6.custom">
+<display-name lang="es">ESPN 6 (2)</display-name>
+<display-name lang="es">ESPN 6 (3)</display-name>
+<display-name lang="es">ESPN 6 (4)</display-name>
+<display-name lang="es">ESPN 6</display-name>
+<icon src="https://i.postimg.cc/5ydSr3Xm/6.png"/>
+</channel>
+<channel id="[ESPN7SS].ESPN.7.uy (src05)">
+<display-name lang="es">ESPN 7</display-name>
+<icon src="https://foros.forounivers.com/uploads/monthly_2024_02/large.ESPN7.png.375178ffb0546e 7726739cc46c854e09.png"/>
+</channel>
+<channel id="espn.7.custom">
+<display-name lang="es">ESPN 7 (2)</display-name>
+<display-name lang="es">ESPN 7 (3)</display-name>
+<display-name lang="es">ESPN 7 (4)</display-name>
+<display-name lang="es">ESPN 7</display-name>
+<icon src="https://i.postimg.cc/8PbmyLNh/7.png"/>
+</channel>
+<channel id="espndeportes.us">
+<display-name lang="es">ESPN DEPORTES</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Espn_deportes.svg/2560px-E spn_deportes.svg.png"/>
+</channel>
+<channel id="espn.deportes.mx">
+<display-name lang="es">ESPN DEPORTES (2)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Espn_deportes.svg/2560px-E spn_deportes.svg.png"/>
+</channel>
+
+
+<channel id="espn.premium.custom">
+<display-name lang="es">ESPN PREMIUM (7)</display-name>
+<display-name lang="es">ESPN PREMIUM (4)</display-name>
+<display-name lang="es">ESPN PREMIUM (5)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/d/db/ESPN_Premium_logo.png"/>
+</channel>
+<channel id="fox.sports.premium.ar">
+<display-name lang="es">ESPN PREMIUM (6)</display-name>
+<display-name lang="es">FOX SPORTS PREMIUM</display-name>
+<display-name lang="es">FOX SPORTS PREMIUM (2)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/d/db/ESPN_Premium_logo.png"/>
+</channel>
+<channel id="fox.deportes.en.espanol.mx">
+<display-name lang="es">FOX DEPORTES</display-name>
+<icon src="https://www.google.com/url?sa=i&amp;url=https%3A%2F%2Fes.m.wikipedia.org%2Fwiki% 2FArchivo%3AFOX_Deportes_logo.svg&amp;psig=AOvVaw0gTQlrqJSNGt_LAREGDaZF&amp; ust=1736615906450000&amp;source=images&amp;cd=vfe&amp;opi=89978449&amp;ved=0C BQQjRxqFwoTCPiwrMPU64oDFQAAAAAdAAAAABAE"/>
+</channel>
+<channel id="foxsports2.mx">
+<display-name lang="es">FOX SPORTS</display-name>
+<display-name lang="es">FOX SPORTS 2 (8)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Fox_Sports_1_logo.svg/1280 px-Fox_Sports_1_logo.svg.png"/>
+</channel>
+<channel id="fox.sports.1.custom">
+<display-name lang="es">FOX SPORTS 1</display-name>
+<display-name lang="es">FOX SPORTS 1 (6)</display-name>
+<display-name lang="es">FOX SPORTS 1 (7)</display-name>
+<display-name lang="es">FOX SPORTS 1 (8)</display-name>
+<display-name lang="es">FOX SPORTS 1 (9)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Fox_Sports_1_logo.svg/1280 px-Fox_Sports_1_logo.svg.png"/>
+</channel>
+<channel id="fox.sports.2.custom">
+<display-name lang="es">FOX SPORTS 2</display-name>
+<display-name lang="es">FOX SPORTS 2 (2)</display-name>
+<display-name lang="es">FOX SPORTS 2</display-name>
+
+
+<display-name lang="es">FOX SPORTS 2 (3)</display-name>
+<display-name lang="es">FOX SPORTS 2 (9)</display-name>
+<icon src="https://cdn.mitvstatic.com/channels/ar_fox-sports-2_m.png"/>
+</channel>
+<channel id="fox.sports.mx">
+<display-name lang="es">FOX SPORTS 1</display-name>
+<icon src="http://i.ibb.co/grbk6p1/FOX-Sports.png"/>
+</channel>
+<channel id="alientovision.co">
+<display-name lang="es">FOX SPORTS 1 (2)</display-name>
+<icon src="http://i.ibb.co/grbk6p1/FOX-Sports.png"/>
+</channel>
+<channel id="fox.sports.cono.sur.ar">
+<display-name lang="es">FOX SPORTS 1 (3)</display-name>
+<icon src="http://i.ibb.co/grbk6p1/FOX-Sports.png"/>
+</channel>
+<channel id="foxsports.mx">
+<display-name lang="es">FOX SPORTS 1 (4)</display-name>
+<display-name lang="es">FOX SPORTS 1 (5)</display-name>
+<icon src="http://i.ibb.co/grbk6p1/FOX-Sports.png"/>
+</channel>
+<channel id="fox.sports.2.ar">
+<display-name lang="es">FOX SPORTS 2 (2)</display-name>
+<display-name lang="es">FOX SPORTS 2 (4)</display-name>
+<display-name lang="es">FOX SPORTS 2 (7)</display-name>
+<icon src="http://i.ibb.co/D7Dbqf8/Fox-Sports-2-Logo.png"/>
+</channel>
+<channel id="fox.sports.2.mexico.mx">
+<display-name lang="es">FOX SPORTS 2 (5)</display-name>
+<display-name lang="es">FOX SPORTS 2 (6)</display-name>
+<icon src="http://i.ibb.co/D7Dbqf8/Fox-Sports-2-Logo.png"/>
+</channel>
+<channel id="fox.sports.2.hd.custom">
+<display-name lang="es">FOX SPORTS 2 HD</display-name>
+<icon src="https://cdn.mitvstatic.com/channels/ar_fox-sports-2_m.png"/>
+</channel>
+<channel id="fox.sports.3.co">
+<display-name lang="es">FOX SPORTS 3</display-name>
+<icon src="https://www.google.com/url?sa=i&amp;url=https%3A%2F%2Fwww.foromedios.com%2Fgal lery%2Fimage%2F10010-fox-sports-3-arg-2023-png%2F&amp;psig=AOvVaw2DU7AY3rBWjZ8I ElNCBRVp&amp;ust=1736616782784000&amp;source=images&amp;cd=vfe&amp;opi=899784 49&amp;ved=0CBQQjRxqFwoTCKjfveXX64oDFQAAAAAdAAAAABAJ"/>
+
+
+</channel>
+<channel id="foxsports3.mx">
+<display-name lang="es">FOX SPORTS 3 (2)</display-name>
+<display-name lang="es">FOX SPORTS 3 (4)</display-name>
+<display-name lang="es">FOX SPORTS 3 (5)</display-name>
+<icon src="https://www.google.com/url?sa=i&amp;url=https%3A%2F%2Fwww.foromedios.com%2Fgal lery%2Fimage%2F10010-fox-sports-3-arg-2023-png%2F&amp;psig=AOvVaw2DU7AY3rBWjZ8I ElNCBRVp&amp;ust=1736616782784000&amp;source=images&amp;cd=vfe&amp;opi=899784 49&amp;ved=0CBQQjRxqFwoTCKjfveXX64oDFQAAAAAdAAAAABAJ"/>
+</channel>
+<channel id="fox.sports.3.mx">
+<display-name lang="es">FOX SPORTS 3 (3)</display-name>
+<icon src="http://i.ibb.co/p45c06n/Fox-Sports-3.png"/>
+</channel>
+<channel id="fox.sports.3.custom">
+<display-name lang="es">FOX SPORTS 3 (6)</display-name>
+<display-name lang="es">FOX SPORTS 3 (7)</display-name>
+<display-name lang="es">FOX SPORTS 3 (8)</display-name>
+<icon src="https://cdn.mitvstatic.com/channels/cl_fox-sports-3_m.png"/>
+</channel>
+<channel id="fox.sports.premium.custom">
+<display-name lang="es">FOX SPORTS PREMIUM (3)</display-name>
+<display-name lang="es">FOX SPORTS PREMIUM (4)</display-name>
+<icon src="https://www.eluniversal.com.mx/sites/default/files/2022/03/28/f960x540-10513_84588_0.jp g"/>
+</channel>
+<channel id="Canal.Real.Madrid.TV.mx (src05)">
+<display-name lang="es">REAL MADRID</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/real_madrid_tv-mediano.png"/>
+</channel>
+<channel id="tnt.sports.custom">
+<display-name lang="es">TNT SPORTS</display-name>
+<display-name lang="es">TNT SPORTS (3)</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/0/00/TNT_Sports_Logo_%282017%29.pn g"/>
+</channel>
+<channel id="tnt.sports.ar">
+<display-name lang="es">TNT SPORTS (2)</display-name>
+<display-name lang="es">TNT SPORTS 3</display-name>
+
+
+<icon src="https://upload.wikimedia.org/wikipedia/commons/0/00/TNT_Sports_Logo_%282017%29.pn g"/>
+</channel>
+<channel id="Canal.TyC.Sports.ar (src05)">
+<display-name lang="es">TYC SPORTS</display-name>
+<display-name lang="es">TYC SPORTS (2)</display-name>
+<display-name lang="es">TYC SPORTS (3)</display-name>
+<icon src="https://telecentro.com.ar/img/cm/channels/LatinaTV-4k-128.png"/>
+</channel>
+<channel id="tyc.sports.ar">
+<display-name lang="es">TYC SPORTS (4)</display-name>
+<display-name lang="es">TYC SPORTS (6)</display-name>
+<icon src="https://telecentro.com.ar/img/cm/channels/LatinaTV-4k-128.png"/>
+</channel>
+<channel id="tyc.sports.custom">
+<display-name lang="es">TYC SPORTS (5)</display-name>
+<icon src="https://telecentro.com.ar/img/cm/channels/LatinaTV-4k-128.png"/>
+</channel>
+<channel id="tyc.sports.co">
+<display-name lang="es">TYC SPORTS (7)</display-name>
+<icon src="https://telecentro.com.ar/img/cm/channels/LatinaTV-4k-128.png"/>
+</channel>
+<channel id="tyc.sports.fan.custom">
+<display-name lang="es">TYC SPORTS FAN</display-name>
+<display-name lang="es">TYC SPORTS FAN (2)</display-name>
+<display-name lang="es">TYC SPORTS FAN (3)</display-name>
+<display-name lang="es">TYC SPORTS FAN (4)</display-name>
+<icon src="https://television.com.ar/wp-content/uploads/2026/08/TyC-Sports-Fan.jpg"/>
+</channel>
+<channel id="ESPNPREMIUM.AR">
+<display-name lang="es">ESPN PREMIUM</display-name>
+<icon src="https://images.open-epg.com/x964.png"/>
+</channel>
+<channel id="Canal.ESPN.Premium.(Chile).sv (src05)">
+<display-name lang="es">ESPN PREMIUM (2)</display-name>
+<display-name lang="es">ESPN PREMIUM (3)</display-name>
+<icon src="https://images.open-epg.com/x964.png"/>
+</channel>
+<channel id="TNTSPOR.ar (m3u4u)">
+<display-name lang="es">TNT SPORTS PREMIUM</display-name>
+<display-name lang="es">TNT SPORTS PREMIUM (2)</display-name>
+<display-name lang="es">TNT SPORTS PREMIUM (3)</display-name>
+
+
+<icon src="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/station Logos/s106780_light_360w_270h.png"/>
+</channel>
+<channel id="AXN.svn (src01)">
+<display-name lang="es">AXN</display-name>
+<icon src="https://images.open-epg.com/16782265.png"/>
+</channel>
+<channel id="Canal.Cinecanal.(Argentina).ar (src05)">
+<display-name lang="es">CINECANAL</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/cinecanal-mediano.png"/>
+</channel>
+<channel id="MAXSURH.ar (m3u4u)">
+<display-name lang="es">CINEMAX</display-name>
+<display-name lang="es">CINEMAX (2)</display-name>
+<icon src="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/station Logos/s16794_dark_360w_270h.png"/>
+</channel>
+<channel id="Golden.ar (src09)">
+<display-name lang="es">GOLDEN</display-name>
+<display-name lang="es">GOLDEN (2)</display-name>
+<icon src="https://images.open-epg.com/16782320.png"/>
+</channel>
+<channel id="GoldenEdge.ar (src09)">
+<display-name lang="es">GOLDEN EDGE</display-name>
+<icon src="https://images.open-epg.com/16782321.png"/>
+</channel>
+<channel id="GOLDNHD.ar (m3u4u)">
+<display-name lang="es">GOLDEN PLUS</display-name>
+<icon src="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/station Logos/GNLZZGG00284G5T.png_gray_360w_270h.png"/>
+</channel>
+<channel id="Canal.HBO.(Argentina).ar (src05)">
+<display-name lang="es">HBO</display-name>
+<display-name lang="es">HBO (2)</display-name>
+<display-name lang="es">HBO (3)</display-name>
+<display-name lang="es">HBO 2</display-name>
+<display-name lang="es">HBO 2 (3)</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/hbo_latinoamerica-mediano.png"/>
+</channel>
+
+
+<channel id="hbo.2.custom">
+<display-name lang="es">HBO 2 (2)</display-name>
+<icon src="https://static.wikia.nocookie.net/logofanon2/images/9/9f/HBO-2.svg/revision/latest?cb=202 41025154303"/>
+</channel>
+<channel id="Canal.HBO.Family.Latinoamérica.ar (src05)">
+<display-name lang="es">HBO FAMILY</display-name>
+<display-name lang="es">HBO FAMILY (2)</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/hbo_family-mediano.png"/>
+</channel>
+<channel id="Canal.HBO.Plus.ar (src05)">
+<display-name lang="es">HBO PLUS</display-name>
+<display-name lang="es">HBO PLUS (2)</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/hbo_plus-mediano.png"/>
+</channel>
+<channel id="Canal.HBO.Xtreme.ar (src05)">
+<display-name lang="es">HBO XTREME</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/hbo_xtreme-mediano.png"/>
+</channel>
+<channel id="HBOXLEH.ar (m3u4u)">
+<display-name lang="es">HBO XTREME (2)</display-name>
+<icon src="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/station Logos/s80211_dark_360w_270h.png"/>
+</channel>
+<channel id="PARMNHD.ar (m3u4u)">
+<display-name lang="es">PARAMOUNT</display-name>
+<display-name lang="es">PARAMOUNT (2)</display-name>
+<icon src="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/station Logos/s91120_white_360w_270h.png"/>
+</channel>
+<channel id="SonyChannel.ar (src09)">
+<display-name lang="es">SONY CHANNEL</display-name>
+<display-name lang="es">SONY CHANNEL (2)</display-name>
+<icon src="https://images.open-epg.com/x997.png"/>
+</channel>
+<channel id="SETL.ar (m3u4u)">
+<display-name lang="es">SONY CHANNEL (3)</display-name>
+<icon src="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/station Logos/s16211_white_360w_270h.png"/>
+
+
+</channel>
+<channel id="Canal.Space.(Argentina).ar (src05)">
+<display-name lang="es">SPACE</display-name>
+<display-name lang="es">SPACE (2)</display-name>
+<display-name lang="es">SPACE (3)</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/space-mediano.png"/>
+</channel>
+<channel id="Canal.Star.Channel.(Argentina).ar (src05)">
+<display-name lang="es">STAR CHANNEL</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/star_channel-mediano.png"/>
+</channel>
+<channel id="StudioUniversal.ar (src09)">
+<display-name lang="es">STUDIO UNIVERSAL</display-name>
+<display-name lang="es">STUDIO UNIVERSAL (2)</display-name>
+<icon src="https://images.open-epg.com/x1000.png"/>
+</channel>
+<channel id="SYFY.carab (src01)">
+<display-name lang="es">SYFY</display-name>
+<icon src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEieAxVieZROVJIa4HIk0l752 bn5I51uaf9rH3Vyq61Nt7FK1Tl-XiJoCCHHcI8kaJZjTNhjIgF9WKb6T_McWmkbjy-Q-ICjbHR1Gjg HydpxJbRXVGDunxkPCRbEXwHbHW6fc0Pj770gAWQ/s1600-rw/syfy+logo.jpg"/>
+</channel>
+<channel id="Canal.TNT.(Argentina).ar (src05)">
+<display-name lang="es">TNT</display-name>
+<display-name lang="es">TNT (2)</display-name>
+<display-name lang="es">TNT (3)</display-name>
+<icon src="https://imagenes.gatotv.com/logos/canales/oscuros/tnt_latinoamerica-mediano.png"/>
+</channel>
+<channel id="TNOVES.ar (m3u4u)">
+<display-name lang="es">TNT NOVELAS</display-name>
+<icon src="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/station Logos/s140026_dark_360w_270h.png"/>
+</channel>
+<channel id="TNTSERH.ar (m3u4u)">
+<display-name lang="es">TNT SERIES</display-name>
+<display-name lang="es">TNT SERIES (2)</display-name>
+<icon src="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/station Logos/s91993_dark_360w_270h.png"/>
+</channel>
+
+
+<channel id="TNTSeries.ar (src09)">
+<display-name lang="es">TNT SERIES (3)</display-name>
+<icon src="https://images.open-epg.com/16782410.png"/>
+</channel>
+<channel id="UniversalTV.ar (src09)">
+<display-name lang="es">UNIVERSAL</display-name>
+<icon src="https://images.open-epg.com/16782424.png"/>
+</channel>
+<channel id="Warner.ar (src09)">
+<display-name lang="es">WARNER</display-name>
+<display-name lang="es">WARNER (2)</display-name>
+<icon src="https://images.open-epg.com/x1013.png"/>
+</channel>
+<channel id="AEMX.ar (m3u4u)">
+<display-name lang="es">A&amp;E</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s10035_white_360w_270h.png?v=4e3 8200a6eb7653fac13"/>
+</channel>
+<channel id="AnimalPlanet.svn (src01)">
+<display-name lang="es">ANIMAL PLANET</display-name>
+<display-name lang="es">ANIMAL PLANET (2)</display-name>
+<display-name lang="es">ANIMAL PLANET (3)</display-name>
+<display-name lang="es">ANIMAL PLANET (4)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s16331_dark_360w_270h.png?v=3407 281be3ae95939749"/>
+</channel>
+<channel id="Discovery.svn (src01)">
+<display-name lang="es">DISCOVERY CHANNEL</display-name>
+<display-name lang="es">DISCOVERY CHANNEL (2)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s83572_gray_360w_270h.png?v=3407 281be3ae95939749"/>
+</channel>
+<channel id="discovery.family.custom">
+<display-name lang="es">DISCOVERY FAMILY</display-name>
+<icon src="https://03mcdecdnimagerepository.blob.core.windows.net/epguideimage/channel/F32.png" />
+</channel>
+<channel id="discovery.handh.custom">
+<display-name lang="es">DISCOVERY H&amp;H</display-name>
+
+
+<display-name lang="es">DISCOVERY H&amp;H (2)</display-name>
+<display-name lang="es">DISCOVERY H&amp;H (3)</display-name>
+<icon src="http://media.gvp.telefonica.com/storagearea0/IMAGES/00/11/47/11470350_2B54A1C94E8 999B4.png"/>
+</channel>
+<channel id="DiscoveryIDXtra.svn (src01)">
+<display-name lang="es">DISCOVERY ID</display-name>
+<display-name lang="es">DISCOVERY ID (3)</display-name>
+<icon src="https://03mcdecdnimagerepository.blob.core.windows.net/epguideimage/channel/I32.png"/>
+</channel>
+<channel id="discovery.id.custom">
+<display-name lang="es">DISCOVERY ID (2)</display-name>
+<icon src="https://03mcdecdnimagerepository.blob.core.windows.net/epguideimage/channel/I32.png"/>
+</channel>
+<channel id="discovery.science.custom">
+<display-name lang="es">DISCOVERY SCIENCE</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s24282_dark_360w_270h.png?v=b413 205d8c868193274e"/>
+</channel>
+<channel id="discovery.theater.custom">
+<display-name lang="es">DISCOVERY THEATER</display-name>
+<display-name lang="es">DISCOVERY THEATER (2)</display-name>
+<display-name lang="es">DISCOVERY THEATER (3)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s65940_dark_360w_270h.png?v=4e38 200a6eb7653fac13"/>
+</channel>
+<channel id="discovery.tlc.custom">
+<display-name lang="es">DISCOVERY TLC</display-name>
+<icon src="https://03mcdecdnimagerepository.blob.core.windows.net/epguideimage/channel/TL7.png" />
+</channel>
+<channel id="discovery.turbo.custom">
+<display-name lang="es">DISCOVERY TURBO</display-name>
+<display-name lang="es">DISCOVERY TURBO (2)</display-name>
+<display-name lang="es">DISCOVERY TURBO (3)</display-name>
+
+
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/GNLZZGG002RMTEM.png_gray_360w _270h.png?v=3407281be3ae95939749"/>
+</channel>
+<channel id="discovery.world.custom">
+<display-name lang="es">DISCOVERY WORLD</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s66488_white_360w_270h.png?v=4e3 8200a6eb7653fac13"/>
+</channel>
+<channel id="history.custom">
+<display-name lang="es">HISTORY</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s83593_gray_360w_270h.png?v=3407 281be3ae95939749"/>
+</channel>
+<channel id="HistoryChannel2.svn (src01)">
+<display-name lang="es">HISTORY 2</display-name>
+<display-name lang="es">HISTORY 2 (2)</display-name>
+<display-name lang="es">HISTORY HD (2)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s26772_gray_360w_270h.png?v=d8e3 44874aa1d01421b6"/>
+</channel>
+<channel id="history.hd.custom">
+<display-name lang="es">HISTORY HD</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s57708_dark_360w_270h.png?v=3407 281be3ae95939749"/>
+</channel>
+<channel id="NatGeoWild.cds (src01)">
+<display-name lang="es">NAT GEO</display-name>
+<icon src="https://www.movistarplus.es/recorte/m-DPBLAN/guiamovil/NATGEO.png"/>
+</channel>
+<channel id="nat.geo.custom">
+<display-name lang="es">NAT GEO (2)</display-name>
+<icon src="https://www.movistarplus.es/recorte/m-DPBLAN/guiamovil/NATGEO.png"/>
+</channel>
+<channel id="NatGeo.m7 (src01)">
+<display-name lang="es">NAT GEO (3)</display-name>
+<icon src="https://www.movistarplus.es/recorte/m-DPBLAN/guiamovil/NATGEO.png"/>
+</channel>
+<channel id="nat.geo.mundo.custom">
+
+
+<display-name lang="es">NAT GEO MUNDO</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s72449_dark_360w_270h.png?v=3407 281be3ae95939749"/>
+</channel>
+<channel id="tru.tv.custom">
+<display-name lang="es">TRU TV</display-name>
+<icon src="http://media.gvp.telefonica.com/storagearea0/IMAGES/00/06/72/6726448_E99EBCDE997 DF58D.png"/>
+</channel>
+<channel id="Baby First HD | Mexico">
+<display-name lang="es">BABY FIRST</display-name>
+<icon src="https://seeklogo.com/images/B/babyfirst-tv-logo-B87A17BB2F-seeklogo.com.png"/>
+</channel>
+<channel id="BabyTV.svn (src01)">
+<display-name lang="es">BABY TV</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s56036_dark_360w_270h.png?v=3407 281be3ae95939749"/>
+</channel>
+<channel id="boing.custom">
+<display-name lang="es">BOING</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s78968_white_360w_270h.png?v=4e3 8200a6eb7653fac13"/>
+</channel>
+<channel id="CartoonNetwork.svn (src01)">
+<display-name lang="es">CARTOON NETWORK</display-name>
+<display-name lang="es">CARTOON NETWORK (2)</display-name>
+<display-name lang="es">CARTOON NETWORK (3)</display-name>
+<display-name lang="es">CARTOON NETWORK (4)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s12131_light_360w_270h.png?v=3407 281be3ae95939749"/>
+</channel>
+<channel id="cartoonito.international.mx">
+<display-name lang="es">CARTOONITO</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s31760_dark_360w_270h.png?v=b413 205d8c868193274e"/>
+</channel>
+
+
+<channel id="~ SD BOOMERANG">
+<display-name lang="es">CARTOONITO (2)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s31760_dark_360w_270h.png?v=b413 205d8c868193274e"/>
+</channel>
+<channel id="discovery.kids.mx">
+<display-name lang="es">DISCOVERY KIDS</display-name>
+<display-name lang="es">DISCOVERY KIDS (2)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s16680_dark_360w_270h.png?v=4e38 200a6eb7653fac13"/>
+</channel>
+<channel id="discovery.kids.custom">
+<display-name lang="es">DISCOVERY KIDS (3)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s16680_dark_360w_270h.png?v=4e38 200a6eb7653fac13"/>
+</channel>
+<channel id="DisneyChannel.svn (src01)">
+<display-name lang="es">DISNEY CHANNEL</display-name>
+<display-name lang="es">DISNEY CHANNEL (2)</display-name>
+<display-name lang="es">DISNEY CHANNEL (3)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s10171_gray_360w_270h.png?v=3407 281be3ae95939749"/>
+</channel>
+<channel id="disney.jr.custom">
+<display-name lang="es">DISNEY JR</display-name>
+<icon src="http://i.ibb.co/56XMCnL/640px-Disney-Junior-svg.png"/>
+</channel>
+<channel id="disney.junior.mx">
+<display-name lang="es">DISNEY JUNIOR</display-name>
+<display-name lang="es">DISNEY JUNIOR (2)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s74796_dark_360w_270h.png?v=3407 281be3ae95939749"/>
+</channel>
+<channel id="disney.junior.custom">
+<display-name lang="es">DISNEY JUNIOR (3)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s74796_dark_360w_270h.png?v=3407 281be3ae95939749"/>
+
+
+</channel>
+<channel id="nick.2.mx">
+<display-name lang="es">NICK</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s101208_light_360w_270h.png?v=4e3 8200a6eb7653fac13"/>
+</channel>
+<channel id="NickJr.svn (src01)">
+<display-name lang="es">NICK JR</display-name>
+<display-name lang="es">NICK JR (2)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s19211_white_360w_270h.png?v=340 7281be3ae95939749"/>
+</channel>
+<channel id="Nickelodeon.svn (src01)">
+<display-name lang="es">NICKELODEON</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s11006_dark_360w_270h.png?v=3407 281be3ae95939749"/>
+</channel>
+<channel id="nickelodeon.custom">
+<display-name lang="es">NICKELODEON (2)</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s11006_dark_360w_270h.png?v=3407 281be3ae95939749"/>
+</channel>
+<channel id="retro.magico.custom">
+<display-name lang="es">RETRO MÁGICO</display-name>
+<icon src="https://i.imgur.com/qFndbzN.png"/>
+</channel>
+<channel id="tooncast.mx">
+<display-name lang="es">TOONCAST</display-name>
+<icon src="https://logos.json.schedulesdirect.org/stationLogos/s63109_dark_360w_270h.png?v=4e38 200a6eb7653fac13"/>
+</channel>
+<channel id="FoxSports.ar@HD">
+<display-name lang="es">Fox Sports</display-name>
+<icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960pxFOX_Sports_logo.svg.png"/>
+</channel>
+<channel id="TNTSports.ar@HD">
+
+
+<display-name lang="es">TNT SPORTS PREMIUM (4)</display-name>
+<icon src="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/station Logos/s106780_light_360w_270h.png"/>
+</channel>
+<channel id="TNTSportsPremium.cl@ArgentinaHD">
+<display-name lang="es">TNT SPORTS PREMIUM (4)</display-name>
+<icon src="https://schedulesdirect-api20141201-logos.s3.dualstack.us-east-1.amazonaws.com/station Logos/s106780_light_360w_270h.png"/>
+</channel>
+<channel id="claro.sports.1.hd.custom">
+<display-name lang="es">Claro Sports 1 HD</display-name>
+<icon src="http://181.119.215.61:8000/playlist/tvg-logo/a07o.png"/>
+</channel>
+<channel id="claro.sports.1.sd.custom">
+<display-name lang="es">Claro Sports 1 SD</display-name>
+</channel>
+<channel id="claro.sports.2.hd.custom">
+<display-name lang="es">Claro Sports 2 HD</display-name>
+<icon src="http://181.119.215.61:8000/playlist/tvg-logo/a07p.png"/>
+</channel>
+<channel id="claro.sports.2.sd.custom">
+<display-name lang="es">Claro Sports 2 SD</display-name>
+</channel>
+<channel id="claro.sports.3.hd.custom">
+<display-name lang="es">Claro Sports 3 HD</display-name>
+<icon src="http://181.119.215.61:8000/playlist/tvg-logo/a07i.png"/>
+</channel>
+<channel id="claro.sports.fast.custom">
+<display-name lang="es">Claro Sports FAST</display-name>
+<icon src="https://images.pluto.tv/channels/6320d2755e54db000783fd87/colorLogoPNG_179149636 7503.png"/>
+</channel>
+<channel id="espn.2.hd.custom">
+<display-name lang="es">ESPN 2 HD</display-name>
+<icon src="http://181.119.215.61:8000/playlist/tvg-logo/a05s.png"/>
+</channel>
+<channel id="espn.2.latin.custom">
+<display-name lang="es">ESPN 2 Latin</display-name>
+</channel>
+<channel id="espn.3.hd.custom">
+
+
+<display-name lang="es">ESPN 3 HD</display-name>
+<icon src="http://181.119.215.61:8000/playlist/tvg-logo/a05t.png"/>
+</channel>
+<channel id="espn.4.hd.custom">
+<display-name lang="es">ESPN 4 HD</display-name>
+<icon src="http://181.119.215.61:8000/playlist/tvg-logo/a05x.png"/>
+</channel>
+<channel id="espn.5.hd.custom">
+<display-name lang="es">ESPN 5 HD</display-name>
+<icon src="http://181.119.215.61:8000/playlist/tvg-logo/a05y.png"/>
+</channel>
+<channel id="espn.6.hd.custom">
+<display-name lang="es">ESPN 6 HD</display-name>
+<icon src="http://181.119.215.61:8000/playlist/tvg-logo/a05u.png"/>
+</channel>
+<channel id="espn.co.custom">
+<display-name lang="es">ESPN CO</display-name>
+</channel>
+<channel id="espn.hd.custom">
+<display-name lang="es">ESPN HD</display-name>
+</channel>
+<programme start="20261211143000 -0300" stop="20261211160000 -0300" channel="A24.ar (src09)">
+<title lang="es">Agenda A24</title>
+<desc lang="es">Actualidad e información en vivo.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211160000 -0300" stop="20261211170000 -0300" channel="A24.ar (src09)">
+<title lang="es">Hora crítica en A24</title>
+<desc lang="es">Análisis político y económico.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211180000 -0300" channel="A24.ar (src09)">
+<title lang="es">H17</title>
+<desc lang="es">Resumen informativo vespertino.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211180000 -0300" stop="20261211200000 -0300" channel="A24.ar (src09)">
+<title lang="es">El noticiero de A24</title>
+<desc lang="es">Noticias centrales de la jornada.</desc>
+
+
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211210000 -0300" channel="A24.ar (src09)">
+<title lang="es">H 20, información clave</title>
+<desc lang="es">Las noticias más destacadas del día.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211220000 -0300" channel="A24.ar (src09)">
+<title lang="es">Wifi 24</title>
+<desc lang="es">Actualidad y debate nocturno.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261212000000 -0300" channel="A24.ar (src09)">
+<title lang="es">Basta Baby</title>
+<desc lang="es">Conducción de Baby Etchecopar.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211143000 -0300" stop="20261211160000 -0300" channel="a24.custom">
+<title lang="es">Agenda A24</title>
+<desc lang="es">Actualidad e información en vivo.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211160000 -0300" stop="20261211170000 -0300" channel="a24.custom">
+<title lang="es">Hora crítica en A24</title>
+<desc lang="es">Análisis político y económico.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211180000 -0300" channel="a24.custom">
+<title lang="es">H17</title>
+<desc lang="es">Resumen informativo vespertino.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211180000 -0300" stop="20261211200000 -0300" channel="a24.custom">
+<title lang="es">El noticiero de A24</title>
+<desc lang="es">Noticias centrales de la jornada.</desc>
+<category lang="es">ARGENTINA</category>
+
+
+</programme>
+<programme start="20261211200000 -0300" stop="20261211210000 -0300" channel="a24.custom">
+<title lang="es">H 20, información clave</title>
+<desc lang="es">Las noticias más destacadas del día.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211220000 -0300" channel="a24.custom">
+<title lang="es">Wifi 24</title>
+<desc lang="es">Actualidad y debate nocturno.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261212000000 -0300" channel="a24.custom">
+<title lang="es">Basta Baby</title>
+<desc lang="es">Conducción de Baby Etchecopar.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211150000 -0300" stop="20261211163000 -0300" channel="Canal.America.TV.(Argentina).ar (src05)">
+<title lang="es">El diario de Mariana</title>
+<desc lang="es">Magazine de actualidad.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211163000 -0300" stop="20261211174500 -0300" channel="Canal.America.TV.(Argentina).ar (src05)">
+<title lang="es">Primicias YA</title>
+<desc lang="es">Espectáculos y actualidad.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211174500 -0300" stop="20261211190000 -0300" channel="Canal.America.TV.(Argentina).ar (src05)">
+<title lang="es">América noticias</title>
+<desc lang="es">Noticiero vespertino.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211200000 -0300" channel="Canal.America.TV.(Argentina).ar (src05)">
+<title lang="es">Sálvese quien pueda</title>
+<desc lang="es">Actualidad y debate.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+
+
+<programme start="20261211200000 -0300" stop="20261211220000 -0300" channel="Canal.America.TV.(Argentina).ar (src05)">
+<title lang="es">LAM</title>
+<desc lang="es">Espectáculos y farándula.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211150000 -0300" stop="20261211163000 -0300" channel="america.ar">
+<title lang="es">El diario de Mariana</title>
+<desc lang="es">Magazine de actualidad.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211163000 -0300" stop="20261211174500 -0300" channel="america.ar">
+<title lang="es">Primicias YA</title>
+<desc lang="es">Espectáculos y actualidad.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211174500 -0300" stop="20261211190000 -0300" channel="america.ar">
+<title lang="es">América noticias</title>
+<desc lang="es">Noticiero vespertino.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211200000 -0300" channel="america.ar">
+<title lang="es">Sálvese quien pueda</title>
+<desc lang="es">Actualidad y debate.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211220000 -0300" channel="america.ar">
+<title lang="es">LAM</title>
+<desc lang="es">Espectáculos y farándula.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211130000 -0300" stop="20261211160000 -0300" channel="C5N.ar (src09)">
+<title lang="es">De una</title>
+<desc lang="es">Actualidad e información.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211160000 -0300" stop="20261211180000 -0300" channel="C5N.ar (src09)">
+<title lang="es">Argenzuela</title>
+<desc lang="es">Periodismo y actualidad.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211213000 -0300" channel="C5N.ar (src09)">
+<title lang="es">Minuto uno</title>
+<desc lang="es">Conducción de Gustavo Sylvestre.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211213000 -0300" stop="20261211230000 -0300" channel="C5N.ar (src09)">
+<title lang="es">Duro de domar</title>
+<desc lang="es">Conducción de Pablo Duggan.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211230000 -0300" stop="20261212000000 -0300" channel="C5N.ar (src09)">
+<title lang="es">La ley de la selva</title>
+<desc lang="es">Conducción de Alejandro Bercovich.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211130000 -0300" stop="20261211160000 -0300" channel="c5n.ar">
+<title lang="es">De una</title>
+<desc lang="es">Actualidad e información.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211160000 -0300" stop="20261211180000 -0300" channel="c5n.ar">
+<title lang="es">Argenzuela</title>
+<desc lang="es">Periodismo y actualidad.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211213000 -0300" channel="c5n.ar">
+<title lang="es">Minuto uno</title>
+<desc lang="es">Conducción de Gustavo Sylvestre.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211213000 -0300" stop="20261211230000 -0300" channel="c5n.ar">
+
+
+<title lang="es">Duro de domar</title>
+<desc lang="es">Conducción de Pablo Duggan.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211230000 -0300" stop="20261212000000 -0300" channel="c5n.ar">
+<title lang="es">La ley de la selva</title>
+<desc lang="es">Conducción de Alejandro Bercovich.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211140000 -0300" stop="20261211160000 -0300" channel="Canal26.ar (src09)">
+<title lang="es">La tarde de Canal 26</title>
+<desc lang="es">Noticias en vivo.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211160000 -0300" stop="20261211180000 -0300" channel="Canal26.ar (src09)">
+<title lang="es">26 Directo</title>
+<desc lang="es">Actualidad nacional e internacional.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211180000 -0300" stop="20261211200000 -0300" channel="Canal26.ar (src09)">
+<title lang="es">26 PM</title>
+<desc lang="es">Resumen informativo de la tarde.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211220000 -0300" channel="Canal26.ar (src09)">
+<title lang="es">La noche de Canal 26</title>
+<desc lang="es">Edición nocturna de noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261211223000 -0300" channel="Canal26.ar (src09)">
+<title lang="es">26 Global</title>
+<desc lang="es">Panorama internacional.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211223000 -0300" stop="20261211224500 -0300" channel="Canal26.ar (src09)">
+<title lang="es">Resumen France 24</title>
+
+
+<desc lang="es">Boletín internacional.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211224500 -0300" stop="20261212010000 -0300" channel="Canal26.ar (src09)">
+<title lang="es">26 Resumen</title>
+<desc lang="es">Síntesis de noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261212010000 -0300" stop="20261212030000 -0300" channel="Canal26.ar (src09)">
+<title lang="es">26 Extra</title>
+<desc lang="es">Actualidad de trasnoche.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211140000 -0300" stop="20261211160000 -0300" channel="Canal26.ar">
+<title lang="es">La tarde de Canal 26</title>
+<desc lang="es">Noticias en vivo.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211160000 -0300" stop="20261211180000 -0300" channel="Canal26.ar">
+<title lang="es">26 Directo</title>
+<desc lang="es">Actualidad nacional e internacional.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211180000 -0300" stop="20261211200000 -0300" channel="Canal26.ar">
+<title lang="es">26 PM</title>
+<desc lang="es">Resumen informativo de la tarde.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211220000 -0300" channel="Canal26.ar">
+<title lang="es">La noche de Canal 26</title>
+<desc lang="es">Edición nocturna de noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261211223000 -0300" channel="Canal26.ar">
+<title lang="es">26 Global</title>
+<desc lang="es">Panorama internacional.</desc>
+
+
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211223000 -0300" stop="20261211224500 -0300" channel="Canal26.ar">
+<title lang="es">Resumen France 24</title>
+<desc lang="es">Boletín internacional.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211224500 -0300" stop="20261212010000 -0300" channel="Canal26.ar">
+<title lang="es">26 Resumen</title>
+<desc lang="es">Síntesis de noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261212010000 -0300" stop="20261212030000 -0300" channel="Canal26.ar">
+<title lang="es">26 Extra</title>
+<desc lang="es">Actualidad de trasnoche.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211150000 -0300" stop="20261211160000 -0300" channel="CiudadMagazine.ar (src09)">
+<title lang="es">Mi camino es amarte</title>
+<desc lang="es">Telenovela.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211160000 -0300" stop="20261211180000 -0300" channel="CiudadMagazine.ar (src09)">
+<title lang="es">La familia Ingalls</title>
+<desc lang="es">Serie clásica.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211180000 -0300" stop="20261211190000 -0300" channel="CiudadMagazine.ar (src09)">
+<title lang="es">La reina del flow</title>
+<desc lang="es">Serie musical y dramática.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211203000 -0300" channel="CiudadMagazine.ar (src09)">
+<title lang="es">La jaula de la moda</title>
+<desc lang="es">Moda y tendencias.</desc>
+<category lang="es">ARGENTINA</category>
+
+
+</programme>
+<programme start="20261211140000 -0300" stop="20261211160000 -0300" channel="CronicaTV.ar (src09)">
+<title lang="es">Imbatibles</title>
+<desc lang="es">Actualidad en vivo.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211160000 -0300" stop="20261211173000 -0300" channel="CronicaTV.ar (src09)">
+<title lang="es">Último momento</title>
+<desc lang="es">Noticias urgentes.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211173000 -0300" stop="20261211190000 -0300" channel="CronicaTV.ar (src09)">
+<title lang="es">Crónica central</title>
+<desc lang="es">Edición central de noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211210000 -0300" channel="CronicaTV.ar (src09)">
+<title lang="es">Duro de callar</title>
+<desc lang="es">Debate y actualidad.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211230000 -0300" channel="CronicaTV.ar (src09)">
+<title lang="es">Tierra de nadie</title>
+<desc lang="es">Actualidad nocturna.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211140000 -0300" stop="20261211160000 -0300" channel="cronica.ar">
+<title lang="es">Imbatibles</title>
+<desc lang="es">Actualidad en vivo.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211160000 -0300" stop="20261211173000 -0300" channel="cronica.ar">
+<title lang="es">Último momento</title>
+<desc lang="es">Noticias urgentes.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+
+
+<programme start="20261211173000 -0300" stop="20261211190000 -0300" channel="cronica.ar">
+<title lang="es">Crónica central</title>
+<desc lang="es">Edición central de noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211210000 -0300" channel="cronica.ar">
+<title lang="es">Duro de callar</title>
+<desc lang="es">Debate y actualidad.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211230000 -0300" channel="cronica.ar">
+<title lang="es">Tierra de nadie</title>
+<desc lang="es">Actualidad nocturna.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211150000 -0300" stop="20261211170000 -0300" channel="LaNacion+.ar (src09)">
+<title lang="es">Código Nación</title>
+<desc lang="es">Actualidad y política.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211183000 -0300" channel="LaNacion+.ar (src09)">
+<title lang="es">Clima de época</title>
+<desc lang="es">Análisis y noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211183000 -0300" stop="20261211200000 -0300" channel="LaNacion+.ar (src09)">
+<title lang="es">Siempre +</title>
+<desc lang="es">Resumen informativo.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211210000 -0300" channel="LaNacion+.ar (src09)">
+<title lang="es">Majul a las 20</title>
+<desc lang="es">Conducción de Luis Majul.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211223000 -0300" channel="LaNacion+.ar (src09)">
+<title lang="es">Una batalla tras otra</title>
+<desc lang="es">Análisis político nocturno.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211143000 -0300" stop="20261211164500 -0300" channel="Telefe.ar">
+<title lang="es">Cortá por Lozano</title>
+<desc lang="es">Magazine de actualidad y espectáculos.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211164500 -0300" stop="20261211171500 -0300" channel="Telefe.ar">
+<title lang="es">Bahar ¿Estás lista para despertar?</title>
+<desc lang="es">Ficción internacional.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211171500 -0300" stop="20261211184500 -0300" channel="Telefe.ar">
+<title lang="es">Doctor Milagro</title>
+<desc lang="es">Serie dramática.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211184500 -0300" stop="20261211200000 -0300" channel="Telefe.ar">
+<title lang="es">Historias de corazón: Avenida Brasil</title>
+<desc lang="es">Telenovela.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211213000 -0300" channel="Telefe.ar">
+<title lang="es">Telefe noticias</title>
+<desc lang="es">Edición central de noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211213000 -0300" stop="20261211231500 -0300" channel="Telefe.ar">
+<title lang="es">Masterchef Junior Argentina</title>
+<desc lang="es">Competencia gastronómica.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211231500 -0300" stop="20261212003000 -0300" channel="Telefe.ar">
+
+
+<title lang="es">Pasapalabra</title>
+<desc lang="es">Programa de entretenimientos y preguntas.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211143000 -0300" stop="20261211164500 -0300" channel="telefe.ar">
+<title lang="es">Cortá por Lozano</title>
+<desc lang="es">Magazine de actualidad y espectáculos.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211164500 -0300" stop="20261211171500 -0300" channel="telefe.ar">
+<title lang="es">Bahar ¿Estás lista para despertar?</title>
+<desc lang="es">Ficción internacional.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211171500 -0300" stop="20261211184500 -0300" channel="telefe.ar">
+<title lang="es">Doctor Milagro</title>
+<desc lang="es">Serie dramática.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211184500 -0300" stop="20261211200000 -0300" channel="telefe.ar">
+<title lang="es">Historias de corazón: Avenida Brasil</title>
+<desc lang="es">Telenovela.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211213000 -0300" channel="telefe.ar">
+<title lang="es">Telefe noticias</title>
+<desc lang="es">Edición central de noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211213000 -0300" stop="20261211231500 -0300" channel="telefe.ar">
+<title lang="es">Masterchef Junior Argentina</title>
+<desc lang="es">Competencia gastronómica.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211231500 -0300" stop="20261212003000 -0300" channel="telefe.ar">
+<title lang="es">Pasapalabra</title>
+
+
+<desc lang="es">Programa de entretenimientos y preguntas.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211150000 -0300" stop="20261211170000 -0300" channel="TODONHD.ar (m3u4u)">
+<title lang="es">Hablemos de esto</title>
+<desc lang="es">Actualidad y noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211180000 -0300" channel="TODONHD.ar (m3u4u)">
+<title lang="es">Está pasando</title>
+<desc lang="es">Información en vivo.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211180000 -0300" stop="20261211200000 -0300" channel="TODONHD.ar (m3u4u)">
+<title lang="es">TN Central</title>
+<desc lang="es">Noticiero central.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211213000 -0300" channel="TODONHD.ar (m3u4u)">
+<title lang="es">¿La ves?</title>
+<desc lang="es">Análisis político y actualidad.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211213000 -0300" stop="20261211230000 -0300" channel="TODONHD.ar (m3u4u)">
+<title lang="es">Solo una vuelta más</title>
+<desc lang="es">Debate y actualidad nocturna.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211230000 -0300" stop="20261212000000 -0300" channel="TODONHD.ar (m3u4u)">
+<title lang="es">Fenómenos</title>
+<desc lang="es">Meteorología y ciencia.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211210000 -0300" channel="TVPublica.ar (src09)">
+<title lang="es">TV Pública Noticias</title>
+<desc lang="es">Edición central de noticias.</desc>
+
+
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211210000 -0300" channel="tv.publica.ar">
+<title lang="es">TV Pública Noticias</title>
+<desc lang="es">Edición central de noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211210000 -0300" channel="TVPublica.ar">
+<title lang="es">TV Pública Noticias</title>
+<desc lang="es">Edición central de noticias.</desc>
+<category lang="es">ARGENTINA</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211220000 -0300" channel="dsports.fight.custom">
+<title lang="es">Lo Mejor de DSPORTS Fight</title>
+<desc lang="es">Compilado de boxeo y artes marciales mixtas.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261211230000 -0300" channel="dsports.fight.custom">
+<title lang="es">DSPORTS Noticias Nite</title>
+<desc lang="es">Resumen informativo nocturno.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211140000 -0300" stop="20261211154800 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">Women's FIH Pro League: Argentina vs. Gran Bretaña</title>
+<desc lang="es">Hockey sobre césped femenino.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211154800 -0300" stop="20261211165000 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">Goles de la UEFA Europa League</title>
+<desc lang="es">Resumen de la jornada europea.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211165000 -0300" stop="20261211190000 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">LaLiga: Elche vs. Sevilla</title>
+<desc lang="es">Fecha 16 desde el Estadio Manuel Martínez Valero.</desc>
+<category lang="es">DEPORTES</category>
+
+
+</programme>
+<programme start="20261211190000 -0300" stop="20261211203000 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">SportsCenter</title>
+<desc lang="es">Noticiero deportivo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211203000 -0300" stop="20261211210000 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">Acción de la NBA</title>
+<desc lang="es">Resumen de la liga estadounidense de básquet.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261212010000 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">ESPN Knockout, el show</title>
+<desc lang="es">Velada de boxeo: Erik Miloc vs. Samuel Avendaño.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212010000 -0300" stop="20261212020000 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">The Open Official Film</title>
+<desc lang="es">Especial de golf.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212020000 -0300" stop="20261212030000 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">AIG Women's Open Official Film</title>
+<desc lang="es">Especial de golf femenino.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212030000 -0300" stop="20261212040000 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">ESPN Knockout, el show</title>
+<desc lang="es">Repetición de boxeo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212040000 -0300" stop="20261212043000 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">Serie A - Preview Show</title>
+<desc lang="es">Previa del fútbol italiano.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+
+
+<programme start="20261212043000 -0300" stop="20261212050000 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">Bundesliga Preview Show</title>
+<desc lang="es">Previa del fútbol alemán.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212050000 -0300" stop="20261212053000 -0300" channel="Canal.ESPN.(Argentina).ar (src05)">
+<title lang="es">La previa - Premier League</title>
+<desc lang="es">Previa del fútbol inglés.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211220000 -0300" channel="Canal.ESPN.(Chile).cl (src05)">
+<title lang="es">ESPN Knockout</title>
+<desc lang="es">Boxeo internacional.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261211233000 -0300" channel="Canal.ESPN.(Chile).cl (src05)">
+<title lang="es">ESPN F90</title>
+<desc lang="es">Debate futbolístico.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211150000 -0300" stop="20261211163000 -0300" channel="espn.4.latin.america.mx">
+<title lang="es">El diario de Mariana</title>
+<desc lang="es">Magazine de actualidad.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211163000 -0300" stop="20261211174500 -0300" channel="espn.4.latin.america.mx">
+<title lang="es">Primicias YA</title>
+<desc lang="es">Espectáculos y actualidad.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211174500 -0300" stop="20261211190000 -0300" channel="espn.4.latin.america.mx">
+<title lang="es">América noticias</title>
+<desc lang="es">Noticiero vespertino.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211200000 -0300" channel="espn.4.latin.america.mx">
+<title lang="es">Sálvese quien pueda</title>
+<desc lang="es">Actualidad y debate.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211220000 -0300" channel="espn.4.latin.america.mx">
+<title lang="es">LAM</title>
+<desc lang="es">Espectáculos y farándula.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211165000 -0300" stop="20261211190000 -0300" channel="foxsports2.mx">
+<title lang="es">Liga Endesa ACB: Lenovo Tenerife vs. Manresa</title>
+<desc lang="es">Básquet español.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261211230000 -0300" channel="foxsports2.mx">
+<title lang="es">CMLL Retro</title>
+<desc lang="es">Lucha libre mexicana.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211230000 -0300" stop="20261212013000 -0300" channel="foxsports2.mx">
+<title lang="es">Viernes espectacular - Lucha libre CMLL</title>
+<desc lang="es">Función de lucha libre.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211155000 -0300" stop="20261211183000 -0300" channel="fox.sports.mx">
+<title lang="es">Liga Endesa ACB: Básquet Girona vs. San Pablo Burgos</title>
+<desc lang="es">Básquet español.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211183000 -0300" stop="20261211200000 -0300" channel="fox.sports.mx">
+<title lang="es">Américas Qualifiers - FIBA Highlights</title>
+<desc lang="es">Resumen FIBA.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211210000 -0300" channel="fox.sports.mx">
+
+
+<title lang="es">Noticiero Fox Sports</title>
+<desc lang="es">Información deportiva.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211220000 -0300" channel="fox.sports.mx">
+<title lang="es">Money Line Show</title>
+<desc lang="es">Análisis y pronósticos.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261212000000 -0300" channel="fox.sports.mx">
+<title lang="es">Análisis periodístico</title>
+<desc lang="es">Mesa de debate.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212000000 -0300" stop="20261212010000 -0300" channel="fox.sports.mx">
+<title lang="es">+90</title>
+<desc lang="es">Debate futbolístico.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211130000 -0300" stop="20261211150000 -0300" channel="fox.sports.cono.sur.ar">
+<title lang="es">Línea de 3</title>
+<desc lang="es">Debate deportivo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211150000 -0300" stop="20261211170000 -0300" channel="fox.sports.cono.sur.ar">
+<title lang="es">Siga, siga</title>
+<desc lang="es">Actualidad del fútbol.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211190000 -0300" channel="fox.sports.cono.sur.ar">
+<title lang="es">La vuelta</title>
+<desc lang="es">Magazine deportivo vespertino.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211210000 -0300" channel="fox.sports.cono.sur.ar">
+<title lang="es">Todo pelota</title>
+
+
+<desc lang="es">Actualidad deportiva.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211230000 -0300" channel="fox.sports.cono.sur.ar">
+<title lang="es">Copa ACLAV de Vóley: River Plate vs. San Lorenzo</title>
+<desc lang="es">Vóley argentino en vivo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211230000 -0300" stop="20261212000000 -0300" channel="fox.sports.cono.sur.ar">
+<title lang="es">Marketing registrado</title>
+<desc lang="es">Negocios y marketing deportivo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212000000 -0300" stop="20261212030000 -0300" channel="fox.sports.cono.sur.ar">
+<title lang="es">2. Bundesliga: Magdeburgo vs. Núremberg</title>
+<desc lang="es">Fútbol alemán.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212030000 -0300" stop="20261212050000 -0300" channel="fox.sports.cono.sur.ar">
+<title lang="es">UEFA Champions League: Liverpool vs. FC Porto</title>
+<desc lang="es">Fútbol europeo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211155000 -0300" stop="20261211183000 -0300" channel="foxsports.mx">
+<title lang="es">Liga Endesa ACB: Básquet Girona vs. San Pablo Burgos</title>
+<desc lang="es">Básquet español.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211183000 -0300" stop="20261211200000 -0300" channel="foxsports.mx">
+<title lang="es">Américas Qualifiers - FIBA Highlights</title>
+<desc lang="es">Resumen FIBA.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211210000 -0300" channel="foxsports.mx">
+<title lang="es">Noticiero Fox Sports</title>
+<desc lang="es">Información deportiva.</desc>
+
+
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211220000 -0300" channel="foxsports.mx">
+<title lang="es">Money Line Show</title>
+<desc lang="es">Análisis y pronósticos.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261212000000 -0300" channel="foxsports.mx">
+<title lang="es">Análisis periodístico</title>
+<desc lang="es">Mesa de debate.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212000000 -0300" stop="20261212010000 -0300" channel="foxsports.mx">
+<title lang="es">+90</title>
+<desc lang="es">Debate futbolístico.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211165000 -0300" stop="20261211190000 -0300" channel="fox.sports.2.mexico.mx">
+<title lang="es">Liga Endesa ACB: Lenovo Tenerife vs. Manresa</title>
+<desc lang="es">Básquet español.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261211230000 -0300" channel="fox.sports.2.mexico.mx">
+<title lang="es">CMLL Retro</title>
+<desc lang="es">Lucha libre mexicana.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211230000 -0300" stop="20261212013000 -0300" channel="fox.sports.2.mexico.mx">
+<title lang="es">Viernes espectacular - Lucha libre CMLL</title>
+<desc lang="es">Función de lucha libre.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211143000 -0300" stop="20261211163000 -0300" channel="fox.sports.3.co">
+<title lang="es">2. Bundesliga: Magdeburgo vs. Núremberg</title>
+<desc lang="es">Fútbol alemán.</desc>
+<category lang="es">DEPORTES</category>
+
+
+</programme>
+<programme start="20261211163000 -0300" stop="20261211170000 -0300" channel="fox.sports.3.co">
+<title lang="es">Encouraged</title>
+<desc lang="es">Biográfico BMX.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211175000 -0300" channel="fox.sports.3.co">
+<title lang="es">Marketing registrado</title>
+<desc lang="es">Deporte y negocios.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211175000 -0300" stop="20261211193000 -0300" channel="fox.sports.3.co">
+<title lang="es">Handball SCA Femenino: Argentina vs. Guatemala</title>
+<desc lang="es">Balonmano internacional.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211193000 -0300" stop="20261211195000 -0300" channel="fox.sports.3.co">
+<title lang="es">Red Bull - 39 Latitudes</title>
+<desc lang="es">Deportes extremos.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211195000 -0300" stop="20261211220000 -0300" channel="fox.sports.3.co">
+<title lang="es">Copa Río Uruguay Seguros (Final Ida): Boca vs. Gimnasia LP</title>
+<desc lang="es">Fútbol.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261212013000 -0300" channel="fox.sports.3.co">
+<title lang="es">NFL (Fecha 14): Minnesota Vikings vs. New England Patriots</title>
+<desc lang="es">Fútbol americano.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212013000 -0300" stop="20261212020000 -0300" channel="fox.sports.3.co">
+<title lang="es">Red Bull Fairy Flight</title>
+<desc lang="es">Deportes extremos.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+
+
+<programme start="20261212020000 -0300" stop="20261212030000 -0300" channel="fox.sports.3.co">
+<title lang="es">Media cancha</title>
+<desc lang="es">Programa deportivo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211143000 -0300" stop="20261211163000 -0300" channel="fox.sports.3.mx">
+<title lang="es">2. Bundesliga: Magdeburgo vs. Núremberg</title>
+<desc lang="es">Fútbol alemán.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211163000 -0300" stop="20261211170000 -0300" channel="fox.sports.3.mx">
+<title lang="es">Encouraged</title>
+<desc lang="es">Biográfico BMX.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211175000 -0300" channel="fox.sports.3.mx">
+<title lang="es">Marketing registrado</title>
+<desc lang="es">Deporte y negocios.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211175000 -0300" stop="20261211193000 -0300" channel="fox.sports.3.mx">
+<title lang="es">Handball SCA Femenino: Argentina vs. Guatemala</title>
+<desc lang="es">Balonmano internacional.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211193000 -0300" stop="20261211195000 -0300" channel="fox.sports.3.mx">
+<title lang="es">Red Bull - 39 Latitudes</title>
+<desc lang="es">Deportes extremos.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211195000 -0300" stop="20261211220000 -0300" channel="fox.sports.3.mx">
+<title lang="es">Copa Río Uruguay Seguros (Final Ida): Boca vs. Gimnasia LP</title>
+<desc lang="es">Fútbol.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261212013000 -0300" channel="fox.sports.3.mx">
+<title lang="es">NFL (Fecha 14): Minnesota Vikings vs. New England Patriots</title>
+<desc lang="es">Fútbol americano.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212013000 -0300" stop="20261212020000 -0300" channel="fox.sports.3.mx">
+<title lang="es">Red Bull Fairy Flight</title>
+<desc lang="es">Deportes extremos.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212020000 -0300" stop="20261212030000 -0300" channel="fox.sports.3.mx">
+<title lang="es">Media cancha</title>
+<desc lang="es">Programa deportivo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211143000 -0300" stop="20261211163000 -0300" channel="fox.sports.3.custom">
+<title lang="es">2. Bundesliga: Magdeburgo vs. Núremberg</title>
+<desc lang="es">Fútbol alemán.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211163000 -0300" stop="20261211170000 -0300" channel="fox.sports.3.custom">
+<title lang="es">Encouraged</title>
+<desc lang="es">Biográfico BMX.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211175000 -0300" channel="fox.sports.3.custom">
+<title lang="es">Marketing registrado</title>
+<desc lang="es">Deporte y negocios.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211175000 -0300" stop="20261211193000 -0300" channel="fox.sports.3.custom">
+<title lang="es">Handball SCA Femenino: Argentina vs. Guatemala</title>
+<desc lang="es">Balonmano internacional.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211193000 -0300" stop="20261211195000 -0300" channel="fox.sports.3.custom">
+
+
+<title lang="es">Red Bull - 39 Latitudes</title>
+<desc lang="es">Deportes extremos.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211195000 -0300" stop="20261211220000 -0300" channel="fox.sports.3.custom">
+<title lang="es">Copa Río Uruguay Seguros (Final Ida): Boca vs. Gimnasia LP</title>
+<desc lang="es">Fútbol.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211220000 -0300" stop="20261212013000 -0300" channel="fox.sports.3.custom">
+<title lang="es">NFL (Fecha 14): Minnesota Vikings vs. New England Patriots</title>
+<desc lang="es">Fútbol americano.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212013000 -0300" stop="20261212020000 -0300" channel="fox.sports.3.custom">
+<title lang="es">Red Bull Fairy Flight</title>
+<desc lang="es">Deportes extremos.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212020000 -0300" stop="20261212030000 -0300" channel="fox.sports.3.custom">
+<title lang="es">Media cancha</title>
+<desc lang="es">Programa deportivo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211190000 -0300" channel="tnt.sports.ar">
+<title lang="es">TNT Fútbol</title>
+<desc lang="es">Actualidad del fútbol argentino.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211210000 -0300" channel="tnt.sports.ar">
+<title lang="es">Torneo Clausura: Rosario Central vs. Boca Jrs.</title>
+<desc lang="es">Repetición del certamen argentino.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211230000 -0300" channel="tnt.sports.ar">
+<title lang="es">Torneo Clausura: River Plate vs. Independiente</title>
+
+
+<desc lang="es">Repetición del certamen argentino.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211230000 -0300" stop="20261212000000 -0300" channel="tnt.sports.ar">
+<title lang="es">TNT Data Sports - Segunda edición</title>
+<desc lang="es">Noticias y estadísticas.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212190000 -0300" stop="20261212213000 -0300" channel="tnt.sports.ar">
+<title lang="es">Final Torneo Clausura 2026: River Plate vs. Rosario Central</title>
+<desc lang="es">Final desde el Estadio Único Diego Armando Maradona de La
+Plata.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212190000 -0300" stop="20261212213000 -0300" channel="ESPNPREMIUM.AR">
+<title lang="es">Final Torneo Clausura 2026: River Plate vs. Rosario Central</title>
+<desc lang="es">Final desde el Estadio Único Diego Armando Maradona de La
+Plata.</desc>
+<category lang="es">FÚTBOL PREMIUM</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211190000 -0300" channel="TNTSPOR.ar (m3u4u)">
+<title lang="es">TNT Fútbol</title>
+<desc lang="es">Actualidad del fútbol argentino.</desc>
+<category lang="es">FÚTBOL PREMIUM</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211210000 -0300" channel="TNTSPOR.ar (m3u4u)">
+<title lang="es">Torneo Clausura: Rosario Central vs. Boca Jrs.</title>
+<desc lang="es">Repetición del certamen argentino.</desc>
+<category lang="es">FÚTBOL PREMIUM</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211230000 -0300" channel="TNTSPOR.ar (m3u4u)">
+<title lang="es">Torneo Clausura: River Plate vs. Independiente</title>
+<desc lang="es">Repetición del certamen argentino.</desc>
+<category lang="es">FÚTBOL PREMIUM</category>
+</programme>
+<programme start="20261211230000 -0300" stop="20261212000000 -0300" channel="TNTSPOR.ar (m3u4u)">
+
+
+<title lang="es">TNT Data Sports - Segunda edición</title>
+<desc lang="es">Noticias y estadísticas.</desc>
+<category lang="es">FÚTBOL PREMIUM</category>
+</programme>
+<programme start="20261212190000 -0300" stop="20261212213000 -0300" channel="TNTSPOR.ar (m3u4u)">
+<title lang="es">Final Torneo Clausura 2026: River Plate vs. Rosario Central</title>
+<desc lang="es">Final desde el Estadio Único Diego Armando Maradona de La
+Plata.</desc>
+<category lang="es">FÚTBOL PREMIUM</category>
+</programme>
+<programme start="20261211182500 -0300" stop="20261211192000 -0300" channel="AXN.svn (src01)">
+<title lang="es">Hawaii Five-0</title>
+<desc lang="es">T4 - Viento en popa y más bonanza.</desc>
+<category lang="es">CINE PREMIUM SERIES TV</category>
+</programme>
+<programme start="20261211192000 -0300" stop="20261211200000 -0300" channel="AXN.svn (src01)">
+<title lang="es">Hawaii Five-0</title>
+<desc lang="es">T4 - La familia es primero.</desc>
+<category lang="es">CINE PREMIUM SERIES TV</category>
+</programme>
+<programme start="20261211200000 -0300" stop="20261211205500 -0300" channel="AXN.svn (src01)">
+<title lang="es">9-1-1</title>
+<desc lang="es">Serie dramática de emergencias.</desc>
+<category lang="es">CINE PREMIUM SERIES TV</category>
+</programme>
+<programme start="20261211205500 -0300" stop="20261211215000 -0300" channel="AXN.svn (src01)">
+<title lang="es">S.W.A.T.</title>
+<desc lang="es">T3 - Nocaut / Traición de pólvora.</desc>
+<category lang="es">CINE PREMIUM SERIES TV</category>
+</programme>
+<programme start="20261211215000 -0300" stop="20261211224500 -0300" channel="AXN.svn (src01)">
+<title lang="es">CSI</title>
+<desc lang="es">T10 - Appendicitement.</desc>
+<category lang="es">CINE PREMIUM SERIES TV</category>
+</programme>
+<programme start="20261211224500 -0300" stop="20261211234000 -0300" channel="AXN.svn (src01)">
+
+
+<title lang="es">CSI</title>
+<desc lang="es">T10 - Better Off Dead.</desc>
+<category lang="es">CINE PREMIUM SERIES TV</category>
+</programme>
+<programme start="20261211234000 -0300" stop="20261212002500 -0300" channel="AXN.svn (src01)">
+<title lang="es">Unforgettable</title>
+<desc lang="es">Line Up or Shut Up.</desc>
+<category lang="es">CINE PREMIUM SERIES TV</category>
+</programme>
+<programme start="20261211060000 -0300" stop="20261211183000 -0300" channel="TNTSERH.ar (m3u4u)">
+<title lang="es">Maratón CSI (Temporada 2)</title>
+<desc lang="es">Episodios continuados incluyendo La carga de las pruebas y Primum non
+nocere.</desc>
+<category lang="es">CINE PREMIUM SERIES TV</category>
+</programme>
+<programme start="20261211060000 -0300" stop="20261211183000 -0300" channel="TNTSeries.ar (src09)">
+<title lang="es">Maratón CSI (Temporada 2)</title>
+<desc lang="es">Episodios continuados incluyendo La carga de las pruebas y Primum non
+nocere.</desc>
+<category lang="es">CINE PREMIUM SERIES TV</category>
+</programme>
+<programme start="20261211212100 -0300" stop="20261211220800 -0300" channel="AnimalPlanet.svn (src01)">
+<title lang="es">The Dodo: en busca de héroes</title>
+<desc lang="es">T1 Ep. 3 - El desafío de elefantes de Derrick.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211220800 -0300" stop="20261211225200 -0300" channel="AnimalPlanet.svn (src01)">
+<title lang="es">México salvaje</title>
+<desc lang="es">Documental de naturaleza.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211225200 -0300" stop="20261211233400 -0300" channel="AnimalPlanet.svn (src01)">
+<title lang="es">Viento del Everest</title>
+<desc lang="es">T1 Ep. 6 - Rescate en altura, muerte en la montaña.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211233400 -0300" stop="20261212002100 -0300" channel="AnimalPlanet.svn (src01)">
+<title lang="es">Mascotas revoltosas</title>
+<desc lang="es">T3 Ep. 6 - Perros en fuga.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261212002100 -0300" stop="20261212015400 -0300" channel="AnimalPlanet.svn (src01)">
+<title lang="es">Dra. Dee: veterinaria de Alaska</title>
+<desc lang="es">Episodios repetidos.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261212015400 -0300" stop="20261212024100 -0300" channel="AnimalPlanet.svn (src01)">
+<title lang="es">The Dodo: en busca de héroes</title>
+<desc lang="es">Repetición.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261212024100 -0300" stop="20261212032500 -0300" channel="AnimalPlanet.svn (src01)">
+<title lang="es">México salvaje</title>
+<desc lang="es">Repetición.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261212032500 -0300" stop="20261212040700 -0300" channel="AnimalPlanet.svn (src01)">
+<title lang="es">Viento del Everest</title>
+<desc lang="es">Repetición.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261212040700 -0300" stop="20261212053000 -0300" channel="AnimalPlanet.svn (src01)">
+<title lang="es">Guardianes de Texas</title>
+<desc lang="es">Episodios continuados.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211201000 -0300" stop="20261211214900 -0300" channel="Discovery.svn (src01)">
+<title lang="es">Los Tiempos de Pablo Escobar</title>
+<desc lang="es">Documental.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261212001600 -0300" stop="20261212010500 -0300" channel="Discovery.svn (src01)">
+
+
+<title lang="es">Mi historia de supervivencia</title>
+<desc lang="es">Pescadores perdidos en el mar.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261212010500 -0300" stop="20261212020000 -0300" channel="Discovery.svn (src01)">
+<title lang="es">Ed Stafford First Man Out</title>
+<desc lang="es">Ed vs. Matt Wright.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211215500 -0300" channel="history.custom">
+<title lang="es">Grandes máquinas de la historia</title>
+<desc lang="es">T1 Ep. 7 - A era dos foguetes.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211215500 -0300" stop="20261211225000 -0300" channel="history.custom">
+<title lang="es">El precio de la historia</title>
+<desc lang="es">T25 Ep. 655 - Mira lo que me hiciste empeñar.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211225000 -0300" stop="20261211234500 -0300" channel="history.custom">
+<title lang="es">Lo mejor de El precio de la historia</title>
+<desc lang="es">T24 Ep. 76 - Transacciones locas.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211234500 -0300" stop="20261212004000 -0300" channel="history.custom">
+<title lang="es">El precio de la historia</title>
+<desc lang="es">T23 Ep. 2 - Simplemente empeñalo.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261212004000 -0300" stop="20261212030600 -0300" channel="history.custom">
+<title lang="es">Increíble con Dan Aykroyd</title>
+<desc lang="es">Episodios continuados.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261212030600 -0300" stop="20261212050000 -0300" channel="history.custom">
+<title lang="es">Inexplicable</title>
+
+
+<desc lang="es">Documental.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211214500 -0300" stop="20261211224000 -0300" channel="HistoryChannel2.svn (src01)">
+<title lang="es">Milagros decodificados</title>
+<desc lang="es">Documental histórico.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211215500 -0300" channel="history.hd.custom">
+<title lang="es">Grandes máquinas de la historia</title>
+<desc lang="es">T1 Ep. 7 - A era dos foguetes.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211215500 -0300" stop="20261211225000 -0300" channel="history.hd.custom">
+<title lang="es">El precio de la historia</title>
+<desc lang="es">T25 Ep. 655 - Mira lo que me hiciste empeñar.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211225000 -0300" stop="20261211234500 -0300" channel="history.hd.custom">
+<title lang="es">Lo mejor de El precio de la historia</title>
+<desc lang="es">T24 Ep. 76 - Transacciones locas.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211234500 -0300" stop="20261212004000 -0300" channel="history.hd.custom">
+<title lang="es">El precio de la historia</title>
+<desc lang="es">T23 Ep. 2 - Simplemente empeñalo.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261212004000 -0300" stop="20261212030600 -0300" channel="history.hd.custom">
+<title lang="es">Increíble con Dan Aykroyd</title>
+<desc lang="es">Episodios continuados.</desc>
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261212030600 -0300" stop="20261212050000 -0300" channel="history.hd.custom">
+<title lang="es">Inexplicable</title>
+<desc lang="es">Documental.</desc>
+
+
+<category lang="es">MUNDO Y CULTURA</category>
+</programme>
+<programme start="20261211130000 -0300" stop="20261211150000 -0300" channel="FoxSports.ar@HD">
+<title lang="es">Línea de 3</title>
+<desc lang="es">Debate deportivo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211150000 -0300" stop="20261211170000 -0300" channel="FoxSports.ar@HD">
+<title lang="es">Siga, siga</title>
+<desc lang="es">Actualidad del fútbol.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211190000 -0300" channel="FoxSports.ar@HD">
+<title lang="es">La vuelta</title>
+<desc lang="es">Magazine deportivo vespertino.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211210000 -0300" channel="FoxSports.ar@HD">
+<title lang="es">Todo pelota</title>
+<desc lang="es">Actualidad deportiva.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211230000 -0300" channel="FoxSports.ar@HD">
+<title lang="es">Copa ACLAV de Vóley: River Plate vs. San Lorenzo</title>
+<desc lang="es">Vóley argentino en vivo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211230000 -0300" stop="20261212000000 -0300" channel="FoxSports.ar@HD">
+<title lang="es">Marketing registrado</title>
+<desc lang="es">Negocios y marketing deportivo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261212000000 -0300" stop="20261212030000 -0300" channel="FoxSports.ar@HD">
+<title lang="es">2. Bundesliga: Magdeburgo vs. Núremberg</title>
+<desc lang="es">Fútbol alemán.</desc>
+<category lang="es">DEPORTES</category>
+
+
+</programme>
+<programme start="20261212030000 -0300" stop="20261212050000 -0300" channel="FoxSports.ar@HD">
+<title lang="es">UEFA Champions League: Liverpool vs. FC Porto</title>
+<desc lang="es">Fútbol europeo.</desc>
+<category lang="es">DEPORTES</category>
+</programme>
+<programme start="20261211170000 -0300" stop="20261211190000 -0300" channel="TNTSports.ar@HD">
+<title lang="es">TNT Fútbol</title>
+<desc lang="es">Actualidad del fútbol argentino.</desc>
+<category lang="es">FÚTBOL PREMIUM</category>
+</programme>
+<programme start="20261211190000 -0300" stop="20261211210000 -0300" channel="TNTSports.ar@HD">
+<title lang="es">Torneo Clausura: Rosario Central vs. Boca Jrs.</title>
+<desc lang="es">Repetición del certamen argentino.</desc>
+<category lang="es">FÚTBOL PREMIUM</category>
+</programme>
+<programme start="20261211210000 -0300" stop="20261211230000 -0300" channel="TNTSports.ar@HD">
+<title lang="es">Torneo Clausura: River Plate vs. Independiente</title>
+<desc lang="es">Repetición del certamen argentino.</desc>
+<category lang="es">FÚTBOL PREMIUM</category>
+</programme>
+<programme start="20261211230000 -0300" stop="20261212000000 -0300" channel="TNTSports.ar@HD">
+<title lang="es">TNT Data Sports - Segunda edición</title>
+<desc lang="es">Noticias y estadísticas.</desc>
+<category lang="es">FÚTBOL PREMIUM</category>
+</programme>
+<programme start="20261212190000 -0300" stop="20261212213000 -0300" channel="TNTSports.ar@HD">
+<title lang="es">Final Torneo Clausura 2026: River Plate vs. Rosario Central</title>
+<desc lang="es">Final desde el Estadio Único Diego Armando Maradona de La
+Plata.</desc>
+<category lang="es">FÚTBOL PREMIUM</category>
+</programme>
+</tv>
