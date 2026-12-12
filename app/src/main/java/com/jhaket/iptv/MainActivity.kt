@@ -149,8 +149,7 @@ class MainActivity : Activity() {
 
         web = WebView(this)
         setContentView(web)
-        esTv = (getSystemService(UI_MODE_SERVICE) as UiModeManager).currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
-            packageManager.hasSystemFeature("android.software.leanback")
+        esTv = Pantalla.esTv(this)
         // En cada página y en cada iframe: pausar y seguir los videos desde la barra de notificaciones.
         try {
             if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT))
@@ -483,11 +482,22 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface
-        fun esTv(): Boolean = try {
-            (getSystemService(UI_MODE_SERVICE) as android.app.UiModeManager).currentModeType ==
-                android.content.res.Configuration.UI_MODE_TYPE_TELEVISION ||
-                packageManager.hasSystemFeature("android.software.leanback")
-        } catch (e: Exception) { false }
+        fun esTv(): Boolean = Pantalla.esTv(applicationContext)
+
+        /** Tipo de pantalla elegido a mano: "" (automático), "tv" o "celular". */
+        @JavascriptInterface
+        fun getModoPantalla(): String = Pantalla.elegido(applicationContext)
+
+        /** ¿El equipo solo dice que es una tele (sin la elección a mano)? */
+        @JavascriptInterface
+        fun teleDetectada(): Boolean = Pantalla.detectado(applicationContext)
+
+        /** Cambia el tipo de pantalla y vuelve a abrir la app para aplicarlo. */
+        @JavascriptInterface
+        fun setModoPantalla(v: String?) {
+            Pantalla.elegir(applicationContext, v ?: "")
+            runOnUiThread { try { recreate() } catch (e: Exception) { } }
+        }
 
         /** Abre el reproductor nativo (ExoPlayer + VLC). datos: {items:[{u,n,live}], index, start, ua} */
         @JavascriptInterface

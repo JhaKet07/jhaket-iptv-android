@@ -227,8 +227,7 @@ class PlayerActivity : Activity() {
         } catch (e: Throwable) {
             "Mozilla/5.0 (Linux; Android ${Build.VERSION.RELEASE}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
         }
-        esTv = (getSystemService(UI_MODE_SERVICE) as UiModeManager).currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
-            packageManager.hasSystemFeature("android.software.leanback")
+        esTv = Pantalla.esTv(this)
 
         leerDatos()
         if (items.isEmpty()) { finish(); return }
