@@ -1,0 +1,25 @@
+name: Guía para destacados de la TV
+
+# Arma programas/guia.json cada 6 horas (y a mano desde Actions). No compila la APK
+# y no usa el servidor de JhaKet: la app lee el archivo directo desde GitHub.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  guia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar la guía
+        run: python3 programas/armar-guia.py
+      - name: Guardar si cambió
+        run: |
+          git config user.name "jhaket-guia"
+          git config user.email "actions@users.noreply.github.com"
+          git add programas/guia.json
+          git diff --cached --quiet || (git commit -m "Guía de destacados actualizada [skip ci]" && git push)
