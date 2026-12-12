@@ -1235,7 +1235,7 @@ class PlayerActivity : Activity() {
         when (val c = calidad) {
             // Automática: en un equipo flojo, hasta 720p (1080p o 4K lo traban); si el canal
             // no tiene 720p o menos, igual elige la más baja que haya.
-            "auto" -> if (equipoFlojo) b.setForceHighestSupportedBitrate(false).setMaxVideoSize(1280, 720).setExceedVideoConstraintsIfNecessary(true)
+            "auto" -> if (equipoFlojo) b.setForceHighestSupportedBitrate(false).setMaxVideoSize(1280, 720)
                 else b.setForceHighestSupportedBitrate(false).setMaxVideoSize(Int.MAX_VALUE, Int.MAX_VALUE)
             "mejor" -> b.setForceHighestSupportedBitrate(true).setMaxVideoSize(Int.MAX_VALUE, Int.MAX_VALUE)
             else -> b.setForceHighestSupportedBitrate(true).setMaxVideoSize(Int.MAX_VALUE, c.toIntOrNull() ?: Int.MAX_VALUE)
