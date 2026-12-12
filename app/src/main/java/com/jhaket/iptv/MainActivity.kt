@@ -92,7 +92,12 @@ class MainActivity : Activity() {
             "window.addEventListener('message',function(e){var d=e.data;if(d&&typeof d==='object'&&d.__jkMedia)aplicar(d.__jkMedia);},true);})()"
 
         /** Saca el puente AndroidApp de todo marco que no sea la página de JhaKet. */
-        const val SCRIPT_PUENTE = "(function(){try{if(location.origin!=='https://$APP_HOST'){" +
+        // Se mira el origen real del marco (window.origin): los marcos que arma la propia
+        // JhaKet (el modo TV y TV táctil, con srcdoc) dicen "null" en location.origin
+        // aunque son de JhaKet, y ahí el puente tiene que quedar.
+        const val SCRIPT_PUENTE = "(function(){try{var o=window.origin;" +
+            "if(!o||o==='null'){try{o=window.parent!==window?window.parent.origin:o;}catch(e){o='null';}}" +
+            "if(o!=='https://$APP_HOST'){" +
             "try{delete window.AndroidApp;}catch(e){}" +
             "try{if(window.AndroidApp)Object.defineProperty(window,'AndroidApp',{value:undefined,writable:false,configurable:false});}catch(e){}" +
             "}}catch(e){}})()"
