@@ -91,6 +91,12 @@ class MainActivity : Activity() {
             "window.__jkMedia=aplicar;" +
             "window.addEventListener('message',function(e){var d=e.data;if(d&&typeof d==='object'&&d.__jkMedia)aplicar(d.__jkMedia);},true);})()"
 
+        /** Saca el puente AndroidApp de todo marco que no sea la página de JhaKet. */
+        const val SCRIPT_PUENTE = "(function(){try{if(location.origin!=='https://$APP_HOST'){" +
+            "try{delete window.AndroidApp;}catch(e){}" +
+            "try{if(window.AndroidApp)Object.defineProperty(window,'AndroidApp',{value:undefined,writable:false,configurable:false});}catch(e){}" +
+            "}}catch(e){}})()"
+
         /** ¿Hay un reproductor web abierto? Devuelve {a, t} (abierto y título). */
         const val JS_ESTADO = "(function(){try{var d=document.documentElement,b=document.body;" +
             "var e=d.classList.contains('emb-on'),p=!!(b&&b.classList.contains('playing'));" +
@@ -144,6 +150,13 @@ class MainActivity : Activity() {
         try {
             if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT))
                 WebViewCompat.addDocumentStartJavaScript(web, SCRIPT_MEDIA, setOf("*"))
+        } catch (e: Throwable) { }
+        // Seguridad: el puente con la app (AndroidApp) queda sólo para la página de JhaKet.
+        // Android lo pone también en los iframes de los reproductores de otras páginas;
+        // ahí se borra antes de que corra su código, así no pueden usarlo.
+        try {
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT))
+                WebViewCompat.addDocumentStartJavaScript(web, SCRIPT_PUENTE, setOf("*"))
         } catch (e: Throwable) { }
         if (!esTv) control = ControlMedia(this, 4712, object : ControlMedia.Acciones {
             override fun reproducir() { medioWeb("play"); webPausado = false; refrescarWeb() }
@@ -498,6 +511,15 @@ class MainActivity : Activity() {
             }
         }
 
+        /** Administrador: lista de canales para revisar cada 6 horas con la app cerrada
+            ({"lista":[{"n":"…","u":"…"}]}, o "" para apagarlo). Sin servidor. */
+        @JavascriptInterface
+        fun vigilarCanales(json: String?) { CanalesCaidos.guardar(applicationContext, json ?: "") }
+
+        /** Últimos canales caídos que encontró la revisión: {"at":…,"caidos":[{"n","u"}]}. */
+        @JavascriptInterface
+        fun canalesCaidos(): String = CanalesCaidos.estado(applicationContext)
+
         /** Número de versión instalada. Coincide con el número de la versión publicada en
             GitHub (v10, v11…): así la página sabe si hay una más nueva para descargar. */
         @JavascriptInterface
@@ -534,6 +556,60 @@ class MainActivity : Activity() {
         }
     }
 
+    /**
+     * Botones del control remoto que el visor web no le pasa bien a la página (colores,
+     * Canal +/−, Info, Guía, Menú…): se le mandan con un nombre fijo, así se pueden elegir
+     * como "Botón para actualizar" en Configuración.
+     */
+    private val teclasRemoto = mapOf(
+        KeyEvent.KEYCODE_PROG_RED to "ColorF0Red",
+        KeyEvent.KEYCODE_PROG_GREEN to "ColorF1Green",
+        KeyEvent.KEYCODE_PROG_YELLOW to "ColorF2Yellow",
+        KeyEvent.KEYCODE_PROG_BLUE to "ColorF3Blue",
+        KeyEvent.KEYCODE_CHANNEL_UP to "ChannelUp",
+        KeyEvent.KEYCODE_CHANNEL_DOWN to "ChannelDown",
+        KeyEvent.KEYCODE_INFO to "Info",
+        KeyEvent.KEYCODE_GUIDE to "Guide",
+        KeyEvent.KEYCODE_MENU to "ContextMenu",
+        KeyEvent.KEYCODE_BOOKMARK to "Bookmark",
+        KeyEvent.KEYCODE_CAPTIONS to "Subtitle",
+        KeyEvent.KEYCODE_LAST_CHANNEL to "LastChannel",
+        KeyEvent.KEYCODE_DVR to "DVR",
+        KeyEvent.KEYCODE_MEDIA_STOP to "MediaStop",
+        KeyEvent.KEYCODE_MEDIA_NEXT to "MediaTrackNext",
+        KeyEvent.KEYCODE_MEDIA_PREVIOUS to "MediaTrackPrevious",
+        KeyEvent.KEYCODE_MEDIA_REWIND to "MediaRewind",
+        KeyEvent.KEYCODE_MEDIA_FAST_FORWARD to "MediaFastForward",
+        KeyEvent.KEYCODE_MEDIA_RECORD to "MediaRecord",
+        KeyEvent.KEYCODE_MEDIA_AUDIO_TRACK to "MediaAudioTrack",
+        KeyEvent.KEYCODE_ZOOM_IN to "ZoomIn",
+        KeyEvent.KEYCODE_ZOOM_OUT to "ZoomOut",
+    )
+
+    /** Número de tecla web de cada botón (el que usan los televisores con navegador). */
+    private val codigoWeb = mapOf(
+        "ColorF0Red" to 403, "ColorF1Green" to 404, "ColorF2Yellow" to 405, "ColorF3Blue" to 406,
+        "ChannelUp" to 427, "ChannelDown" to 428, "ContextMenu" to 93, "Info" to 457, "Guide" to 458,
+    )
+
+    private fun teclaAPagina(nombre: String) {
+        val k = org.json.JSONObject.quote(nombre)
+        val c = codigoWeb[nombre] ?: 0
+        web.evaluateJavascript("(function(){try{var t=document.activeElement||document.body||document;" +
+            "['keydown','keyup'].forEach(function(tipo){var e=new KeyboardEvent(tipo,{key:$k,code:$k,bubbles:true,cancelable:true});" +
+            "if($c){try{Object.defineProperty(e,'keyCode',{get:function(){return $c;}});Object.defineProperty(e,'which',{get:function(){return $c;}});}catch(x){}}" +
+            "t.dispatchEvent(e);});}catch(e){}})()", null)
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val nombre = teclasRemoto[event.keyCode]
+        if (nombre != null && vistaCompleta == null) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) teclaAPagina(nombre)
+            return true
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
     /** En Android TV el control remoto manda teclas de medios que conviene reenviar. */
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         return when (keyCode) {
@@ -553,11 +629,16 @@ class MainActivity : Activity() {
     /**
      * Barras del sistema:
      *  - Reproduciendo: pantalla completa (sin barra de estado ni de navegación).
-     *  - Resto de la app: la barra de navegación de Android queda visible, y el contenido
-     *    se acomoda arriba de ella (no queda tapado). La barra de estado sigue oculta.
+     *  - Resto de la app en el celular: se ven la barra de estado (hora, batería) y la de
+     *    navegación de Android, y la app se acomoda entre las dos (nada queda tapado ni
+     *    queda una franja negra vacía arriba).
+     *  - En la tele (y TV Box) sigue todo a pantalla completa, como siempre.
      */
     @Suppress("DEPRECATION")
     private fun hideSystemBars() {
+        val completa = reproduciendo || esTv
+        if (completa) window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        else window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
         window.decorView.systemUiVisibility = if (reproduciendo) (
             View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                 or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
@@ -565,14 +646,17 @@ class MainActivity : Activity() {
                 or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 or View.SYSTEM_UI_FLAG_FULLSCREEN
                 or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-            ) else (
+            ) else if (esTv) (
             View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                 or View.SYSTEM_UI_FLAG_FULLSCREEN
-            )
+            ) else View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val lp = window.attributes      // hay que reasignar: cambiarlo en el lugar no surte efecto
-            lp.layoutInDisplayCutoutMode =
+            // Con la barra de estado a la vista, la app arranca debajo de ella (también debajo
+            // de la cámara del frente). A pantalla completa usa toda la pantalla.
+            lp.layoutInDisplayCutoutMode = if (completa)
                 WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            else WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
             window.attributes = lp
         }
     }
