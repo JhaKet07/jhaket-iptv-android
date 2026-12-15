@@ -51,6 +51,8 @@ import androidx.webkit.WebViewFeature
 class MainActivity : Activity() {
 
     private lateinit var web: WebView
+    /** Fuentes propias por identificador (catálogo guardado en el teléfono). */
+    private lateinit var fuentes: FuentesPropias
 
     /** Pedido de archivo en curso (botones "Elegir archivo" de la página). */
     private var subida: ValueCallback<Array<Uri>>? = null
@@ -305,6 +307,7 @@ class MainActivity : Activity() {
         }
 
         abrirPendiente = urlDeInicio(intent)
+        fuentes = FuentesPropias(this, web)
         web.addJavascriptInterface(Bridge(), "AndroidApp")
         web.loadUrl(APP_URL)
 
@@ -392,6 +395,13 @@ class MainActivity : Activity() {
 
     /** Puente que la página usa para tocar cosas del teléfono. */
     inner class Bridge {
+        /** Fuentes propias: identificador → enlaces (ver FuentesPropias). */
+        @JavascriptInterface
+        fun buscarFuentes(payloadJson: String) = fuentes.buscarFuentes(payloadJson)
+
+        @JavascriptInterface
+        fun setCatalogoPropio(json: String) = fuentes.setCatalogoPropio(json)
+
         /** Brillo real de la pantalla, 0.05 a 1.0. Solo afecta a esta app. */
         @JavascriptInterface
         fun setBrightness(value: Float) {
@@ -753,6 +763,7 @@ class MainActivity : Activity() {
         receptorAcompanante?.let { try { unregisterReceiver(it) } catch (e: Throwable) {} }
         manejador.removeCallbacksAndMessages(null)
         control?.liberar(); control = null
+        if (::fuentes.isInitialized) fuentes.cerrar()
         web.destroy(); super.onDestroy()
     }
 
