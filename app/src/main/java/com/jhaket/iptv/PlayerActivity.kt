@@ -1407,7 +1407,25 @@ class PlayerActivity : Activity() {
     // VLC
     // ============================================================
 
+    /** VLC llegó a reproducir algo con el enlace actual. */
+    private var vlcAndando = false
+
+    /** Si VLC tampoco arranca en 15 s, se corta y se avisa claro (antes quedaba
+        "cambiando a VLC…" en pantalla como si siguiera cargando). */
+    private val vigiaVlc = Runnable {
+        val mp = vlc ?: return@Runnable
+        if (vlcAndando || destinoNombre != null) return@Runnable
+        try { mp.stop() } catch (e: Throwable) { }
+        cargando.visibility = View.GONE
+        if (itemActual.pagina && !rebuscado) { rebuscarSiPagina(); return@Runnable }
+        if (probarOtraSenal()) return@Runnable
+        mostrarAviso("No se pudo reproducir este enlace: no respondió con ningún motor. Probá otro servidor o canal.", 0)
+    }
+
     private fun arrancarVlc() {
+        vlcAndando = false
+        handler.removeCallbacks(vigiaVlc)
+        handler.postDelayed(vigiaVlc, 15_000)
         try {
             val lib = LibVLC(this, arrayListOf(
                 "--network-caching=3000", "--live-caching=3000", "--file-caching=3000",
@@ -1442,10 +1460,12 @@ class PlayerActivity : Activity() {
                 when (e.type) {
                     org.videolan.libvlc.MediaPlayer.Event.Buffering -> cargando.visibility = if (e.buffering < 100f) View.VISIBLE else View.GONE
                     org.videolan.libvlc.MediaPlayer.Event.Playing -> {
+                        vlcAndando = true; handler.removeCallbacks(vigiaVlc)
                         cargando.visibility = View.GONE; ocultarAviso(); actualizarBotonCalidad()
                         if (inicioMs > 0) { mp.time = inicioMs; inicioMs = 0 }
                     }
                     org.videolan.libvlc.MediaPlayer.Event.EncounteredError -> {
+                        handler.removeCallbacks(vigiaVlc)
                         cargando.visibility = View.GONE
                         if (itemActual.pagina && !rebuscado) { handler.post { rebuscarSiPagina() }; return@setEventListener }
                         // Canal con varias señales: si ésta no anda, se prueba sola la siguiente.
@@ -2001,6 +2021,7 @@ class PlayerActivity : Activity() {
     }
 
     private fun liberarVlc() {
+        handler.removeCallbacks(vigiaVlc)
         try { vlc?.stop(); vlc?.detachViews(); vlc?.release() } catch (e: Throwable) { }
         vlc = null
         try { libVlc?.release() } catch (e: Throwable) { }
