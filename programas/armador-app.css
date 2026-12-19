@@ -1,0 +1,10 @@
+/* ===== Armador de listas M3U ===== */
+.arm [hidden]{display:none!important}
+.arm .arm-det{display:block;margin:6px 0 0;font-size:13px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);color:var(--muted,#9aa0ad);overflow-wrap:anywhere}
+.arm .arm-det.dir{color:#3ddc84}.arm .arm-det.ifr{color:#ff9a6b}.arm .arm-det.mal{color:#ff5a63}
+.arm .arm-acts{flex-wrap:wrap;justify-content:flex-start}
+.arm .arm-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.arm .arm-txt{min-width:0}.arm .arm-txt b,.arm .arm-txt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arm .arm-txt small{opacity:.7;font-size:12px}
+.arm .arm-chip{font-size:10px;font-weight:700;border-radius:20px;padding:3px 8px;color:#fff;white-space:nowrap;background:#444a58}
+.arm .arm-chip.dir{background:#1f6f45}.arm .arm-chip.ifr{background:#a6481f}
