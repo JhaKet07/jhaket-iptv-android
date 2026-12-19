@@ -23,12 +23,19 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.app.AlertDialog
+import android.text.Editable
+import android.text.TextWatcher
+import android.widget.CheckBox
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -46,7 +53,9 @@ import java.io.ByteArrayInputStream
 /**
  * Navegador privado de JhaKet (sólo lo abre el administrador, desde "Agregar contenido").
  *
- *  - Privado: no guarda historial; al cerrarlo se borran las cookies y los datos de los sitios
+ *  - Marcadores locales (★): búsqueda por título/etiqueta, dominios permitidos, aviso y
+ *    «probar la siguiente» si un marcador no carga. El historial es opcional y queda en el teléfono.
+ *  - Privado: no guarda historial salvo que se active; al cerrarlo se borran las cookies y los datos de los sitios
  *    que se visitaron (sin tocar la sesión de JhaKet).
  *  - Bloquea anuncios conocidos, ventanas emergentes y las redirecciones a otros sitios que
  *    no pidió el usuario.
@@ -86,6 +95,14 @@ class NavegadorActivity : Activity() {
     private val visitados = LinkedHashSet<String>()     // orígenes visitados, para borrarlos al salir
     private var esTv = false
 
+    // ===== Marcadores locales, historial y dominios permitidos =====
+    private lateinit var marcadores: MarcadoresLocales
+    private lateinit var sugerencias: LinearLayout
+    private lateinit var listaSugerencias: LinearLayout
+    private lateinit var aviso: LinearLayout
+    private var entradaActual: MarcadoresLocales.Entrada? = null
+    private var falloCarga = false
+
     private val ROJO = 0xFFFF3B47.toInt()
     private val NARANJA = 0xFFFF7A45.toInt()
     private val FONDO = 0xFF0B0C11.toInt()
@@ -116,6 +133,7 @@ class NavegadorActivity : Activity() {
         @Suppress("DEPRECATION")
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         esTv = packageManager.hasSystemFeature("android.software.leanback")
+        marcadores = MarcadoresLocales(this)
 
         val raiz = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(FONDO) }
 
@@ -154,6 +172,15 @@ class NavegadorActivity : Activity() {
             }
         }
         arriba.addView(barraUrl, LinearLayout.LayoutParams(0, -2, 1f).apply { leftMargin = dp(8); rightMargin = dp(8) })
+        barraUrl.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) { if (barraUrl.hasFocus()) pintarSugerencias(s?.toString() ?: "") }
+        })
+        barraUrl.setOnFocusChangeListener { _, f ->
+            if (f) pintarSugerencias(if ((barraUrl.text?.toString() ?: "").startsWith("http")) "" else barraUrl.text.toString())
+        }
+        arriba.addView(boton("★") { menuMarcadores() }, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dp(6) })
         bModo = boton("📱") { alternarEscritorio() }
         arriba.addView(bModo, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dp(6) })
         arriba.addView(boton("↻") { web.reload() })
@@ -188,6 +215,26 @@ class NavegadorActivity : Activity() {
         listaPanel = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         panel.addView(ScrollView(this).apply { addView(listaPanel) }, LinearLayout.LayoutParams(-1, 0, 1f))
         medio.addView(panel, FrameLayout.LayoutParams(-1, -1))
+
+        // Sugerencias de la búsqueda local (marcadores e historial), debajo de la barra.
+        sugerencias = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(0xF515171F.toInt())
+            setPadding(dp(8), dp(6), dp(8), dp(8))
+            visibility = View.GONE
+        }
+        listaSugerencias = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        sugerencias.addView(ScrollView(this).apply { addView(listaSugerencias) }, LinearLayout.LayoutParams(-1, -2))
+        medio.addView(sugerencias, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
+
+        // Aviso cuando un marcador no carga, con el botón para probar la siguiente dirección.
+        aviso = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(0xF20B0C11.toInt())
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            visibility = View.GONE
+        }
+        medio.addView(aviso, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
         raiz.addView(medio, LinearLayout.LayoutParams(-1, 0, 1f))
 
         // ===== Barra de abajo =====
@@ -261,6 +308,7 @@ class NavegadorActivity : Activity() {
                 val esquema = u.scheme?.lowercase() ?: ""
                 if (esquema != "http" && esquema != "https") return true             // intent://, market://, apps: no
                 if (Detector.esPublicidad(u.toString())) return true
+                if (request.isForMainFrame && !puedeAbrir(u.toString())) { avisarBloqueo(u.toString()); return true }
                 if (request.isForMainFrame && Build.VERSION.SDK_INT >= 24) {
                     // Redirección a otro sitio que no pidió el usuario (típico de los anuncios): se frena.
                     val actual = Uri.parse(view.url ?: "").host ?: ""
@@ -279,7 +327,21 @@ class NavegadorActivity : Activity() {
                 }
             }
 
+            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                if (request.isForMainFrame) falloMarcador()
+            }
+
+            override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, errorResponse: WebResourceResponse) {
+                if (request.isForMainFrame && errorResponse.statusCode >= 400) falloMarcador()
+            }
+
             override fun onPageFinished(view: WebView, url: String?) {
+                val e = entradaActual
+                if (e != null && !falloCarga) {
+                    marcadores.marcar(e.id, "verificado")
+                    entradaActual = null
+                }
+                if (url != null && url.startsWith("http") && !falloCarga) marcadores.anotarHistorial(view.title ?: "", url)
                 manejador.removeCallbacks(leerVideos)
                 manejador.postDelayed(leerVideos, 1500)
             }
@@ -429,16 +491,22 @@ class NavegadorActivity : Activity() {
         return if (partes.size >= 2) partes.takeLast(2).joinToString(".") else host
     }
 
-    private fun ir(texto: String) {
+    private fun ir(texto: String, desde: MarcadoresLocales.Entrada? = null) {
         val t = texto.trim()
         if (t.isEmpty()) return
+        entradaActual = desde
+        falloCarga = false
+        ocultarSugerencias()
+        aviso.visibility = View.GONE
         val url = when {
             Regex("^https?://", RegexOption.IGNORE_CASE).containsMatchIn(t) -> t
             !t.contains(' ') && Regex("""^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?(/.*)?$""", RegexOption.IGNORE_CASE).matches(t) -> "https://$t"
             else -> "https://www.google.com/search?q=" + Uri.encode(t)
         }
+        if (!puedeAbrir(url)) { avisarBloqueo(url); return }
         barraUrl.setText(url)
         barraUrl.clearFocus()
+        ocultarSugerencias()
         (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(barraUrl.windowToken, 0)
         web.requestFocus()
         web.loadUrl(url)
@@ -633,6 +701,8 @@ class NavegadorActivity : Activity() {
         when {
             v != null && capaVentana != null && v.canGoBack() -> v.goBack()
             v != null -> cerrarVentana(v)
+            sugerencias.visibility == View.VISIBLE -> { ocultarSugerencias(); barraUrl.clearFocus(); web.requestFocus() }
+            aviso.visibility == View.VISIBLE -> aviso.visibility = View.GONE
             panel.visibility == View.VISIBLE -> panel.visibility = View.GONE
             web.canGoBack() -> web.goBack()
             else -> @Suppress("DEPRECATION") super.onBackPressed()
@@ -657,6 +727,234 @@ class NavegadorActivity : Activity() {
             cm.flush()
         } catch (e: Throwable) { }
         try { web.clearHistory(); web.clearFormData(); web.clearCache(true) } catch (e: Throwable) { }
+    }
+
+    // ======================================================================
+    // Marcadores locales, historial y dominios permitidos (todo en el teléfono)
+    // ======================================================================
+
+    private fun dialogo() = AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+
+    private fun texto(t: String, tam: Float = 13f, color: Int = Color.WHITE, negrita: Boolean = false) = TextView(this).apply {
+        text = t; setTextColor(color); setTextSize(TypedValue.COMPLEX_UNIT_SP, tam)
+        if (negrita) typeface = Typeface.DEFAULT_BOLD
+    }
+
+    private fun campo(pista: String, valor: String, varias: Boolean = false) = EditText(this).apply {
+        hint = pista
+        setText(valor)
+        setHintTextColor(0x88FFFFFF.toInt())
+        setTextColor(Color.WHITE)
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+        if (varias) { minLines = 4; gravity = Gravity.TOP or Gravity.START } else setSingleLine(true)
+    }
+
+    private fun nombreEstado(e: String) = when (e) { "verificado" -> "✓ verificado"; "caido" -> "✕ caído"; else -> "• pendiente" }
+    private fun colorEstado(e: String) = when (e) { "verificado" -> 0xFF3DDC84.toInt(); "caido" -> ROJO; else -> 0xFFB0B0B0.toInt() }
+    private fun nombreCategoria(c: String) = when (c) { "serie" -> "Serie"; "canal" -> "Canal"; else -> "Película" }
+
+    /** Si está activo "solo dominios permitidos", solo se abren esos sitios (y la página del buscador). */
+    private fun puedeAbrir(url: String): Boolean {
+        if (marcadores.modoLista() != "solo") return true
+        val permitidos = marcadores.dominiosPermitidos()
+        if (permitidos.isEmpty()) return true
+        val h = (Uri.parse(url).host ?: "").lowercase()
+        if (h == "google.com" || h.endsWith(".google.com") || h == "duckduckgo.com") return true
+        return marcadores.hostPermitido(url, permitidos)
+    }
+
+    private fun avisarBloqueo(url: String) {
+        val h = Uri.parse(url).host ?: url
+        manejador.post {
+            android.widget.Toast.makeText(this, "$h no está en tus dominios permitidos", android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // ----- Búsqueda en tiempo real -----
+    private fun pintarSugerencias(q: String) {
+        if (!::listaSugerencias.isInitialized) return
+        val res = marcadores.buscar(if (q.startsWith("http")) "" else q).take(8)
+        listaSugerencias.removeAllViews()
+        if (res.isEmpty()) { sugerencias.visibility = View.GONE; return }
+        for (e in res) {
+            val fila = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(10), dp(8), dp(10), dp(8))
+                background = GradientDrawable().apply { cornerRadius = dp(10).toFloat(); setColor(0x12FFFFFF) }
+                isFocusable = true; isClickable = true
+                setOnClickListener { abrirEntrada(e) }
+                setOnLongClickListener { opcionesEntrada(e); true }
+                setOnFocusChangeListener { v, f -> (v.background as? GradientDrawable)?.setColor(if (f) 0x40FF7A45 else 0x12FFFFFF) }
+            }
+            fila.addView(texto((if (e.historial) "🕘 " else "★ ") + e.titulo, 14f, negrita = true).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
+            val linea = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+            linea.addView(texto(nombreEstado(e.estado), 11f, colorEstado(e.estado), true))
+            val extra = buildString {
+                append("  ·  "); append(nombreCategoria(e.categoria))
+                append("  ·  "); append(Uri.parse(e.url).host ?: "")
+                if (e.etiquetas.isNotEmpty()) { append("  ·  "); append(e.etiquetas.joinToString(", ")) }
+            }
+            linea.addView(texto(extra, 11f, 0xAAFFFFFF.toInt()).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
+            fila.addView(linea)
+            listaSugerencias.addView(fila, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) })
+        }
+        sugerencias.visibility = View.VISIBLE
+    }
+
+    private fun ocultarSugerencias() {
+        if (::sugerencias.isInitialized) sugerencias.visibility = View.GONE
+    }
+
+    private fun abrirEntrada(e: MarcadoresLocales.Entrada) {
+        ir(e.url, e)
+    }
+
+    // ----- Fallback: el marcador no cargó -----
+    private fun falloMarcador() {
+        falloCarga = true
+        val e = entradaActual ?: return
+        entradaActual = null
+        marcadores.marcar(e.id, "caido")
+        val sig = if (e.historial) null else marcadores.siguienteDelTitulo(e)
+        manejador.post { mostrarAvisoFallo(e, sig) }
+    }
+
+    private fun mostrarAvisoFallo(e: MarcadoresLocales.Entrada, sig: MarcadoresLocales.Entrada?) {
+        aviso.removeAllViews()
+        aviso.addView(texto("No cargó «${e.titulo}». Quedó marcado como caído.", 13f, negrita = true))
+        val acciones = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(8), 0, 0) }
+        if (sig != null) {
+            acciones.addView(boton("Probar la siguiente (${Uri.parse(sig.url).host ?: ""})", primario = true) { abrirEntrada(sig) })
+        } else {
+            acciones.addView(texto("No hay otra dirección guardada para este título.", 12f, 0xAAFFFFFF.toInt()),
+                LinearLayout.LayoutParams(0, -2, 1f))
+        }
+        acciones.addView(boton("✕") { aviso.visibility = View.GONE }, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(8) })
+        aviso.addView(acciones)
+        aviso.visibility = View.VISIBLE
+        aviso.getChildAt(1)?.let { (it as? LinearLayout)?.getChildAt(0)?.requestFocus() }
+    }
+
+    // ----- Menú ★ -----
+    private fun menuMarcadores() {
+        ocultarSugerencias()
+        val opciones = arrayOf("Guardar esta página", "Mis marcadores e historial", "Dominios permitidos y ajustes")
+        dialogo().setTitle("Marcadores").setItems(opciones) { _, i ->
+            when (i) {
+                0 -> dialogoGuardar(null)
+                1 -> dialogoLista()
+                else -> dialogoDominios()
+            }
+        }.show()
+    }
+
+    private fun dialogoGuardar(editar: MarcadoresLocales.Entrada?) {
+        val url0 = editar?.url ?: (web.url ?: "")
+        if (editar == null && !url0.startsWith("http")) {
+            android.widget.Toast.makeText(this, "Abrí una página primero", android.widget.Toast.LENGTH_SHORT).show(); return
+        }
+        val caja = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), 0) }
+        val fTitulo = campo("Título", editar?.titulo ?: limpiarTitulo(web.title ?: ""))
+        val fUrl = campo("Dirección", url0)
+        val fEtiquetas = campo("Etiquetas (separadas por coma)", editar?.etiquetas?.joinToString(", ") ?: "")
+        val grupo = RadioGroup(this).apply { orientation = RadioGroup.HORIZONTAL }
+        val cats = listOf("pelicula" to "Película", "serie" to "Serie", "canal" to "Canal")
+        val botones = cats.map { (k, n) -> RadioButton(this).apply { text = n; setTextColor(Color.WHITE); tag = k; id = View.generateViewId() } }
+        botones.forEach { grupo.addView(it) }
+        (botones.firstOrNull { it.tag == (editar?.categoria ?: "pelicula") } ?: botones[0]).isChecked = true
+        caja.addView(fTitulo); caja.addView(fUrl)
+        caja.addView(texto("Categoría", 12f, 0xAAFFFFFF.toInt()).apply { setPadding(0, dp(8), 0, 0) })
+        caja.addView(grupo); caja.addView(fEtiquetas)
+        dialogo().setTitle(if (editar == null) "Guardar marcador" else "Editar marcador").setView(ScrollView(this).apply { addView(caja) })
+            .setPositiveButton("Guardar") { _, _ ->
+                val titulo = fTitulo.text.toString().trim().ifEmpty { Uri.parse(fUrl.text.toString()).host ?: "Sin título" }
+                val url = fUrl.text.toString().trim()
+                if (!url.startsWith("http")) return@setPositiveButton
+                val cat = botones.firstOrNull { it.isChecked }?.tag as? String ?: "pelicula"
+                val etiquetas = fEtiquetas.text.toString().split(',').map { it.trim() }.filter { it.isNotEmpty() }
+                if (editar == null) marcadores.agregar(titulo, url, cat, etiquetas)
+                else marcadores.actualizar(editar.copy(titulo = titulo, url = url, categoria = cat, etiquetas = etiquetas,
+                    estado = if (url != editar.url) "pendiente" else editar.estado, historial = false))
+                android.widget.Toast.makeText(this, "Guardado", android.widget.Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton("Cancelar", null).show()
+    }
+
+    private fun dialogoLista() {
+        val caja = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(8), dp(16), dp(8)) }
+        val filtro = campo("Filtrar por título o etiqueta", "")
+        val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        var dlg: AlertDialog? = null
+        fun pintar() {
+            lista.removeAllViews()
+            val res = marcadores.buscar(filtro.text.toString())
+            if (res.isEmpty()) lista.addView(texto("No hay nada guardado todavía. Usá ★ → «Guardar esta página».", 12f, 0xAAFFFFFF.toInt()))
+            for (e in res) {
+                val fila = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setPadding(dp(8), dp(8), dp(8), dp(8))
+                    isFocusable = true; isClickable = true
+                    setOnClickListener { dlg?.dismiss(); abrirEntrada(e) }
+                    setOnLongClickListener { dlg?.dismiss(); opcionesEntrada(e); true }
+                }
+                fila.addView(texto((if (e.historial) "🕘 " else "★ ") + e.titulo, 14f, negrita = true))
+                fila.addView(texto(nombreEstado(e.estado) + "  ·  " + nombreCategoria(e.categoria) + "  ·  " + (Uri.parse(e.url).host ?: ""), 11f, colorEstado(e.estado)))
+                lista.addView(fila)
+            }
+        }
+        filtro.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) { pintar() }
+        })
+        caja.addView(filtro)
+        caja.addView(texto("Tocá para abrir · mantené apretado para editar, marcar o borrar", 11f, 0x88FFFFFF.toInt()).apply { setPadding(0, dp(4), 0, dp(6)) })
+        caja.addView(ScrollView(this).apply { addView(lista) }, LinearLayout.LayoutParams(-1, dp(360)))
+        pintar()
+        dlg = dialogo().setTitle("Mis marcadores e historial").setView(caja)
+            .setNeutralButton("Borrar historial") { _, _ -> marcadores.borrarHistorial() }
+            .setNegativeButton("Cerrar", null).show()
+    }
+
+    private fun opcionesEntrada(e: MarcadoresLocales.Entrada) {
+        ocultarSugerencias()
+        val opciones = arrayOf("Abrir", if (e.historial) "Guardar como marcador" else "Editar", "Marcar como verificado", "Marcar como caído", "Borrar")
+        dialogo().setTitle(e.titulo).setItems(opciones) { _, i ->
+            when (i) {
+                0 -> abrirEntrada(e)
+                1 -> dialogoGuardar(e)
+                2 -> marcadores.marcar(e.id, "verificado")
+                3 -> marcadores.marcar(e.id, "caido")
+                else -> marcadores.borrar(e.id)
+            }
+        }.show()
+    }
+
+    private fun dialogoDominios() {
+        val caja = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), 0) }
+        val grupo = RadioGroup(this)
+        val modos = listOf("off" to "Desactivado", "priorizar" to "Priorizar mis dominios", "solo" to "Solo mis dominios")
+        val botones = modos.map { (k, n) -> RadioButton(this).apply { text = n; setTextColor(Color.WHITE); tag = k; id = View.generateViewId() } }
+        botones.forEach { grupo.addView(it) }
+        (botones.firstOrNull { it.tag == marcadores.modoLista() } ?: botones[0]).isChecked = true
+        val fDominios = campo("Un dominio por línea (ej. misitio.com)", marcadores.dominiosPermitidos().joinToString("\n"), varias = true)
+        val cHist = CheckBox(this).apply {
+            text = "Guardar historial de navegación en el teléfono"
+            setTextColor(Color.WHITE); isChecked = marcadores.guardaHistorial()
+        }
+        caja.addView(texto("Dominios permitidos", 12f, 0xAAFFFFFF.toInt()))
+        caja.addView(grupo)
+        caja.addView(fDominios)
+        caja.addView(texto("«Priorizar» los pone primero al buscar. «Solo» oculta el resto y no deja abrir otros sitios.", 11f, 0x88FFFFFF.toInt()).apply { setPadding(0, dp(4), 0, dp(8)) })
+        caja.addView(cHist)
+        dialogo().setTitle("Dominios permitidos y ajustes").setView(ScrollView(this).apply { addView(caja) })
+            .setPositiveButton("Guardar") { _, _ ->
+                marcadores.setModoLista(botones.firstOrNull { it.isChecked }?.tag as? String ?: "off")
+                marcadores.setDominiosPermitidos(fDominios.text.toString())
+                marcadores.setGuardaHistorial(cHist.isChecked)
+                if (!cHist.isChecked) marcadores.borrarHistorial()
+            }
+            .setNegativeButton("Cancelar", null).show()
     }
 
     override fun onPause() { super.onPause(); web.onPause() }
