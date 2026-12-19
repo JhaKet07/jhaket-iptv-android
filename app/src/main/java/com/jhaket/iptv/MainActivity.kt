@@ -395,6 +395,33 @@ class MainActivity : Activity() {
 
     /** Puente que la página usa para tocar cosas del teléfono. */
     inner class Bridge {
+        /** Armador de listas M3U: guarda el texto como archivo en Descargas/JhaKet. Devuelve dónde quedó o "error". */
+        @JavascriptInterface
+        fun guardarArchivo(nombre: String?, contenido: String?): String {
+            val n = (nombre ?: "").replace(Regex("[^A-Za-z0-9._-]"), "_").take(80).ifEmpty { "lista.m3u" }
+            val bytes = (contenido ?: "").toByteArray(Charsets.UTF_8)
+            if (bytes.size > 20_000_000) return "error"
+            return try {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    val v = android.content.ContentValues().apply {
+                        put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, n)
+                        put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "audio/x-mpegurl")
+                        put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS + "/JhaKet")
+                    }
+                    val uri = contentResolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v) ?: return "error"
+                    val os = contentResolver.openOutputStream(uri) ?: return "error"
+                    os.use { it.write(bytes) }
+                    "Descargas/JhaKet/$n"
+                } else {
+                    val dir = getExternalFilesDir(android.os.Environment.DIRECTORY_DOWNLOADS) ?: filesDir
+                    dir.mkdirs()
+                    val f = java.io.File(dir, n)
+                    f.writeBytes(bytes)
+                    f.absolutePath
+                }
+            } catch (e: Throwable) { "error" }
+        }
+
         /** Fuentes propias: identificador → enlaces (ver FuentesPropias). */
         @JavascriptInterface
         fun buscarFuentes(payloadJson: String) = fuentes.buscarFuentes(payloadJson)
