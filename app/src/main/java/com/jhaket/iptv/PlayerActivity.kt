@@ -1165,9 +1165,24 @@ class PlayerActivity : Activity() {
             override fun onPlaybackStateChanged(s: Int) {
                 if (s == Player.STATE_BUFFERING) { if (cargandoDesde == 0L) cargandoDesde = System.currentTimeMillis() } else cargandoDesde = 0L
                 if (s == Player.STATE_READY) { reintentos = 0; yaReprodujo = true; ocultarAviso() }
+                // Último canal de la lista: si el vivo "termina", se vuelve a cargar el mismo.
+                if (s == Player.STATE_ENDED && itemActual.vivo) {
+                    mostrarAviso("Recuperando la señal…", 2500)
+                    p.seekToDefaultPosition(); p.prepare(); p.play()
+                }
             }
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                 val i = p.currentMediaItemIndex
+                // Un canal en vivo que se corta y ExoPlayer lo da por "terminado" pasaba solo al
+                // canal siguiente de la lista (ESPN → ESPN 2). En vivo nunca se cambia de canal
+                // solo: se vuelve a cargar el mismo desde el vivo.
+                if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO && i != indice &&
+                    indice in items.indices && items[indice].vivo) {
+                    mostrarAviso("Recuperando la señal…", 2500)
+                    cargandoDesde = System.currentTimeMillis()
+                    p.seekTo(indice, C.TIME_UNSET); p.prepare(); p.play()
+                    return
+                }
                 if (i in items.indices && i != indice) {
                     indice = i; inicioMs = 0; reintentos = 0; probeHls = false; probeUa = false; yaReprodujo = false; rebuscado = false
                     cargandoDesde = System.currentTimeMillis()
