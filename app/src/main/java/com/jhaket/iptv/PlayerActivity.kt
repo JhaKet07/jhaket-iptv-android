@@ -1101,10 +1101,11 @@ class PlayerActivity : Activity() {
         else DefaultHttpDataSource.Factory()
             .setUserAgent(userAgent)
             .setAllowCrossProtocolRedirects(true)
-            // Si el servidor no contesta, se sabe antes y se pasa a VLC más rápido
-            // (antes 15 s para conectar y 20 s esperando datos).
-            .setConnectTimeoutMs(8000)
-            .setReadTimeoutMs(12000)
+            // Películas y series: si el servidor no contesta, se sabe antes y se pasa a VLC más
+            // rápido (8 s / 12 s). En vivo se vuelve a los tiempos de antes (15 s / 20 s): con
+            // 12 s, un servidor lento cortaba el canal y lo reconectaba a cada rato.
+            .setConnectTimeoutMs(if (itemActual.vivo) 15000 else 8000)
+            .setReadTimeoutMs(if (itemActual.vivo) 20000 else 12000)
             .setKeepPostFor302Redirects(true)
         // Cabeceras del contenido que se está viendo (Referer, Origin, Cookie de los canales de página).
         val conCabeceras = ResolvingDataSource.Factory(http) { spec ->
@@ -1394,7 +1395,7 @@ class PlayerActivity : Activity() {
                     cargandoDesde = System.currentTimeMillis()
                     mostrarAviso("Recuperando la señal…", 2500)
                     p.seekToDefaultPosition(); p.prepare()
-                } else if (!yaReprodujo && espera > (if (itemActual.vivo) 15_000 else 10_000)) {
+                } else if (!yaReprodujo && espera > (if (itemActual.vivo) 20_000 else 10_000)) {
                     cargandoDesde = 0L
                     pasarAVlc("No arranca con EXO: cambiando a VLC…")
                 }
