@@ -151,21 +151,6 @@ class PlayerActivity : Activity() {
     private lateinit var bSenales: ImageButton
     private lateinit var bAspecto: ImageButton
     private lateinit var bBloquear: ImageButton
-    /** Tele, TV Box o proyector con poca memoria o procesador: se cuida más la reproducción
-        (calidad automática hasta 720p y más carga previa, para que no se trabe). */
-    private val equipoFlojo: Boolean by lazy {
-        try {
-            val am = getSystemService(ACTIVITY_SERVICE) as android.app.ActivityManager
-            val mi = android.app.ActivityManager.MemoryInfo(); am.getMemoryInfo(mi)
-            esTv && (am.isLowRamDevice || mi.totalMem < 3L * 1024 * 1024 * 1024 || Runtime.getRuntime().availableProcessors() <= 4)
-        } catch (e: Exception) { esTv }
-    }
-    /** Nombre del decodificador de imagen en uso y cuadros perdidos (para ver si el equipo no da abasto). */
-    private var decoImagen = ""
-
-    /** Filas de botones (para moverse con las flechas del control entre el medio y abajo). */
-    private lateinit var filaMedio: LinearLayout
-    private lateinit var filaAbajo: LinearLayout
     private lateinit var candado: ImageView       // el que aparece con la pantalla bloqueada
     private var arrastrandoBarra = false
 
@@ -242,7 +227,8 @@ class PlayerActivity : Activity() {
         } catch (e: Throwable) {
             "Mozilla/5.0 (Linux; Android ${Build.VERSION.RELEASE}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
         }
-        esTv = Pantalla.esTv(this)
+        esTv = (getSystemService(UI_MODE_SERVICE) as UiModeManager).currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
+            packageManager.hasSystemFeature("android.software.leanback")
 
         leerDatos()
         if (items.isEmpty()) { finish(); return }
@@ -427,7 +413,6 @@ class PlayerActivity : Activity() {
 
         // Medio: anterior · -10 · pausa · +10 · siguiente
         val medio = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
-        filaMedio = medio
         bAnterior = boton(R.drawable.ic_rep_anterior, "Anterior", 54) { cambiarA(indice - 1) }
         bAtras10 = boton(R.drawable.ic_rep_atras10, "Retroceder 10 segundos", 54) { saltar(-10_000) }
         bPlay = boton(R.drawable.ic_rep_pausa, "Reproducir o pausar", 78) { alternarPausa() }.apply {
@@ -460,7 +445,6 @@ class PlayerActivity : Activity() {
         abajo.addView(filaTiempo)
 
         val fila = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(6), 0, 0) }
-        filaAbajo = fila
         bVivo = texto(12f, true).apply {
             text = "●  EN VIVO"
             setPadding(dp(12), dp(6), dp(12), dp(6)); setShadowLayer(0f, 0f, 0f, 0)
@@ -483,8 +467,6 @@ class PlayerActivity : Activity() {
         bAspecto = boton(R.drawable.ic_rep_aspecto, "Formato de imagen", 44) { cambiarAspecto() }
         bBloquear = boton(R.drawable.ic_candado_abierto, "Bloquear la pantalla", 44) { alternarBloqueo() }
         fila.addView(bCalidad); fila.addView(bPistas); fila.addView(bAspecto); fila.addView(bBloquear)
-        // Bloquear la pantalla es para los toques del celular: en la tele no hace falta.
-        if (esTv) bBloquear.visibility = View.GONE
         abajo.addView(fila)
         controles.addView(abajo, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
 
@@ -718,17 +700,6 @@ class PlayerActivity : Activity() {
             val (w, h) = tamanoVideo()
             val q = etiquetaCalidad(w, h)
             if (q.isNotEmpty()) { tCalidad.text = q; tCalidad.visibility = View.VISIBLE }
-            // Arriba a la derecha: motor, si decodifica el equipo (HW) o el procesador (SW) y los
-            // cuadros perdidos. Muchos perdidos = el equipo no da abasto con esa calidad.
-            exo?.let { e ->
-                val perdidos = e.videoDecoderCounters?.droppedBufferCount ?: 0
-                val tipo = when {
-                    decoImagen.isEmpty() -> ""
-                    decoImagen.startsWith("OMX.google") || decoImagen.startsWith("c2.android") || decoImagen.contains("ffmpeg", true) -> " · SW"
-                    else -> " · HW"
-                }
-                tMotor.text = "EXO" + tipo + (if (perdidos > 0) " · $perdidos perdidos" else "")
-            }
             handler.postDelayed(this, 500)
         }
     }
@@ -979,71 +950,24 @@ class PlayerActivity : Activity() {
             KeyEvent.KEYCODE_MEDIA_REWIND -> { saltar(-10_000); return true }
             KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_INFO -> { cambiarAspecto(); return true }
         }
-        // Controles a la vista: abajo pasa de los botones del medio a los de abajo (señales,
-        // calidad, audio, formato…) y arriba vuelve. Antes, en teles y proyectores (sobre
-        // todo usando mouse), el foco se perdía y no se podía bajar a esas opciones.
-        if (visibles && keyCode in setOf(KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN,
-                KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER)) {
-            val foco = currentFocus
-            val enControles = foco != null && esDe(foco, controles)
-            if (!enControles) { enfocar(bPlay); mostrarControles(); return true }
-            val enMedio = esDe(foco!!, filaMedio)
-            val enAbajo = esDe(foco, filaAbajo)
-            val enBarra = foco === barra
-            val tiempoVisible = filaTiempo.visibility == View.VISIBLE
-            if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
-                val destino = when {
-                    enMedio -> if (tiempoVisible) barra else primeroVisible(filaAbajo)
-                    enBarra -> primeroVisible(filaAbajo)
-                    else -> null
-                }
-                if (destino != null) { enfocar(destino); mostrarControles(); return true }
-                if (enAbajo) { mostrarControles(); return true }
-            }
-            if (keyCode == KeyEvent.KEYCODE_DPAD_UP) {
-                val destino = when {
-                    enAbajo -> if (tiempoVisible) barra else bPlay
-                    enBarra -> bPlay
-                    else -> null
-                }
-                if (destino != null) { enfocar(destino); mostrarControles(); return true }
-            }
-        }
         if (!visibles) {
             when (keyCode) {
                 // Controles escondidos: arriba/abajo cambia de canal en vivo (como un TV);
                 // izquierda/derecha atrasa o adelanta en películas; OK muestra los controles.
                 KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
                     if (itemActual.vivo && items.size > 1) { cambiarA(if (keyCode == KeyEvent.KEYCODE_DPAD_UP) indice - 1 else indice + 1); return true }
-                    mostrarControles(); enfocar(bPlay); return true
+                    mostrarControles(); bPlay.requestFocus(); return true
                 }
                 KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> {
                     if (!itemActual.vivo) { saltar(if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) 10_000 else -10_000); return true }
-                    mostrarControles(); enfocar(bPlay); return true
+                    mostrarControles(); bPlay.requestFocus(); return true
                 }
-                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> { mostrarControles(); enfocar(bPlay); return true }
+                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> { mostrarControles(); bPlay.requestFocus(); return true }
             }
         } else if (keyCode != KeyEvent.KEYCODE_BACK) {
             mostrarControles()
         }
         return super.onKeyDown(keyCode, event)
-    }
-
-    /** Pone el foco aunque la pantalla esté "en modo táctil" (pasa al usar mouse o tocar). */
-    private fun enfocar(v: View): Boolean = try { v.requestFocusFromTouch() || v.requestFocus() } catch (e: Exception) { false }
-
-    private fun esDe(v: View, padre: View): Boolean {
-        var p: android.view.ViewParent? = v.parent
-        while (p != null) { if (p === padre) return true; p = p.parent }
-        return false
-    }
-
-    private fun primeroVisible(fila: LinearLayout): View? {
-        for (i in 0 until fila.childCount) {
-            val c = fila.getChildAt(i)
-            if (c.visibility == View.VISIBLE && c.isFocusable && c.isEnabled) return c
-        }
-        return null
     }
 
     // ============================================================
@@ -1101,11 +1025,8 @@ class PlayerActivity : Activity() {
         else DefaultHttpDataSource.Factory()
             .setUserAgent(userAgent)
             .setAllowCrossProtocolRedirects(true)
-            // Películas y series: si el servidor no contesta, se sabe antes y se pasa a VLC más
-            // rápido (8 s / 12 s). En vivo se vuelve a los tiempos de antes (15 s / 20 s): con
-            // 12 s, un servidor lento cortaba el canal y lo reconectaba a cada rato.
-            .setConnectTimeoutMs(if (itemActual.vivo) 15000 else 8000)
-            .setReadTimeoutMs(if (itemActual.vivo) 20000 else 12000)
+            .setConnectTimeoutMs(15000)
+            .setReadTimeoutMs(20000)
             .setKeepPostFor302Redirects(true)
         // Cabeceras del contenido que se está viendo (Referer, Origin, Cookie de los canales de página).
         val conCabeceras = ResolvingDataSource.Factory(http) { spec ->
@@ -1119,17 +1040,10 @@ class PlayerActivity : Activity() {
             .setConstantBitrateSeekingEnabled(true)
         val fuentes = DefaultMediaSourceFactory(datos, extractores).setLoadErrorHandlingPolicy(Reintentos())
         val renderers = DefaultRenderersFactory(this)
-            // Celular: primero los decodificadores de audio propios (FFmpeg, más formatos).
-            // Tele, TV Box y proyector (procesadores flojos): primero los del equipo, que no
-            // cargan el procesador; FFmpeg queda de respaldo para lo que el equipo no sepa.
-            .setExtensionRendererMode(if (esTv) DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON
-                else DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
+            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
             .setEnableDecoderFallback(true)
         val bufer = DefaultLoadControl.Builder()
-            // Equipo flojo: arranca con 4 s cargados y, si se corta, junta 8 s antes de seguir
-            // (en vez de 2,5 y 5): menos cortes seguidos de "cargando".
-            .setBufferDurationsMs(if (equipoFlojo) 25_000 else 20_000, 60_000,
-                if (equipoFlojo) 4_000 else 2_500, if (equipoFlojo) 8_000 else 5_000)
+            .setBufferDurationsMs(20_000, 60_000, 2_500, 5_000)
             .setPrioritizeTimeOverSizeThresholds(true)
             .build()
         val p = ExoPlayer.Builder(this, renderers).setMediaSourceFactory(fuentes).setLoadControl(bufer).build()
@@ -1152,37 +1066,15 @@ class PlayerActivity : Activity() {
 
         val medios = items.indices.map { i -> medioDe(i, i == indice && forzarHls == true) }
         p.setMediaItems(medios, indice, if (itemActual.vivo) C.TIME_UNSET else inicioMs)
-        decoImagen = ""
-        p.addAnalyticsListener(object : androidx.media3.exoplayer.analytics.AnalyticsListener {
-            override fun onVideoDecoderInitialized(
-                eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime,
-                decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long
-            ) { decoImagen = decoderName }
-        })
         p.addListener(object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) = errorExo(error)
             override fun onTracksChanged(tracks: androidx.media3.common.Tracks) { actualizarBotonCalidad() }
             override fun onPlaybackStateChanged(s: Int) {
                 if (s == Player.STATE_BUFFERING) { if (cargandoDesde == 0L) cargandoDesde = System.currentTimeMillis() } else cargandoDesde = 0L
                 if (s == Player.STATE_READY) { reintentos = 0; yaReprodujo = true; ocultarAviso() }
-                // Último canal de la lista: si el vivo "termina", se vuelve a cargar el mismo.
-                if (s == Player.STATE_ENDED && itemActual.vivo) {
-                    mostrarAviso("Recuperando la señal…", 2500)
-                    p.seekToDefaultPosition(); p.prepare(); p.play()
-                }
             }
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                 val i = p.currentMediaItemIndex
-                // Un canal en vivo que se corta y ExoPlayer lo da por "terminado" pasaba solo al
-                // canal siguiente de la lista (ESPN → ESPN 2). En vivo nunca se cambia de canal
-                // solo: se vuelve a cargar el mismo desde el vivo.
-                if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO && i != indice &&
-                    indice in items.indices && items[indice].vivo) {
-                    mostrarAviso("Recuperando la señal…", 2500)
-                    cargandoDesde = System.currentTimeMillis()
-                    p.seekTo(indice, C.TIME_UNSET); p.prepare(); p.play()
-                    return
-                }
                 if (i in items.indices && i != indice) {
                     indice = i; inicioMs = 0; reintentos = 0; probeHls = false; probeUa = false; yaReprodujo = false; rebuscado = false
                     cargandoDesde = System.currentTimeMillis()
@@ -1251,10 +1143,7 @@ class PlayerActivity : Activity() {
     private fun aplicarCalidadExo(p: ExoPlayer) {
         val b = p.trackSelectionParameters.buildUpon().clearOverridesOfType(C.TRACK_TYPE_VIDEO)
         when (val c = calidad) {
-            // Automática: en un equipo flojo, hasta 720p (1080p o 4K lo traban); si el canal
-            // no tiene 720p o menos, igual elige la más baja que haya.
-            "auto" -> if (equipoFlojo) b.setForceHighestSupportedBitrate(false).setMaxVideoSize(1280, 720)
-                else b.setForceHighestSupportedBitrate(false).setMaxVideoSize(Int.MAX_VALUE, Int.MAX_VALUE)
+            "auto" -> b.setForceHighestSupportedBitrate(false).setMaxVideoSize(Int.MAX_VALUE, Int.MAX_VALUE)
             "mejor" -> b.setForceHighestSupportedBitrate(true).setMaxVideoSize(Int.MAX_VALUE, Int.MAX_VALUE)
             else -> b.setForceHighestSupportedBitrate(true).setMaxVideoSize(Int.MAX_VALUE, c.toIntOrNull() ?: Int.MAX_VALUE)
         }
@@ -1398,8 +1287,7 @@ class PlayerActivity : Activity() {
 
     /**
      * Vigía: si un canal que ya estaba andando se traba más de 12 s, se lo reinicia desde
-     * el vivo. Si un enlace nunca arranca, se pasa a VLC: a los 10 s en películas y series
-     * (antes 20) y a los 15 s en vivo.
+     * el vivo. Si un enlace nunca arranca en 20 s, se pasa a VLC.
      */
     private val vigia = object : Runnable {
         override fun run() {
@@ -1410,7 +1298,7 @@ class PlayerActivity : Activity() {
                     cargandoDesde = System.currentTimeMillis()
                     mostrarAviso("Recuperando la señal…", 2500)
                     p.seekToDefaultPosition(); p.prepare()
-                } else if (!yaReprodujo && espera > (if (itemActual.vivo) 20_000 else 10_000)) {
+                } else if (!yaReprodujo && espera > 20_000) {
                     cargandoDesde = 0L
                     pasarAVlc("No arranca con EXO: cambiando a VLC…")
                 }
@@ -1423,25 +1311,7 @@ class PlayerActivity : Activity() {
     // VLC
     // ============================================================
 
-    /** VLC llegó a reproducir algo con el enlace actual. */
-    private var vlcAndando = false
-
-    /** Si VLC tampoco arranca en 15 s, se corta y se avisa claro (antes quedaba
-        "cambiando a VLC…" en pantalla como si siguiera cargando). */
-    private val vigiaVlc = Runnable {
-        val mp = vlc ?: return@Runnable
-        if (vlcAndando || destinoNombre != null) return@Runnable
-        try { mp.stop() } catch (e: Throwable) { }
-        cargando.visibility = View.GONE
-        if (itemActual.pagina && !rebuscado) { rebuscarSiPagina(); return@Runnable }
-        if (probarOtraSenal()) return@Runnable
-        mostrarAviso("No se pudo reproducir este enlace: no respondió con ningún motor. Probá otro servidor o canal.", 0)
-    }
-
     private fun arrancarVlc() {
-        vlcAndando = false
-        handler.removeCallbacks(vigiaVlc)
-        handler.postDelayed(vigiaVlc, 15_000)
         try {
             val lib = LibVLC(this, arrayListOf(
                 "--network-caching=3000", "--live-caching=3000", "--file-caching=3000",
@@ -1476,12 +1346,10 @@ class PlayerActivity : Activity() {
                 when (e.type) {
                     org.videolan.libvlc.MediaPlayer.Event.Buffering -> cargando.visibility = if (e.buffering < 100f) View.VISIBLE else View.GONE
                     org.videolan.libvlc.MediaPlayer.Event.Playing -> {
-                        vlcAndando = true; handler.removeCallbacks(vigiaVlc)
                         cargando.visibility = View.GONE; ocultarAviso(); actualizarBotonCalidad()
                         if (inicioMs > 0) { mp.time = inicioMs; inicioMs = 0 }
                     }
                     org.videolan.libvlc.MediaPlayer.Event.EncounteredError -> {
-                        handler.removeCallbacks(vigiaVlc)
                         cargando.visibility = View.GONE
                         if (itemActual.pagina && !rebuscado) { handler.post { rebuscarSiPagina() }; return@setEventListener }
                         // Canal con varias señales: si ésta no anda, se prueba sola la siguiente.
@@ -2037,7 +1905,6 @@ class PlayerActivity : Activity() {
     }
 
     private fun liberarVlc() {
-        handler.removeCallbacks(vigiaVlc)
         try { vlc?.stop(); vlc?.detachViews(); vlc?.release() } catch (e: Throwable) { }
         vlc = null
         try { libVlc?.release() } catch (e: Throwable) { }
