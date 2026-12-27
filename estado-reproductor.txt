@@ -1,0 +1,12 @@
+--------- beginning of main
+--------- beginning of kernel
+--------- beginning of system
+12-27 04:13:41.993  4015  4015 I JKPRUEBA: Canal con señal 1 caída a los 15 s: motor=EXO reproduciendo=true estado=3 posicion_ms=593906 video=1280x720 codec=video/avc bitrate=1316000 cuadros_perdidos=7
+12-27 04:14:02.015  4015  4015 I JKPRUEBA: Canal con señal 1 caída a los 35 s: motor=EXO reproduciendo=true estado=3 posicion_ms=591974 video=1280x720 codec=video/avc bitrate=1316000 cuadros_perdidos=75
+12-27 04:14:02.016  4015  4126 I JKPRUEBA: Canal con señal 1 caída avanzó -1932 ms en 20 s
+12-27 04:14:25.877  4015  4015 I JKPRUEBA: Película de prueba (HLS) a los 15 s: motor=EXO reproduciendo=true estado=3 posicion_ms=13419 video=848x480 codec=video/avc bitrate=836280 cuadros_perdidos=632
+12-27 04:14:45.916  4015  4015 I JKPRUEBA: Película de prueba (HLS) a los 35 s: motor=EXO reproduciendo=true estado=3 posicion_ms=33368 video=1920x1080 codec=video/avc bitrate=6221600 cuadros_perdidos=1510
+12-27 04:14:45.916  4015  4126 I JKPRUEBA: Película de prueba (HLS) avanzó 19949 ms en 20 s
+12-27 04:15:06.750  4015  4015 I JKPRUEBA: Canal en vivo de prueba (HLS) a los 15 s: motor=EXO reproduciendo=true estado=3 posicion_ms=592491 video=1280x720 codec=video/avc bitrate=1316000 cuadros_perdidos=38
+12-27 04:15:26.754  4015  4015 I JKPRUEBA: Canal en vivo de prueba (HLS) a los 35 s: motor=EXO reproduciendo=true estado=3 posicion_ms=592982 video=1280x720 codec=video/avc bitrate=1316000 cuadros_perdidos=118
+12-27 04:15:26.754  4015  4126 I JKPRUEBA: Canal en vivo de prueba (HLS) avanzó 491 ms en 20 s

@@ -1,0 +1,181 @@
+12-27 04:13:18.258  3957  3957 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 04:13:18.273  3957  3957 I AndroidRuntime: Using default boot image
+12-27 04:13:18.273  3957  3957 I AndroidRuntime: Leaving lock profiling enabled
+12-27 04:13:18.785  3957  3957 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-27 04:13:21.876   496   594 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.jhaket.iptv/.PlayerActivity (has extras)} from uid 10167
+12-27 04:13:22.391  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@66f94b5 in: PRE_ON_CREATE
+12-27 04:13:24.704  4015  4015 I ExoPlayerImpl: Init 1435b04 [AndroidXMedia3/1.5.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-27 04:13:25.114  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@66f94b5 in: CREATED
+12-27 04:13:25.114  4015  4015 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.jhaket.iptv.PlayerActivity@66f94b5
+12-27 04:13:25.117  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@66f94b5 in: STARTED
+12-27 04:13:25.117  4015  4015 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.jhaket.iptv.PlayerActivity@66f94b5
+12-27 04:13:25.118  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@66f94b5 in: RESUMED
+12-27 04:13:25.118  4015  4015 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.jhaket.iptv.PlayerActivity@66f94b5
+12-27 04:13:30.493   496   546 D ArtManagerInternalImpl: /data/misc/iorapd/com.jhaket.iptv/4/com.jhaket.iptv.PlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-27 04:13:30.497   496   546 I ActivityTaskManager: Displayed com.jhaket.iptv/.PlayerActivity: +4s818ms
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal: Playback error
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:737)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:709)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:   Caused by: androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 404
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at androidx.media3.datasource.DefaultHttpDataSource.open(DefaultHttpDataSource.java:401)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at androidx.media3.datasource.ResolvingDataSource.open(ResolvingDataSource.java:110)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at androidx.media3.datasource.DefaultDataSource.open(DefaultDataSource.java:275)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at androidx.media3.datasource.StatsDataSource.open(StatsDataSource.java:87)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at androidx.media3.datasource.DataSourceInputStream.checkOpened(DataSourceInputStream.java:101)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at androidx.media3.datasource.DataSourceInputStream.open(DataSourceInputStream.java:64)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.ParsingLoadable.load(ParsingLoadable.java:182)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:450)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 04:13:31.789  4015  4207 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+12-27 04:13:31.798  4015  4015 I ExoPlayerImpl: Release 1435b04 [AndroidXMedia3/1.5.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.exoplayer, media3.decoder, media3.ui, media3.exoplayer.hls, media3.datasource]
+12-27 04:13:31.799  4015  4015 W ExoPlayerImplInternal: Ignoring messages sent after release.
+12-27 04:13:31.800  4015  4015 I ExoPlayerImpl: Init 87cbc68 [AndroidXMedia3/1.5.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal: Playback error
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:737)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:709)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:223)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:67)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:   Caused by: androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 404
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at androidx.media3.datasource.DefaultHttpDataSource.open(DefaultHttpDataSource.java:401)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at androidx.media3.datasource.ResolvingDataSource.open(ResolvingDataSource.java:110)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at androidx.media3.datasource.DefaultDataSource.open(DefaultDataSource.java:275)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at androidx.media3.datasource.StatsDataSource.open(StatsDataSource.java:87)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at androidx.media3.datasource.DataSourceInputStream.checkOpened(DataSourceInputStream.java:101)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at androidx.media3.datasource.DataSourceInputStream.open(DataSourceInputStream.java:64)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.ParsingLoadable.load(ParsingLoadable.java:182)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:450)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 04:13:33.727  4015  4635 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:923)
+12-27 04:13:33.748  4015  4015 I ExoPlayerImpl: Release 87cbc68 [AndroidXMedia3/1.5.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.exoplayer, media3.decoder, media3.ui, media3.exoplayer.hls, media3.datasource]
+12-27 04:13:33.758  4015  4015 W ExoPlayerImplInternal: Ignoring messages sent after release.
+12-27 04:13:33.759  4015  4015 I ExoPlayerImpl: Init af91128 [AndroidXMedia3/1.5.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-27 04:13:40.852  4015  5462 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 4111361
+12-27 04:13:41.993  4015  4015 I JKPRUEBA: Canal con señal 1 caída a los 15 s: motor=EXO reproduciendo=true estado=3 posicion_ms=593906 video=1280x720 codec=video/avc bitrate=1316000 cuadros_perdidos=7
+12-27 04:13:51.627  4721  5442 W dex2oat32: Verification of void androidx.media3.exoplayer.video.DecoderVideoRenderer.onStreamChanged(androidx.media3.common.Format[], long, long, androidx.media3.exoplayer.source.MediaSource$MediaPeriodId) took 321.648ms (12.44 bytecodes/s) (808B approximate peak alloc)
+12-27 04:13:51.733  4721  5442 W dex2oat32: Verification of int androidx.media3.exoplayer.audio.DecoderAudioRenderer.getSinkFormatSupport(androidx.media3.common.Format) took 104.983ms (66.68 bytecodes/s) (872B approximate peak alloc)
+12-27 04:13:52.313  4721  5442 W dex2oat32: Verification of androidx.media3.exoplayer.SimpleExoPlayer androidx.media3.exoplayer.ExoPlayer$Builder.buildSimpleExoPlayer() took 415.560ms (36.10 bytecodes/s) (856B approximate peak alloc)
+12-27 04:13:52.824  4721  5442 W dex2oat32: Verification of android.util.Pair androidx.media3.exoplayer.ExoPlayerImplInternal.getPlaceholderFirstMediaPeriodPositionUs(androidx.media3.common.Timeline) took 508.403ms (198.66 bytecodes/s) (2160B approximate peak alloc)
+12-27 04:13:52.945  4721  5442 W dex2oat32: Verification of void androidx.media3.exoplayer.ExoPlayerImplInternal.resetInternal(boolean, boolean, boolean, boolean) took 120.126ms (3096.73 bytecodes/s) (9176B approximate peak alloc)
+12-27 04:13:53.682  4721  5442 W dex2oat32: Verification of androidx.media3.exoplayer.LoadingInfo$Builder androidx.media3.exoplayer.LoadingInfo$Builder.setLastRebufferRealtimeMs(long) took 733.447ms (34.09 bytecodes/s) (1200B approximate peak alloc)
+12-27 04:13:54.134  4721  4721 W dex2oat32: Verification of void androidx.media3.exoplayer.ExoPlayerImpl.<init>(androidx.media3.exoplayer.ExoPlayer$Builder, androidx.media3.common.Player) took 2.138s (463.98 bytecodes/s) (16240B approximate peak alloc)
+12-27 04:13:54.260  4721  5442 W dex2oat32: Verification of androidx.media3.exoplayer.trackselection.TrackSelectorResult androidx.media3.exoplayer.MediaPeriodHolder.selectTracks(float, androidx.media3.common.Timeline, boolean) took 574.179ms (144.55 bytecodes/s) (2672B approximate peak alloc)
+12-27 04:13:54.736  4721  4721 W dex2oat32: Verification of boolean androidx.media3.exoplayer.audio.DefaultAudioSink.handleBuffer(java.nio.ByteBuffer, long, int) took 552.671ms (797.94 bytecodes/s) (6984B approximate peak alloc)
+12-27 04:13:55.027  4721  5442 W dex2oat32: Verification of boolean androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.feedInputBuffer() took 765.533ms (731.52 bytecodes/s) (8896B approximate peak alloc)
+12-27 04:13:55.870  4721  4721 W dex2oat32: Verification of java.util.List androidx.media3.exoplayer.audio.MediaCodecAudioRenderer.getDecoderInfos(androidx.media3.exoplayer.mediacodec.MediaCodecSelector, androidx.media3.common.Format, boolean, androidx.media3.exoplayer.audio.AudioSink) took 841.636ms (38.02 bytecodes/s) (1328B approximate peak alloc)
+12-27 04:13:56.007  4721  5442 W dex2oat32: Verification of void androidx.media3.exoplayer.audio.WaveformAudioBufferSink.handleBuffer(java.nio.ByteBuffer) took 713.027ms (140.25 bytecodes/s) (2192B approximate peak alloc)
+12-27 04:13:56.033  4721  4721 W dex2oat32: Verification of void androidx.media3.exoplayer.audio.MediaCodecAudioRenderer.handleMessage(int, java.lang.Object) took 159.790ms (888.66 bytecodes/s) (2664B approximate peak alloc)
+12-27 04:13:56.831  4721  5442 W dex2oat32: Verification of void androidx.media3.exoplayer.dash.DashMediaSource.processManifest(boolean) took 818.366ms (516.88 bytecodes/s) (7136B approximate peak alloc)
+12-27 04:13:57.563  4721  4721 W dex2oat32: Verification of androidx.media3.exoplayer.source.chunk.ChunkExtractor androidx.media3.exoplayer.dash.DashUtil.newChunkExtractor(int, androidx.media3.common.Format) took 1.179s (43.25 bytecodes/s) (1776B approximate peak alloc)
+12-27 04:13:58.308  4721  4721 W dex2oat32: Verification of boolean androidx.media3.exoplayer.drm.DefaultDrmSession$RequestHandler.maybeRetryRequest(android.os.Message, androidx.media3.exoplayer.drm.MediaDrmCallbackException) took 723.125ms (204.67 bytecodes/s) (3472B approximate peak alloc)
+12-27 04:13:58.496  4721  5442 W dex2oat32: Verification of void androidx.media3.exoplayer.dash.PlayerEmsgHandler$PlayerTrackEmsgHandler.parseAndDiscardSamples() took 1.662s (34.88 bytecodes/s) (2168B approximate peak alloc)
+12-27 04:13:58.662  4721  5442 W dex2oat32: Verification of androidx.media3.exoplayer.drm.DrmSessionManager androidx.media3.exoplayer.drm.DefaultDrmSessionManagerProvider.createManager(androidx.media3.common.MediaItem$DrmConfiguration) took 108.243ms (1228.71 bytecodes/s) (3360B approximate peak alloc)
+12-27 04:13:59.152  4721  5442 W dex2oat32: Verification of byte[] androidx.media3.exoplayer.drm.HttpMediaDrmCallback.executeKeyRequest(java.util.UUID, androidx.media3.exoplayer.drm.ExoMediaDrm$KeyRequest) took 484.908ms (282.53 bytecodes/s) (3056B approximate peak alloc)
+12-27 04:13:59.418  4721  5442 W dex2oat32: Verification of void androidx.media3.exoplayer.drm.OfflineLicenseHelper.lambda$getLicenseDurationRemainingSec$0$androidx-media3-exoplayer-drm-OfflineLicenseHelper(com.google.common.util.concurrent.SettableFuture, androidx.media3.exoplayer.drm.DrmSession) took 113.767ms (298.86 bytecodes/s) (1448B approximate peak alloc)
+12-27 04:14:00.748  4721  5442 W dex2oat32: Verification of androidx.media3.extractor.ts.TsExtractor androidx.media3.exoplayer.hls.DefaultHlsExtractorFactory.createTsExtractor(int, boolean, androidx.media3.common.Format, java.util.List, androidx.media3.common.util.TimestampAdjuster, androidx.media3.extractor.text.SubtitleParser$Factory, boolean) took 1.329s (72.23 bytecodes/s) (2496B approximate peak alloc)
+12-27 04:14:01.176  4721  4721 W dex2oat32: Verification of void androidx.media3.exoplayer.drm.DefaultDrmSessionManager.<init>(java.util.UUID, androidx.media3.exoplayer.drm.ExoMediaDrm$Provider, androidx.media3.exoplayer.drm.MediaDrmCallback, java.util.HashMap, boolean, int[], boolean, androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy, long) took 2.866s (26.16 bytecodes/s) (1840B approximate peak alloc)
+12-27 04:14:01.328  4721  5442 W dex2oat32: Verification of void androidx.media3.exoplayer.hls.HlsChunkSource.getNextChunk(androidx.media3.exoplayer.LoadingInfo, long, java.util.List, boolean, androidx.media3.exoplayer.hls.HlsChunkSource$HlsChunkHolder) took 157.173ms (5255.36 bytecodes/s) (15784B approximate peak alloc)
+12-27 04:14:01.422  4721  4721 W dex2oat32: Verification of androidx.media3.extractor.DefaultExtractorInput androidx.media3.exoplayer.hls.HlsMediaChunk.prepareExtraction(androidx.media3.datasource.DataSource, androidx.media3.datasource.DataSpec, boolean) took 244.648ms (633.56 bytecodes/s) (4264B approximate peak alloc)
+12-27 04:14:01.481  4721  5442 W dex2oat32: Verification of androidx.media3.common.Format androidx.media3.exoplayer.hls.HlsMediaPeriod.deriveAudioFormat(androidx.media3.common.Format, androidx.media3.common.Format, boolean) took 151.805ms (869.54 bytecodes/s) (2208B approximate peak alloc)
+12-27 04:14:01.762  4721  5442 W dex2oat32: Verification of java.util.List androidx.media3.exoplayer.hls.HlsMediaPeriod.lambda$selectTracks$0(androidx.media3.exoplayer.hls.HlsSampleStreamWrapper) took 280.856ms (32.04 bytecodes/s) (952B approximate peak alloc)
+12-27 04:14:02.015  4015  4015 I JKPRUEBA: Canal con señal 1 caída a los 35 s: motor=EXO reproduciendo=true estado=3 posicion_ms=591974 video=1280x720 codec=video/avc bitrate=1316000 cuadros_perdidos=75
+12-27 04:14:02.016  4015  4126 I JKPRUEBA: Canal con señal 1 caída avanzó -1932 ms en 20 s
+12-27 04:14:02.102  4721  4721 W dex2oat32: Verification of androidx.media3.exoplayer.hls.playlist.HlsMediaPlaylist androidx.media3.exoplayer.hls.playlist.HlsPlaylistParser.parseMediaPlaylist(androidx.media3.exoplayer.hls.playlist.HlsMultivariantPlaylist, androidx.media3.exoplayer.hls.playlist.HlsMediaPlaylist, androidx.media3.exoplayer.hls.playlist.HlsPlaylistParser$LineIterator, java.lang.String) took 334.064ms (6825.02 bytecodes/s) (39272B approximate peak alloc)
+12-27 04:14:02.113  4721  5442 W dex2oat32: Verification of void androidx.media3.exoplayer.hls.offline.HlsDownloader.<init>(androidx.media3.common.MediaItem, androidx.media3.datasource.cache.CacheDataSource$Factory, java.util.concurrent.Executor) took 347.040ms (43.22 bytecodes/s) (1096B approximate peak alloc)
+12-27 04:14:02.274  4721  4721 W dex2oat32: Verification of android.graphics.Bitmap androidx.media3.exoplayer.image.BitmapFactoryImageDecoder.decode(byte[], int) took 170.717ms (333.88 bytecodes/s) (1584B approximate peak alloc)
+12-27 04:14:02.615  4721  4721 W dex2oat32: Verification of void androidx.media3.exoplayer.metadata.MetadataRenderer.decodeWrappedMetadata(androidx.media3.common.Metadata, java.util.List) took 338.208ms (289.76 bytecodes/s) (2344B approximate peak alloc)
+12-27 04:14:03.066  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@66f94b5 in: PAUSED
+12-27 04:14:03.066  4015  4015 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.jhaket.iptv.PlayerActivity@66f94b5
+12-27 04:14:03.250  4721  4721 W dex2oat32: Verification of java.util.List androidx.media3.exoplayer.offline.DefaultDownloadIndex.decodeStreamKeys(java.lang.String) took 634.743ms (115.01 bytecodes/s) (1968B approximate peak alloc)
+12-27 04:14:03.283  4721  5442 W dex2oat32: Verification of boolean androidx.media3.exoplayer.mediacodec.MediaCodecInfo.areSizeAndRateSupported(android.media.MediaCodecInfo$VideoCapabilities, int, int, double) took 658.857ms (53.12 bytecodes/s) (1184B approximate peak alloc)
+12-27 04:14:03.601  4721  5442 W dex2oat32: Verification of androidx.media3.exoplayer.offline.DownloadRequest androidx.media3.exoplayer.offline.DownloadRequest$Builder.build() took 225.014ms (142.21 bytecodes/s) (1400B approximate peak alloc)
+12-27 04:14:04.074  4721  4721 W dex2oat32: Verification of boolean androidx.media3.exoplayer.offline.DownloadManager$$ExternalSyntheticLambda0.handleMessage(android.os.Message) took 820.853ms (8.53 bytecodes/s) (904B approximate peak alloc)
+12-27 04:14:04.158  4721  5442 W dex2oat32: Verification of java.lang.Object androidx.media3.exoplayer.offline.ProgressiveDownloader$1.doWork() took 473.224ms (10.57 bytecodes/s) (816B approximate peak alloc)
+12-27 04:14:04.679   496  1849 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{80ba531 u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}, surfaceController Surface(name=com.jhaket.iptv/com.jhaket.iptv.PlayerActivity)/@0xb6045f3
+12-27 04:14:04.833  4721  4721 W dex2oat32: Verification of int androidx.media3.exoplayer.rtsp.RtpExtractor.read(androidx.media3.extractor.ExtractorInput, androidx.media3.extractor.PositionHolder) took 757.681ms (265.28 bytecodes/s) (3704B approximate peak alloc)
+12-27 04:14:05.049  4721  4721 W dex2oat32: Verification of void androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.<init>(androidx.media3.exoplayer.rtsp.RtspClient) took 215.375ms (55.72 bytecodes/s) (928B approximate peak alloc)
+12-27 04:14:05.665  4721  4721 W dex2oat32: Verification of void androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.handleRtspResponse(java.util.List) took 616.360ms (976.70 bytecodes/s) (9208B approximate peak alloc)
+12-27 04:14:05.884  4721  4721 W dex2oat32: Verification of void androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.onOptionsResponseReceived(androidx.media3.exoplayer.rtsp.RtspOptionsResponse) took 218.511ms (237.97 bytecodes/s) (1816B approximate peak alloc)
+12-27 04:14:06.018  4721  4721 W dex2oat32: Verification of androidx.media3.extractor.AacUtil$Config androidx.media3.exoplayer.rtsp.RtspMediaTrack.parseAacStreamMuxConfig(java.lang.String) took 132.778ms (632.63 bytecodes/s) (2120B approximate peak alloc)
+12-27 04:14:06.431  4721  4721 W dex2oat32: Verification of boolean androidx.media3.exoplayer.rtsp.RtspMessageUtil.isRtspResponse(java.util.List) took 400.713ms (44.92 bytecodes/s) (984B approximate peak alloc)
+12-27 04:14:06.634  4721  5442 W dex2oat32: Verification of androidx.media3.exoplayer.rtsp.SessionDescription androidx.media3.exoplayer.rtsp.SessionDescriptionParser.parse(java.lang.String) took 283.241ms (2210.13 bytecodes/s) (9840B approximate peak alloc)
+12-27 04:14:06.810  4721  4721 W dex2oat32: Verification of java.lang.Object androidx.media3.exoplayer.source.DefaultMediaSourceFactory$DelegateFactoryLoader$$ExternalSyntheticLambda1.get() took 196.173ms (45.88 bytecodes/s) (1072B approximate peak alloc)
+12-27 04:14:07.128  4721  4721 W dex2oat32: Verification of void androidx.media3.exoplayer.util.SntpClient$NtpTimeCallback.<init>(androidx.media3.exoplayer.util.SntpClient$InitializationCallback) took 198.460ms (30.23 bytecodes/s) (800B approximate peak alloc)
+12-27 04:14:07.275  4721  5442 W dex2oat32: Verification of void androidx.media3.exoplayer.source.MediaSourceEventListener$EventDispatcher$$ExternalSyntheticLambda0.accept(java.lang.Object) took 637.862ms (15.68 bytecodes/s) (1096B approximate peak alloc)
+12-27 04:14:07.734  4721  4721 W dex2oat32: Verification of void androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper.release() took 595.981ms (50.34 bytecodes/s) (1304B approximate peak alloc)
+12-27 04:14:08.766  4015  5462 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 4111362
+12-27 04:14:08.768  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@66f94b5 in: STOPPED
+12-27 04:14:08.769  4015  4015 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.jhaket.iptv.PlayerActivity@66f94b5
+12-27 04:14:08.945  4015  4015 I ExoPlayerImpl: Release af91128 [AndroidXMedia3/1.5.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.exoplayer, media3.decoder, media3.ui, media3.exoplayer.hls, media3.datasource, media3.decoder.ffmpeg, media3.extractor]
+12-27 04:14:08.968  4015  4015 W ExoPlayerImplInternal: Ignoring messages sent after release.
+12-27 04:14:08.969  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@66f94b5 in: DESTROYED
+12-27 04:14:09.125   496  1206 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.jhaket.iptv/.PlayerActivity (has extras)} from uid 10167
+12-27 04:14:09.171  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@d6d0442 in: PRE_ON_CREATE
+12-27 04:14:09.444  4015  4015 I ExoPlayerImpl: Init c82f4bb [AndroidXMedia3/1.5.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-27 04:14:09.792  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@d6d0442 in: CREATED
+12-27 04:14:09.792  4015  4015 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.jhaket.iptv.PlayerActivity@d6d0442
+12-27 04:14:09.794  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@d6d0442 in: STARTED
+12-27 04:14:09.794  4015  4015 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.jhaket.iptv.PlayerActivity@d6d0442
+12-27 04:14:09.795  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@d6d0442 in: RESUMED
+12-27 04:14:09.795  4015  4015 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.jhaket.iptv.PlayerActivity@d6d0442
+12-27 04:14:11.573  4015  5853 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 4111363
+12-27 04:14:24.972   496   546 D ArtManagerInternalImpl: /data/misc/iorapd/com.jhaket.iptv/4/com.jhaket.iptv.PlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-27 04:14:24.972   496   546 I ActivityTaskManager: Displayed com.jhaket.iptv/.PlayerActivity: +1s478ms
+12-27 04:14:25.877  4015  4015 I JKPRUEBA: Película de prueba (HLS) a los 15 s: motor=EXO reproduciendo=true estado=3 posicion_ms=13419 video=848x480 codec=video/avc bitrate=836280 cuadros_perdidos=632
+12-27 04:14:45.916  4015  4015 I JKPRUEBA: Película de prueba (HLS) a los 35 s: motor=EXO reproduciendo=true estado=3 posicion_ms=33368 video=1920x1080 codec=video/avc bitrate=6221600 cuadros_perdidos=1510
+12-27 04:14:45.916  4015  4126 I JKPRUEBA: Película de prueba (HLS) avanzó 19949 ms en 20 s
+12-27 04:14:45.942  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@d6d0442 in: PAUSED
+12-27 04:14:45.942  4015  4015 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.jhaket.iptv.PlayerActivity@d6d0442
+12-27 04:14:46.432   496  1849 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{ea4bd0b u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}, surfaceController Surface(name=com.jhaket.iptv/com.jhaket.iptv.PlayerActivity)/@0x221a590
+12-27 04:14:46.493   496  3581 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{ea4bd0b u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}, surfaceController Surface(name=com.jhaket.iptv/com.jhaket.iptv.PlayerActivity)/@0x221a590
+12-27 04:14:46.882   496   541 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{ea4bd0b u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}, surfaceController Surface(name=com.jhaket.iptv/com.jhaket.iptv.PlayerActivity)/@0x221a590
+12-27 04:14:46.954   496  1895 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{ea4bd0b u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}, surfaceController Surface(name=com.jhaket.iptv/com.jhaket.iptv.PlayerActivity)/@0x221a590
+12-27 04:14:48.918  4015  5853 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 4111364
+12-27 04:14:48.955  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@d6d0442 in: STOPPED
+12-27 04:14:48.955  4015  4015 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.jhaket.iptv.PlayerActivity@d6d0442
+12-27 04:14:48.958  4015  4015 I ExoPlayerImpl: Release c82f4bb [AndroidXMedia3/1.5.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.exoplayer, media3.decoder, media3.ui, media3.exoplayer.hls, media3.datasource, media3.decoder.ffmpeg, media3.extractor]
+12-27 04:14:49.136  4015  4015 W ExoPlayerImplInternal: Ignoring messages sent after release.
+12-27 04:14:49.137  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@d6d0442 in: DESTROYED
+12-27 04:14:49.943   496   595 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.jhaket.iptv/.PlayerActivity (has extras)} from uid 10167
+12-27 04:14:50.846  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@32240a4 in: PRE_ON_CREATE
+12-27 04:14:51.055  4015  4015 I ExoPlayerImpl: Init 1cb7635 [AndroidXMedia3/1.5.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-27 04:14:51.189  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@32240a4 in: CREATED
+12-27 04:14:51.189  4015  4015 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.jhaket.iptv.PlayerActivity@32240a4
+12-27 04:14:51.190  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@32240a4 in: STARTED
+12-27 04:14:51.191  4015  4015 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.jhaket.iptv.PlayerActivity@32240a4
+12-27 04:14:51.191  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@32240a4 in: RESUMED
+12-27 04:14:51.191  4015  4015 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.jhaket.iptv.PlayerActivity@32240a4
+12-27 04:14:51.413   496   541 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b8b8589 u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}, surfaceController Surface(name=com.jhaket.iptv/com.jhaket.iptv.PlayerActivity)/@0x9bc3a1c
+12-27 04:14:51.515   496   595 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b8b8589 u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}, surfaceController Surface(name=com.jhaket.iptv/com.jhaket.iptv.PlayerActivity)/@0x9bc3a1c
+12-27 04:14:52.859   361   361 E Layer   : [Bounds for - com.jhaket.iptv/com.jhaket.iptv.PlayerActivity#0] No local sync point found
+12-27 04:14:53.351  4721  4721 W dex2oat32: Verification of void com.jhaket.iptv.PlayerActivity$$ExternalSyntheticLambda55.<init>(com.jhaket.iptv.PlayerActivity) took 130.305ms (46.05 bytecodes/s) (800B approximate peak alloc)
+12-27 04:14:53.384   496   546 D ArtManagerInternalImpl: /data/misc/iorapd/com.jhaket.iptv/4/com.jhaket.iptv.PlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-27 04:14:53.384   496   546 I ActivityTaskManager: Displayed com.jhaket.iptv/.PlayerActivity: +1s625ms
+12-27 04:14:53.394  4721  6482 W dex2oat32: Verification of boolean com.jhaket.iptv.PlayerActivity$Item.equals(java.lang.Object) took 108.801ms (1700.35 bytecodes/s) (2968B approximate peak alloc)
+12-27 04:14:53.480  4721  4721 W dex2oat32: Verification of void com.jhaket.iptv.PlayerActivity$cargarEnCast$1.onResult(com.google.android.gms.cast.framework.media.RemoteMediaClient$MediaChannelResult) took 127.407ms (141.28 bytecodes/s) (1144B approximate peak alloc)
+12-27 04:14:53.622  4721  6482 W dex2oat32: Verification of void com.jhaket.iptv.PlayerActivity.pausarLocal() took 108.137ms (434.63 bytecodes/s) (1432B approximate peak alloc)
+12-27 04:14:57.338  4015  6820 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 4111365
+12-27 04:15:06.750  4015  4015 I JKPRUEBA: Canal en vivo de prueba (HLS) a los 15 s: motor=EXO reproduciendo=true estado=3 posicion_ms=592491 video=1280x720 codec=video/avc bitrate=1316000 cuadros_perdidos=38
+12-27 04:15:26.754  4015  4015 I JKPRUEBA: Canal en vivo de prueba (HLS) a los 35 s: motor=EXO reproduciendo=true estado=3 posicion_ms=592982 video=1280x720 codec=video/avc bitrate=1316000 cuadros_perdidos=118
+12-27 04:15:26.754  4015  4126 I JKPRUEBA: Canal en vivo de prueba (HLS) avanzó 491 ms en 20 s
+12-27 04:15:26.929  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@32240a4 in: PAUSED
+12-27 04:15:26.929  4015  4015 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.jhaket.iptv.PlayerActivity@32240a4
+12-27 04:15:27.257   496  1198 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b8b8589 u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}, surfaceController Surface(name=com.jhaket.iptv/com.jhaket.iptv.PlayerActivity)/@0x9bc3a1c
+12-27 04:15:27.279   496  1143 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b8b8589 u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}, surfaceController Surface(name=com.jhaket.iptv/com.jhaket.iptv.PlayerActivity)/@0x9bc3a1c
+12-27 04:15:27.437   496   541 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b8b8589 u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}, surfaceController Surface(name=com.jhaket.iptv/com.jhaket.iptv.PlayerActivity)/@0x9bc3a1c
+12-27 04:15:28.209   496  3581 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b8b8589 u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}, surfaceController Surface(name=com.jhaket.iptv/com.jhaket.iptv.PlayerActivity)/@0x9bc3a1c
+12-27 04:15:29.001   496   541 W WindowManager: Force clearing orientation change: Window{b8b8589 u0 com.jhaket.iptv/com.jhaket.iptv.PlayerActivity}
+12-27 04:15:30.530  4015  6820 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 4111366
+12-27 04:15:30.538  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@32240a4 in: STOPPED
+12-27 04:15:30.538  4015  4015 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.jhaket.iptv.PlayerActivity@32240a4
+12-27 04:15:30.609  4015  4015 I ExoPlayerImpl: Release 1cb7635 [AndroidXMedia3/1.5.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.exoplayer, media3.decoder, media3.ui, media3.exoplayer.hls, media3.datasource, media3.decoder.ffmpeg, media3.extractor]
+12-27 04:15:30.635  4015  4015 W ExoPlayerImplInternal: Ignoring messages sent after release.
+12-27 04:15:30.635  4015  4015 D LifecycleMonitor: Lifecycle status change: com.jhaket.iptv.PlayerActivity@32240a4 in: DESTROYED
+12-27 04:15:31.241  3957  3957 I AndroidRuntime: VM exiting with result code 0.

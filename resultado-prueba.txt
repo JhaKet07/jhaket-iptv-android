@@ -1,0 +1,94 @@
+INSTRUMENTATION_STATUS: class=com.jhaket.iptv.PruebaReproductor
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+com.jhaket.iptv.PruebaReproductor:
+INSTRUMENTATION_STATUS: test=b_canal_en_vivo_hls
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.jhaket.iptv.PruebaReproductor
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Canal con señal 1 caída: el video no avanzó (593906 → 591974)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.jhaket.iptv.PruebaReproductor.probar(PruebaReproductor.kt:70)
+	at com.jhaket.iptv.PruebaReproductor.b_canal_en_vivo_hls(PruebaReproductor.kt:81)
+
+INSTRUMENTATION_STATUS: stream=
+Error in b_canal_en_vivo_hls(com.jhaket.iptv.PruebaReproductor):
+java.lang.AssertionError: Canal con señal 1 caída: el video no avanzó (593906 → 591974)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.jhaket.iptv.PruebaReproductor.probar(PruebaReproductor.kt:70)
+	at com.jhaket.iptv.PruebaReproductor.b_canal_en_vivo_hls(PruebaReproductor.kt:81)
+
+INSTRUMENTATION_STATUS: test=b_canal_en_vivo_hls
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.jhaket.iptv.PruebaReproductor
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=a_pelicula_hls
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.jhaket.iptv.PruebaReproductor
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=a_pelicula_hls
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.jhaket.iptv.PruebaReproductor
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=c_canal_en_vivo_directo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.jhaket.iptv.PruebaReproductor
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Canal en vivo de prueba (HLS): el video no avanzó (592491 → 592982)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.jhaket.iptv.PruebaReproductor.probar(PruebaReproductor.kt:70)
+	at com.jhaket.iptv.PruebaReproductor.probar$default(PruebaReproductor.kt:63)
+	at com.jhaket.iptv.PruebaReproductor.c_canal_en_vivo_directo(PruebaReproductor.kt:85)
+
+INSTRUMENTATION_STATUS: stream=
+Error in c_canal_en_vivo_directo(com.jhaket.iptv.PruebaReproductor):
+java.lang.AssertionError: Canal en vivo de prueba (HLS): el video no avanzó (592491 → 592982)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.jhaket.iptv.PruebaReproductor.probar(PruebaReproductor.kt:70)
+	at com.jhaket.iptv.PruebaReproductor.probar$default(PruebaReproductor.kt:63)
+	at com.jhaket.iptv.PruebaReproductor.c_canal_en_vivo_directo(PruebaReproductor.kt:85)
+
+INSTRUMENTATION_STATUS: test=c_canal_en_vivo_directo
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 129.188
+There were 2 failures:
+1) b_canal_en_vivo_hls(com.jhaket.iptv.PruebaReproductor)
+java.lang.AssertionError: Canal con señal 1 caída: el video no avanzó (593906 → 591974)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.jhaket.iptv.PruebaReproductor.probar(PruebaReproductor.kt:70)
+	at com.jhaket.iptv.PruebaReproductor.b_canal_en_vivo_hls(PruebaReproductor.kt:81)
+2) c_canal_en_vivo_directo(com.jhaket.iptv.PruebaReproductor)
+java.lang.AssertionError: Canal en vivo de prueba (HLS): el video no avanzó (592491 → 592982)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.jhaket.iptv.PruebaReproductor.probar(PruebaReproductor.kt:70)
+	at com.jhaket.iptv.PruebaReproductor.probar$default(PruebaReproductor.kt:63)
+	at com.jhaket.iptv.PruebaReproductor.c_canal_en_vivo_directo(PruebaReproductor.kt:85)
+
+FAILURES!!!
+Tests run: 3,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1
