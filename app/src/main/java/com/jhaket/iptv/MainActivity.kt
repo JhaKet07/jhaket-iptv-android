@@ -395,6 +395,49 @@ class MainActivity : Activity() {
 
     /** Puente que la página usa para tocar cosas del teléfono. */
     inner class Bridge {
+        /** "Mi lista": baja una lista M3U (o la de una cuenta Xtream) directo desde el teléfono,
+            sin pasar por el servidor de JhaKet. Devuelve el texto o "ERR:<motivo>". Corre en el hilo
+            del puente (no en el principal), así que puede usar la red. */
+        @JavascriptInterface
+        fun descargarLista(url: String?): String {
+            val u = (url ?: "").trim()
+            if (!u.startsWith("http://") && !u.startsWith("https://")) return "ERR:la dirección tiene que empezar con http:// o https://"
+            var con: java.net.HttpURLConnection? = null
+            return try {
+                var destino = java.net.URL(u)
+                var saltos = 0
+                while (true) {
+                    con = (destino.openConnection() as java.net.HttpURLConnection).apply {
+                        connectTimeout = 20000; readTimeout = 60000
+                        instanceFollowRedirects = false
+                        setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) JhaKet")
+                        setRequestProperty("Accept", "*/*")
+                    }
+                    val code = con.responseCode
+                    if (code in 300..399 && saltos < 5) {
+                        val loc = con.getHeaderField("Location") ?: break
+                        destino = java.net.URL(destino, loc); saltos++; con.disconnect(); continue
+                    }
+                    if (code !in 200..299) return "ERR:el servidor respondió $code"
+                    break
+                }
+                val c = con!!
+                val out = java.io.ByteArrayOutputStream()
+                c.inputStream.use { ins ->
+                    val buf = ByteArray(64 * 1024); var total = 0L
+                    while (true) {
+                        val n = ins.read(buf); if (n < 0) break
+                        total += n; if (total > 80L * 1024 * 1024) return "ERR:la lista es demasiado grande (más de 80 MB)"
+                        out.write(buf, 0, n)
+                    }
+                }
+                out.toString("UTF-8")
+            } catch (e: java.net.UnknownHostException) { "ERR:no se encontró el servidor (revisá la dirección)"
+            } catch (e: java.net.SocketTimeoutException) { "ERR:el servidor no respondió a tiempo"
+            } catch (e: Throwable) { "ERR:" + (e.message ?: e.javaClass.simpleName)
+            } finally { try { con?.disconnect() } catch (e: Throwable) {} }
+        }
+
         /** Armador de listas M3U: guarda el texto como archivo en Descargas/JhaKet. Devuelve dónde quedó o "error". */
         @JavascriptInterface
         fun guardarArchivo(nombre: String?, contenido: String?): String {
