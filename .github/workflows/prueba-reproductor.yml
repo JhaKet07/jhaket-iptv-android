@@ -5,6 +5,9 @@ name: Prueba del reproductor
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write          # para dejar el video en la rama resultados-prueba
+
 jobs:
   prueba:
     runs-on: ubuntu-latest
@@ -44,3 +47,11 @@ jobs:
         with:
           name: prueba-reproductor
           path: salida/
+      - name: Dejar el video y los resultados en la rama resultados-prueba
+        if: always()
+        run: |
+          cd salida
+          git init -q -b resultados-prueba
+          git config user.name "JhaKet Prueba"; git config user.email "prueba@jhaket.local"
+          git add -A && git commit -qm "Prueba del reproductor $(date -u +%F_%H%M)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" resultados-prueba
