@@ -20,10 +20,12 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class PruebaReproductor {
 
-    private fun abrir(url: String, nombre: String, vivo: Boolean): ActivityScenario<PlayerActivity> {
+    private fun abrir(url: String, nombre: String, vivo: Boolean, senales: List<String>): ActivityScenario<PlayerActivity> {
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+        val item = JSONObject().put("u", url).put("n", nombre).put("live", vivo)
+        if (senales.size > 1) item.put("alt", JSONArray().apply { senales.forEachIndexed { k, u -> put(JSONObject().put("u", u).put("n", "Señal ${k + 1}")) } })
         val datos = JSONObject()
-            .put("items", JSONArray().put(JSONObject().put("u", url).put("n", nombre).put("live", vivo)))
+            .put("items", JSONArray().put(item))
             .put("index", 0)
         val i = Intent(ctx, PlayerActivity::class.java).putExtra("datos", datos.toString())
         return ActivityScenario.launch(i)
@@ -36,7 +38,21 @@ class PruebaReproductor {
             val p = f.get(a) as ExoPlayer?
             val fmt = p?.videoFormat
             pos = p?.currentPosition ?: -1L
-            Log.i("JKPRUEBA", "$etiqueta motor=" + (if (p != null) "EXO" else "VLC/ninguno") +
+            if (p == null) {
+                // Pasó a VLC: se lee su estado
+                try {
+                    val fv = a.javaClass.getDeclaredField("vlc"); fv.isAccessible = true
+                    val v = fv.get(a)
+                    if (v != null) {
+                        val play = v.javaClass.getMethod("isPlaying").invoke(v)
+                        val t = v.javaClass.getMethod("getTime").invoke(v) as Long
+                        pos = t
+                        Log.i("JKPRUEBA", "$etiqueta motor=VLC reproduciendo=$play posicion_ms=$t")
+                        return@onActivity
+                    }
+                } catch (e: Throwable) { Log.i("JKPRUEBA", "$etiqueta sin motor: $e") }
+            }
+            Log.i("JKPRUEBA", "$etiqueta motor=" + (if (p != null) "EXO" else "ninguno") +
                 " reproduciendo=${p?.isPlaying} estado=${p?.playbackState} posicion_ms=$pos" +
                 " video=${fmt?.width}x${fmt?.height} codec=${fmt?.sampleMimeType} bitrate=${fmt?.bitrate}" +
                 " cuadros_perdidos=${p?.videoDecoderCounters?.droppedBufferCount}")
@@ -44,8 +60,8 @@ class PruebaReproductor {
         return pos
     }
 
-    private fun probar(url: String, nombre: String, vivo: Boolean) {
-        abrir(url, nombre, vivo).use { sc ->
+    private fun probar(url: String, nombre: String, vivo: Boolean, senales: List<String> = emptyList()) {
+        abrir(url, nombre, vivo, senales).use { sc ->
             Thread.sleep(15_000)
             val p1 = leer(sc, "$nombre a los 15 s:")
             Thread.sleep(20_000)
@@ -57,5 +73,11 @@ class PruebaReproductor {
 
     @Test fun a_pelicula_hls() = probar("https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "Película de prueba (HLS)", false)
 
-    @Test fun b_canal_en_vivo_hls() = probar("https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8", "Canal en vivo de prueba (HLS)", true)
+    /* Canal en vivo con dos señales: la 1 es un link de prueba que ya no existe (404) y la 2
+       un vivo de prueba público. Muestra que la app pasa sola a la señal 2 y que reproduce el vivo. */
+    @Test fun b_canal_en_vivo_hls() {
+        val caida = "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8"
+        val buena = "https://demo.unified-streaming.com/k8s/live/stable/live.isml/.m3u8"
+        probar(caida, "Canal en vivo de prueba (HLS)", true, listOf(caida, buena))
+    }
 }
