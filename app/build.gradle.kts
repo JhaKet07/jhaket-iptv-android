@@ -19,6 +19,9 @@ android {
         // VLC y FFmpeg traen código nativo: sólo para los procesadores de teléfonos y TV
         // (ARM), así el APK no pesa el doble.
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
+        // Prueba automática del reproductor en un emulador de PC (GitHub Actions): ahí hace falta x86_64.
+        if (System.getenv("JK_PRUEBA") != null) ndk { abiFilters += listOf("x86_64") }
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // VLC y el decodificador de FFmpeg traen la misma librería de C++: se usa una sola.
@@ -65,6 +68,10 @@ android {
 }
 
 dependencies {
+    // Solo para la prueba automática del reproductor (no entra en la APK)
+    androidTestImplementation("androidx.test:runner:1.5.2")
+    androidTestImplementation("androidx.test:core:1.5.0")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
     implementation("androidx.webkit:webkit:1.12.1")
     // Revisión de avisos en segundo plano cada 15 minutos
     implementation("androidx.work:work-runtime-ktx:2.9.1")
