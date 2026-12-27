@@ -78,6 +78,9 @@ class PruebaReproductor {
     @Test fun b_canal_en_vivo_hls() {
         val caida = "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8"
         val buena = "https://demo.unified-streaming.com/k8s/live/stable/live.isml/.m3u8"
-        probar(caida, "Canal en vivo de prueba (HLS)", true, listOf(caida, buena))
+        probar(caida, "Canal con señal 1 caída", true, listOf(caida, buena))
     }
+
+    @Test fun c_canal_en_vivo_directo() =
+        probar("https://demo.unified-streaming.com/k8s/live/stable/live.isml/.m3u8", "Canal en vivo de prueba (HLS)", true)
 }

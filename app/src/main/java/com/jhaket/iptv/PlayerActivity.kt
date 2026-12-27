@@ -1266,6 +1266,9 @@ class PlayerActivity : Activity() {
             return
         }
         if (rebuscarSiPagina()) return
+        // El servidor rechazó la señal (no existe, sin permiso…): si el canal tiene otra
+        // señal, se prueba esa antes que VLC (VLC con el mismo link rechazado se quedaba trabado).
+        if (rechazado && probarOtraSenal()) return
         pasarAVlc("Cambiando a VLC…")
     }
 
